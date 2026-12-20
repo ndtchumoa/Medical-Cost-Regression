@@ -98,6 +98,15 @@ Trong VS Code, cài tiện ích Python và Jupyter, chọn kernel `.venv` rồi 
 
 ### Báo cáo LaTeX
 
+Các ô vẽ biểu đồ tự lưu PNG 300 dpi vào [report/figures](report/figures/) khi chạy. Chạy lại sẽ cập nhật ảnh cùng tên. Trong VS Code, hãy khởi động lại kernel nếu đang dùng phiên bản cũ của `src.visualization`.
+
+| Notebook | Tệp ảnh |
+| --- | --- |
+| 01 | `sample_distributions.png`, `groups.png`, `links.png`, `corr.png` |
+| 02 | `rejection.png`, `difference_interval.png` |
+| 03 | `diag.png` |
+| 04 | `diag_extended.png` |
+
 Cần TeX Live có XeLaTeX, BibTeX và latexmk. [Chương trình tạo hình](report/analysis.py) chạy độc lập với notebook và ghi lại các biểu đồ trong `report/figures/`. Khi thay dữ liệu, đối chiếu và cập nhật thủ công các bảng LaTeX trước khi biên dịch.
 
 ```powershell

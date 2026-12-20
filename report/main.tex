@@ -10,7 +10,7 @@
 \newcommand{\tendetai}{Xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân}
 \newcommand{\malop}{174387}
 \newcommand{\nhom}{10}
-\newcommand{\giangvien}{[Điền tên giảng viên]}
+\newcommand{\giangvien}{PGS. TS. Nguyễn Thị Thu Thủy}
 \newcommand{\hotentranguyen}{Hồ Thị Trang Uyên}
 \newcommand{\mssvtranguyen}{202419118}
 
@@ -18,6 +18,7 @@
 \usepackage{eso-pic}
 \usepackage{listings}
 \usepackage{float}
+\usepackage[skip=5pt plus 1pt minus 1pt,indent=0pt]{parskip}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \graphicspath{{figures/}{report/figures/}}
 \setcounter{tocdepth}{1}
@@ -25,7 +26,7 @@
 \newcommand{\plotfile}[3]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{#2.png}\caption{#3}\end{figure}}
 \begin{document}
 
-\input{frontmatter/cover}
+{\setlength{\parskip}{0pt}\input{frontmatter/cover}}
 
 \pagenumbering{roman}
 \input{frontmatter/preface}

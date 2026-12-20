@@ -1,13 +1,24 @@
 % !TeX root = ../main.tex
 \chapter{Giới thiệu}
 \section{Bối cảnh và lý do chọn đề tài}
-Hai người cùng tuổi có thể có chi phí y tế rất khác nhau. Để mô tả khoảng cách này, có thể bắt đầu bằng cách chia hồ sơ theo tình trạng hút thuốc. Tuy nhiên, hai nhóm cũng có thể khác nhau về tuổi và BMI. Khi đó, hiệu hai trung bình phản ánh đồng thời nhiều khác biệt giữa hai nhóm.
+Chi phí y tế phân bố không đều giữa các cá nhân. Theo Khảo sát Chi tiêu Y tế (MEPS) tại Hoa Kỳ năm 2022, nhóm 1\% dân số có mức chi cao nhất chiếm 21,7\% tổng chi phí. Người từ 65 tuổi trở lên chỉ chiếm 18,1\% dân số khảo sát nhưng chiếm tới 40,5\% trong nhóm 5\% có chi phí cao nhất \cite{meps560}. Sự khác biệt về cơ cấu tuổi vì thế có thể ảnh hưởng đến kết quả so sánh chi phí giữa các nhóm.
 
-Đề tài sử dụng cùng một bộ dữ liệu để so sánh hai cách nhìn. Cách thứ nhất xét trực tiếp chi phí trung bình của từng nhóm. Cách thứ hai so sánh chi phí kỳ vọng theo mô hình tại cùng tuổi và BMI.
+Chỉ số khối cơ thể (BMI) cũng có liên hệ với chi phí y tế. Phân tích dữ liệu MEPS của 175.726 người giai đoạn 2011--2016, Ward và cộng sự ghi nhận mối liên hệ dạng chữ J. Ở mức BMI trên 30, mỗi đơn vị BMI tăng thêm gắn với mức chi phí y tế hằng năm cao hơn trung bình 253 USD mỗi người, tính theo giá năm 2019 \cite{ward2021}.
+
+Đối với hành vi hút thuốc, Xu và cộng sự ước tính 11,7\% chi tiêu y tế hằng năm tại Hoa Kỳ trong giai đoạn 2010--2014 có thể quy cho việc hút thuốc lá ở người trưởng thành \cite{xu2021}. Tỷ lệ này phản ánh quy mô chi tiêu ở cấp dân số, nhưng chưa cho biết hai nhóm hút thuốc và không hút thuốc chênh nhau bao nhiêu USD khi so sánh ở cùng tuổi và BMI.
+
+\textbf{Vấn đề cần làm rõ.} Trên mẫu bảo hiểm mô phỏng, chênh lệch chi phí giữa hai nhóm có thể phản ánh cả sự khác biệt về tuổi và BMI. Sau khi hiệu chỉnh theo hai đặc điểm này, chênh lệch thay đổi bao nhiêu? Với mối liên hệ dạng chữ J đã ghi nhận trong nghiên cứu trước, liệu một hệ số tuyến tính chung cho BMI có phù hợp với dữ liệu của nhóm?
+
 \section{Mục tiêu nghiên cứu}
-Mục tiêu tổng quát là xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân trên 1.338 hồ sơ mô phỏng. Nhóm chọn trước ba biến giải thích gồm tuổi, chỉ số khối cơ thể (BMI) và tình trạng hút thuốc.
+\textbf{Mục tiêu tổng quát.} Xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân theo tuổi, BMI và tình trạng hút thuốc.
 
-Nhóm ước lượng chênh lệch chi phí giữa hai nhóm, diễn giải các hệ số hồi quy, kiểm tra phần dư và đối chiếu chênh lệch trước và sau hiệu chỉnh. Mô hình bổ sung số người phụ thuộc được dùng để đánh giá độ nhạy của kết quả.
+\textbf{Mục tiêu cụ thể.}
+\begin{enumerate}
+\item Kiểm định hiệu hai kỳ vọng chi phí và lập khoảng tin cậy 95\% cho hiệu này.
+\item Ước lượng, kiểm định và diễn giải các hệ số hồi quy của mô hình ba biến.
+\item Đánh giá mức độ phù hợp qua $R^2$, $R^2$ hiệu chỉnh và đồ thị phần dư.
+\item Đối chiếu chênh lệch trước và sau hiệu chỉnh. Kiểm tra riêng độ nhạy khi thêm số người phụ thuộc và khi bỏ một dòng trùng.
+\end{enumerate}
 \section{Câu hỏi nghiên cứu}
 \begin{enumerate}
 \item Chi phí y tế trung bình giữa nhóm hút thuốc và nhóm không hút thuốc chênh lệch bao nhiêu? Khác biệt có ý nghĩa thống kê ở mức 5\% hay không?
@@ -17,6 +28,9 @@ Nhóm ước lượng chênh lệch chi phí giữa hai nhóm, diễn giải cá
 \end{enumerate}
 \noindent\textbf{Câu hỏi bổ sung.} Khi bổ sung số người phụ thuộc, mức độ phù hợp và các hệ số của ba biến ban đầu thay đổi bao nhiêu?
 \section{Đối tượng và phạm vi nghiên cứu}
-Đơn vị phân tích là một hồ sơ trong tệp \texttt{insurance.csv}. Biến cần giải thích là khoản chi phí ghi nhận qua bảo hiểm. Dữ liệu không cho biết chi phí của cùng một người trước và sau khi thay đổi hành vi hút thuốc. Vì vậy, nhóm giới hạn kết luận ở mức liên hệ thống kê.
+Mẫu gồm 1.338 hồ sơ mô phỏng của những người từ 18 đến 64 tuổi trong bộ dữ liệu \emph{Medical Cost Personal Datasets} \cite{insurance,liver}. Nhóm so sánh 274 hồ sơ hút thuốc với 1.064 hồ sơ không hút thuốc. Chi phí ghi nhận qua bảo hiểm được tính bằng USD. Do dữ liệu không nêu thời gian tích lũy chi phí, nhóm không quy đổi thành chi phí hằng năm. Các số liệu khảo sát ở mục 1.1 chỉ dùng để trình bày bối cảnh.
+
+Mô hình chính gồm tuổi, BMI và tình trạng hút thuốc. Giới tính và khu vực cư trú được dùng để mô tả mẫu. Số người phụ thuộc chỉ xuất hiện trong mô hình mở rộng. Dữ liệu không theo dõi cùng một người trước và sau khi bỏ thuốc nên kết quả chỉ phản ánh mối liên hệ thống kê trong mẫu.
+
 \section{Cấu trúc báo cáo}
-Chương 2 giới thiệu các công cụ suy luận. Chương 3 trình bày dữ liệu và cách áp dụng. Chương 4 ước lượng chênh lệch trực tiếp. Chương 5 xây dựng và đánh giá mô hình, đối chiếu chênh lệch trước và sau hiệu chỉnh, đồng thời kiểm tra độ nhạy khi thêm biến. Chương 6 tổng hợp bằng chứng và nêu hướng kiểm tra tiếp theo.
+Chương 2 trình bày cơ sở lý thuyết. Chương 3 mô tả dữ liệu và phương pháp phân tích. Chương 4 so sánh trực tiếp chi phí của hai nhóm. Chương 5 xây dựng và đánh giá mô hình hồi quy, đối chiếu chênh lệch trước và sau hiệu chỉnh, đồng thời kiểm tra độ nhạy. Chương 6 tổng hợp kết quả, thảo luận giới hạn và đề xuất hướng phát triển.

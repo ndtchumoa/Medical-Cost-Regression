@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -7,8 +8,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parent
-d = pd.read_csv(root.parent/"data/insurance.csv")
-d["smoke"] = d.smoker.eq("yes").astype(int)
+sys.path.insert(0, str(root.parent))
+from src import visualization as viz
+from src.data_processing import load_data, EXTENDED
+from src.regression import fit_ols
+from src.hypothesis_testing import compare_groups
+
+d = load_data()
 print(d.duplicated().sum(), d.isna().sum().sum(), d.describe().round(2))
 a,b = [d.charges[d.smoke==i] for i in (1,0)]
 print(d.groupby("smoker").charges.describe().round(2))
@@ -44,48 +50,25 @@ def fit(data, names):
         print("cross products",X.T@X,X.T@y)
         print("inverse",np.linalg.inv(X.T@X),"cov",s2*np.linalg.inv(X.T@X))
     return pred,e
-pred,e = fit(d,cols)
+fit(d,cols)
 fit(d,cols+["children"])
 fit(d.drop_duplicates(),cols)
 q,r = d.charges.quantile([.25,.75])
 print(r+1.5*(r-q),(d.charges>r+1.5*(r-q)).sum())
-labels = ["Không hút","Hút thuốc"]
-colors = ["#146584","#c55324"]
-def save(name):
-    fig.tight_layout()
-    fig.savefig(root/"figures"/(name+".png"),dpi=190)
+
+# Use the same figures and thresholds as notebooks 01–04.
+alpha = 0.05
+result = compare_groups(d, alpha)
+for name, draw in [
+    ('sample_distributions', lambda: viz.sample_distributions(d)),
+    ('groups', lambda: viz.exploration(d, upper_limit=r + 1.5 * (r - q))),
+    ('links', lambda: viz.relationships(d)),
+    ('corr', lambda: viz.correlation(d)),
+    ('rejection', lambda: viz.rejection(result)),
+    ('difference_interval', lambda: viz.difference_interval(result, alpha)),
+    ('diag', lambda: viz.residual_plot(d, fit_ols(d))),
+    ('diag_extended', lambda: viz.residual_plot(d, fit_ols(d, EXTENDED))),
+]:
+    fig = draw()
+    viz.save_figure(fig, name)
     plt.close(fig)
-fig,ax = plt.subplots(1,2,figsize=(9,3.5))
-ax[0].hist(d.charges/1000,bins=25,color=colors[0],edgecolor="white")
-ax[0].set(xlabel="Chi phí (nghìn USD)",ylabel="Số hồ sơ")
-ax[1].boxplot([b/1000,a/1000])
-ax[1].set(xticks=[1,2],xticklabels=labels,ylabel="Chi phí (nghìn USD)")
-save("groups")
-fig,axes = plt.subplots(1,2,figsize=(9,3.6))
-for ax,x,name in zip(axes,cols,["Tuổi (năm)","BMI (kg/m²)"]):
-    for i in range(2):
-        g = d[d.smoke==i]
-        ax.scatter(g[x],g.charges/1000,s=6,alpha=.6,color=colors[i],label=labels[i])
-    ax.set(xlabel=name,ylabel="Chi phí (nghìn USD)")
-    ax.legend(fontsize=8)
-save("links")
-fig,ax = plt.subplots(figsize=(6,4))
-m = d[cols+["charges"]].corr().values
-names = ["Tuổi","BMI","Hút thuốc","Chi phí"]
-ax.imshow(m,vmin=-1,vmax=1,cmap="RdBu")
-ax.set(xticks=range(4),yticks=range(4),xticklabels=names,yticklabels=names)
-for i,j in np.ndindex(m.shape):
-    ax.text(j,i,f"{m[i,j]:.3f}",ha="center",va="center",color="white" if m[i,j]>.6 else "black")
-save("corr")
-fig,ax = plt.subplots(1,2,figsize=(9,3.6))
-for i in range(2):
-    mask = d.smoke==i
-    ax[0].scatter(pred[mask]/1000,e[mask]/1000,s=6,color=colors[i],label=labels[i])
-ax[0].axhline(0,color="black",lw=.8)
-ax[0].legend(fontsize=8)
-ax[0].set(xlabel="Giá trị ước lượng (nghìn USD)",ylabel="Phần dư (nghìn USD)")
-(x,y),(u,v,_) = stats.probplot(e/1000)
-ax[1].scatter(x,y,s=5,color=colors[0])
-ax[1].plot(x,u*x+v,color=colors[1])
-ax[1].set(xlabel="Phân vị chuẩn",ylabel="Phân vị phần dư (nghìn USD)")
-save("diag")
