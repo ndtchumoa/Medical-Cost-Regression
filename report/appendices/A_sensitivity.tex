@@ -1,0 +1,23 @@
+% !TeX root = ../main.tex
+\chapter{Kiểm tra độ nhạy của kết quả hồi quy}
+\section{Ảnh hưởng của việc loại bỏ quan sát trùng lặp}
+\subsection{Xác định quan sát trùng}
+Đếm từ 1 và bỏ qua hàng tiêu đề, hồ sơ 196 và 582 trùng cả bảy trường. Cả hai ghi nam, 19 tuổi, BMI 30,59, không có người phụ thuộc, không hút thuốc, vùng \texttt{northwest} và chi phí 1.639,5631 USD. Không có mã định danh để phân biệt hai cá nhân có cùng thông tin với trường hợp nhập lặp.
+\subsection{Ước lượng lại mô hình}
+Nhóm giữ đủ 1.338 dòng trong phân tích chính. Để kiểm tra độ nhạy, nhóm tạm bỏ hồ sơ 582, giữ nguyên cách mã hóa và ước lượng lại mô hình ba biến với 1.333 bậc tự do phần dư.
+\subsection{So sánh kết quả}
+\begin{table}[H]\centering\caption{Ước lượng và kiểm định biên trước và sau khi bỏ dòng trùng}
+\begin{tabular}{lrr}\toprule
+Đại lượng & Mẫu chính & Bỏ dòng trùng\\\midrule
+Số hồ sơ &1.338&1.337\\
+Hệ số chặn &$-11.676{,}83$&$-11.671{,}69$\\
+Tuổi &259,55&259,43\\
+BMI &322,62&322,64\\
+Hút thuốc &23.823,68&23.822,18\\
+$R^2$ &0,7475&0,7473\\
+$R^2_{\mathrm{adj}}$ &0,7469&0,7467\\
+$t_0$ của tuổi &21,75&21,71\\
+$t_0$ của BMI &11,74&11,73\\
+$t_0$ của chỉ báo hút thuốc &57,70&57,67\\\bottomrule
+\end{tabular}\end{table}
+Cả ba kiểm định biên hai phía đều có $p<0{,}001$ ở cả hai mẫu theo công thức cổ điển. Hệ số hút thuốc giảm 1,50 USD. Kết luận về dấu và ý nghĩa thống kê không thay đổi.

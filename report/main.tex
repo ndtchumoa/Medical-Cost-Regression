@@ -1,0 +1,58 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{report}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[vietnamese]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+
+
+\newcommand{\tendetai}{Xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân}
+\newcommand{\malop}{174387}
+\newcommand{\nhom}{10}
+\newcommand{\giangvien}{[Điền tên giảng viên]}
+\newcommand{\hotentranguyen}{Hồ Thị Trang Uyên}
+\newcommand{\mssvtranguyen}{202419118}
+
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{listings}
+\usepackage{float}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\graphicspath{{figures/}{report/figures/}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\newcommand{\plotfile}[3]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{#2.png}\caption{#3}\end{figure}}
+\begin{document}
+
+\input{frontmatter/cover}
+
+\pagenumbering{roman}
+\input{frontmatter/preface}
+\tableofcontents
+\listoffigures
+\listoftables
+\input{frontmatter/abbreviations}
+
+\clearpage\pagenumbering{arabic}
+\input{chapters/01_introduction}
+\input{chapters/02_theory}
+\input{chapters/03_data_and_methods}
+\input{chapters/04_hypothesis_testing}
+\input{chapters/05_multiple_regression}
+\input{chapters/06_conclusion}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+\input{appendices/A_sensitivity}
+\input{appendices/B_matrix_calculations}
+\input{appendices/C_statistical_results}
+\input{appendices/D_reproducibility}
+\input{appendices/E_work_distribution}
+
+\end{document}

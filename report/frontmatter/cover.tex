@@ -1,0 +1,67 @@
+% !TeX root = ../main.tex
+\begin{titlepage}
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[black,line width=1.5pt]
+      ([xshift=3cm,yshift=-2cm]current page.north west)
+      rectangle
+      ([xshift=-2cm,yshift=2cm]current page.south east);
+    \draw[black,line width=0.5pt]
+      ([xshift=3.15cm,yshift=-2.15cm]current page.north west)
+      rectangle
+      ([xshift=-2.15cm,yshift=2.15cm]current page.south east);
+  \end{tikzpicture}%
+}
+
+\centering
+\vspace*{0cm}
+{\Large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI\par}
+\vspace{5pt}
+{\large\bfseries Khoa Toán -- Tin\par}
+
+\vspace{0.65cm}
+\IfFileExists{figures/LogoHUST.png}{%
+  \includegraphics[width=0.34\textwidth,height=7cm,keepaspectratio]
+    {figures/LogoHUST.png}%
+}{%
+  \includegraphics[width=0.34\textwidth,height=7cm,keepaspectratio]
+    {report/figures/LogoHUST.png}%
+}\par
+
+\vspace{0.65cm}
+{\Large\bfseries BÁO CÁO BÀI TẬP LỚN\par}
+\vspace{8pt}
+{\LARGE\bfseries SUY LUẬN THỐNG KÊ\par}
+\vspace{3pt}
+{\Large\bfseries (MI3031)\par}
+
+\vspace{0.6cm}
+{\large\bfseries Đề tài:\par}
+\vspace{5pt}
+\parbox{0.86\textwidth}{\centering\Large\bfseries \tendetai}\par
+
+\vspace{0.55cm}
+\begingroup
+\renewcommand{\arraystretch}{1.4}
+\newsavebox{\members}
+\sbox{\members}{%
+  \begin{tabular}{@{}l@{\quad}l@{\quad}l@{\hspace{1.15cm}}l@{}}
+    1 & Nguyễn Đức Thành & 202419099 & Hệ thống thông tin quản lý 02 \\
+    2 & \hotentranguyen & \mssvtranguyen & Hệ thống thông tin quản lý 01
+  \end{tabular}}
+\begin{minipage}{\wd\members}
+  \noindent\begin{tabular}{@{}l@{\quad}l@{}}
+    \textbf{Giảng viên hướng dẫn:} & \giangvien \\
+    \textbf{Mã lớp học:} & \malop \\
+    \textbf{Nhóm sinh viên thực hiện:} & Nhóm \nhom
+  \end{tabular}\par
+  \vspace{0.25cm}
+  \noindent\usebox{\members}
+\end{minipage}\par
+\endgroup
+
+\vfill
+{\large\bfseries Hà Nội, tháng 12 năm 2026\par}
+\vspace*{0.35cm}
+\end{titlepage}

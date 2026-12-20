@@ -1,0 +1,34 @@
+% !TeX root = ../main.tex
+\chapter{Dữ liệu và phương pháp nghiên cứu}
+\section{Nguồn gốc và đặc điểm dữ liệu}
+Tệp \texttt{insurance.csv} lấy từ bộ \emph{Medical Cost Personal Datasets} \cite{insurance}. Theo mô tả bộ dữ liệu bảo hiểm trong tài liệu gói \texttt{liver} \cite{liver}, đây là dữ liệu mô phỏng. Nhóm sử dụng dữ liệu thứ cấp gồm 1.338 dòng và 7 cột. Tệp không cung cấp khung chọn mẫu, thời điểm ghi nhận hay mã định danh cá nhân.
+\section{Các biến nghiên cứu}
+\begin{table}[H]\centering
+\caption{Quy ước biến trong mô hình chính}
+\begin{tabular}{lll}\toprule
+Tên cột & Ký hiệu & Nội dung\\\midrule
+\texttt{charges} & $Y_i$ & Chi phí y tế (USD)\\
+\texttt{age} & $x_{i1}$ & Tuổi (năm)\\
+\texttt{bmi} & $x_{i2}$ & Chỉ số khối cơ thể (kg/m$^2$)\\
+\texttt{smoker} & $x_{i3}$ & 1 nếu hút thuốc, 0 nếu không\\\bottomrule
+\end{tabular}\end{table}
+Tuổi và BMI cho phép so sánh hai nhóm tại cùng giá trị của hai đặc điểm định lượng. Biến \texttt{children} ghi số người phụ thuộc được bảo hiểm, được ký hiệu là $x_{i4}$ trong mô hình mở rộng ở mục 5.6. Hai cột \texttt{sex} và \texttt{region} lần lượt ghi giới tính và vùng cư trú. Mô hình chính chưa hiệu chỉnh theo hai đặc điểm này.
+\section{Tiền xử lý dữ liệu}
+\subsection{Dữ liệu thiếu và trùng lặp}
+Không ô nào bị thiếu. Có một dòng lặp hoàn toàn theo bảy trường. Hai hồ sơ giống nhau có thể thuộc hai cá nhân khác nhau nên nhóm giữ nguyên dữ liệu và ước lượng lại sau khi loại một bản ghi ở Phụ lục A.
+\subsection{Giá trị ngoại lệ và mã hóa}
+Với $IQR=Q_3-Q_1$, có 139 khoản chi vượt $Q_3+1{,}5IQR=34\,489{,}35$ USD. Đây là ngưỡng mô tả của biểu đồ hộp. Loại toàn bộ các giá trị này có thể làm giảm trung bình của nhóm có nhiều khoản chi cao. Nhóm giữ các giá trị đó và chuyển \texttt{yes}, \texttt{no} thành 1 và 0.
+\section{Phương pháp phân tích}
+Nhóm 1 gồm các hồ sơ hút thuốc, nhóm 2 gồm các hồ sơ không hút thuốc. Thứ tự này bảo đảm hiệu $\bar x_1-\bar x_2$ và hệ số của biến chỉ báo cùng biểu diễn nhóm hút thuốc so với nhóm đối chiếu. Trong phép kiểm định, $\bar x_j$ là trung bình chi phí của nhóm $j$. Trong hồi quy, $x_{ij}$ là giá trị biến giải thích thứ $j$ của hồ sơ $i$.
+
+Nhóm chọn $\alpha=0{,}05$ và khoảng tin cậy 95\%. Phép so sánh hai mẫu sử dụng hai phương sai mẫu riêng. Hai mô hình được ước lượng trên cùng 1.338 hồ sơ. Nhóm so sánh các hệ số chung, tổng bình phương phần dư và hệ số xác định hiệu chỉnh. Phép kiểm tra riêng ở Phụ lục A giữ nguyên ba biến và chỉ thay đổi mẫu. Hồi quy sử dụng sai số chuẩn cổ điển để đối chiếu với bài giảng.
+\section{Quy trình và công cụ}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,minimum width=9cm,minimum height=8mm}]
+\node (a) at (0,0) {Đọc và kiểm tra 1.338 hồ sơ};
+\node (b) at (0,-1.2) {Mô tả phân phối và so sánh hai nhóm};
+\node (c) at (0,-2.4) {Ước lượng hồi quy và kiểm tra phần dư};
+\node (d) at (0,-3.6) {Đối chiếu chênh lệch và kiểm tra độ nhạy};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\end{tikzpicture}\caption{Quy trình phân tích dữ liệu}\end{figure}
+Nhóm dùng pandas để tổng hợp, NumPy để giải bài toán bình phương nhỏ nhất, SciPy để tính phân vị và Matplotlib để vẽ hình. Phụ lục B trình bày mã nguồn.

@@ -1,0 +1,19 @@
+% !TeX root = ../main.tex
+\chapter{Hướng dẫn tái lập kết quả thực nghiệm}
+\section{Dữ liệu và môi trường}
+Đặt tệp dữ liệu gốc \texttt{insurance.csv} \cite{insurance} trong thư mục \texttt{data/} cùng cấp với \texttt{report/}. Giữ thứ tự hồ sơ để đối chiếu các số thứ tự trong Phụ lục A. Mã phân tích nằm tại \texttt{report/analysis.py}.
+\section{Chạy phân tích}
+Từ thư mục gốc dự án trên Windows, dùng Python 3 và cài các thư viện nếu cần.
+\begin{verbatim}
+py -m pip install numpy pandas scipy matplotlib
+py report/analysis.py
+\end{verbatim}
+Chương trình lần lượt in kết quả mô hình chính, mô hình mở rộng và mô hình ba biến sau khi bỏ dòng trùng. Mỗi hàng của bảng hệ số gồm ước lượng, sai số chuẩn, thống kê kiểm định, giá trị p và hai cận của khoảng tin cậy. Giá trị p rất nhỏ có thể hiển thị là 0 do giới hạn tính toán. Các hình được ghi vào \texttt{report/figures/}.
+\section{Đối chiếu và biên dịch}
+Kiểm tra cỡ mẫu 1.338, hạng ma trận 4 và hệ số hút thuốc 23.823,68 USD của mô hình chính. Các bảng trong báo cáo được nhập từ kết quả làm tròn, cần đối chiếu lại nếu thay dữ liệu.
+\begin{verbatim}
+cd report
+latexmk -xelatex main.tex
+\end{verbatim}
+\section{Notebook và ứng dụng minh họa}
+Phiên bản hiện tại sử dụng chương trình Python. Notebook và ứng dụng minh họa chưa được triển khai. Có thể đối chiếu hai trường hợp cùng tuổi và BMI bằng phương trình ở mục 5.2.

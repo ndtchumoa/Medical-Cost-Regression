@@ -1,0 +1,53 @@
+% !TeX root = ../main.tex
+\chapter{Các kết quả tính toán trung gian}
+\section{Ma trận thiết kế và véc-tơ quan sát}
+Với thứ tự các cột là hằng số, tuổi, BMI và chỉ báo hút thuốc, hai dòng đầu và dòng cuối của mẫu chính cho
+\[
+X=\begin{pmatrix}1&19&27{,}90&1\\1&18&33{,}77&0\\
+\vdots&\vdots&\vdots&\vdots\\1&61&29{,}07&1\end{pmatrix},
+\quad\mathbf y=\begin{pmatrix}16884{,}924\\1725{,}5523\\\vdots\\29141{,}3603\end{pmatrix}.
+\]
+\section{Các ma trận trung gian}
+Các số trong phụ lục được làm tròn để trình bày. Phép tính sử dụng dữ liệu gốc.
+{\small
+\[
+X^\top X\simeq\begin{pmatrix}
+1338&52459&41027{,}625&274\\
+52459&2320687&1621088{,}58&10553\\
+41027{,}625&1621088{,}58&1307766{,}55&8414{,}115\\
+274&10553&8414{,}115&274
+\end{pmatrix}.
+\]
+\[
+10^6 C=10^6(X^\top X)^{-1}\simeq\begin{pmatrix}
+23683{,}226&-121{,}494&-585{,}881&-1012{,}447\\
+-121{,}494&3{,}837&-0{,}967&3{,}396\\
+-585{,}881&-0{,}967&20{,}356&-19{,}952\\
+-1012{,}447&3{,}396&-19{,}952&4592{,}555
+\end{pmatrix}.
+\]}
+\section{Ước lượng các hệ số hồi quy}
+\[
+X^\top\mathbf y\simeq\begin{pmatrix}17755825\\764172692\\564037354\\8781764\end{pmatrix},
+\quad\widehat{\boldsymbol\beta}=CX^\top\mathbf y\simeq
+\begin{pmatrix}-11676{,}83\\259{,}55\\322{,}62\\23823{,}68\end{pmatrix}.
+\]
+\section{Ước lượng phương sai sai số}
+Với $p=4$, ước lượng phương sai theo công thức (73) của bài giảng \cite{c4} là
+\[
+s^2=\frac{49\,513\,219\,514{,}18}{1338-4}\simeq37\,116\,356{,}46\ \text{USD}^2.
+\]
+\section{Ma trận hiệp phương sai ước lượng}
+Theo giả thiết phương sai không đổi và sai số không tương quan có điều kiện,
+\[
+\widehat{\operatorname{Cov}}(\widehat{\boldsymbol\beta}\mid X)=s^2 C.
+\]
+{\small\[
+s^2 C\simeq\begin{pmatrix}
+879035{,}07&-4509{,}41&-21745{,}76&-37578{,}34\\
+-4509{,}41&142{,}42&-35{,}89&126{,}05\\
+-21745{,}76&-35{,}89&755{,}56&-74{,}05\\
+-37578{,}34&126{,}05&-74{,}05&170458{,}90
+\end{pmatrix}.
+\]}
+Lấy căn bậc hai từng phần tử đường chéo thu được sai số chuẩn. Chẳng hạn, $se(\widehat\beta_3)=\sqrt{170458{,}90}\simeq412{,}87$ USD. Chia hệ số 23.823,68 cho sai số chuẩn này cho $t_0\simeq57{,}70$, khớp với Chương 5.

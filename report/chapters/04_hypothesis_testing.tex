@@ -1,0 +1,53 @@
+% !TeX root = ../main.tex
+\chapter{Phân tích khám phá và kiểm định giả thuyết}
+\section{Thống kê mô tả}
+\begin{table}[H]\centering\caption{Đặc điểm của 1.338 hồ sơ}
+\begin{tabular}{lrrrrr}\toprule
+Biến & Nhỏ nhất & Trung vị & Trung bình & $s$ & Lớn nhất\\\midrule
+Tuổi & 18 & 39 & 39,21 &14,05&64\\
+BMI &15,96&30,40&30,66&6,10&53,13\\
+Người phụ thuộc &0&1&1,09&1,21&5\\
+Chi phí (USD)&1.121,87&9.382,03&13.270,42&12.110,01&63.770,43\\\bottomrule
+\end{tabular}\end{table}
+Tuổi trung bình và trung vị gần nhau. Với chi phí, trung bình cao hơn trung vị gần 3.900 USD. Vì vậy, chỉ dùng trung bình để mô tả một hồ sơ điển hình sẽ che khuất sự bất đối xứng của phân phối.
+\section{Phân phối chi phí y tế}
+\plotfile{.94}{groups}{Phân phối chi phí toàn mẫu và biểu đồ hộp theo tình trạng hút thuốc}
+Phần lớn hồ sơ tập trung ở mức chi phí thấp, trong khi đuôi phải kéo dài đến hơn 60 nghìn USD. Trung vị của nhóm hút thuốc cao hơn cả tứ phân vị trên của nhóm không hút thuốc. Dù vậy, một số hồ sơ không hút thuốc vẫn có chi phí cao hơn trung vị nhóm hút thuốc.
+\section{Mối liên hệ giữa các biến}
+\plotfile{1}{links}{Chi phí theo tuổi và BMI, phân theo tình trạng hút thuốc}
+\subsection{Tuổi và chi phí}
+Trong cả hai nhóm, dải chi phí thấp nhất tăng theo tuổi. Tại cùng một tuổi, các điểm vẫn trải rộng theo chiều dọc. Do đó, tuổi chỉ giải thích một phần khác biệt giữa các hồ sơ.
+\subsection{BMI và chi phí}
+Ở nhóm hút thuốc, các điểm có BMI từ khoảng 30 trở lên tập trung nhiều hơn ở vùng chi phí cao. Ở nhóm không hút thuốc, xu hướng này kém rõ hơn. Đây là lý do cần xem xét giả định hai nhóm có cùng hệ số góc theo BMI.
+\subsection{Tình trạng hút thuốc và chi phí}
+\plotfile{.69}{corr}{Hệ số tương quan mẫu giữa các biến trong mô hình}
+Tương quan của chi phí với biến hút thuốc là 0,787, cao hơn tương quan với tuổi (0,299) và BMI (0,198). Tương quan của biến hút thuốc với tuổi và BMI đều gần 0. Vì thế, ta có thể dự đoán rằng việc hiệu chỉnh tuyến tính theo hai biến này sẽ ít làm thay đổi chênh lệch trung bình.
+\section{So sánh hai kỳ vọng}
+\subsection{Giả thuyết và điều kiện áp dụng}
+Gọi $\mu_1,\mu_2$ là kỳ vọng chi phí của nhóm hút thuốc và nhóm không hút thuốc. Xét
+\[
+H_0:\mu_1-\mu_2=0,\qquad H_1:\mu_1-\mu_2\ne0.
+\]
+\begin{table}[H]\centering\caption{Chi phí theo nhóm, đơn vị USD}
+\begin{tabular}{lrrrr}\toprule
+Nhóm & $n_j$ & $\bar x_j$ & Trung vị & $s_j$\\\midrule
+Hút thuốc &274&32.050,23&34.456,35&11.541,55\\
+Không hút thuốc &1.064&8.434,27&7.345,41&5.993,78\\\bottomrule
+\end{tabular}\end{table}
+Hai cỡ mẫu đều vượt 30. Mỗi dòng thuộc đúng một nhóm, nhưng tính độc lập giữa các hồ sơ vẫn là giả thiết vì nguồn không mô tả đầy đủ quá trình sinh dữ liệu.
+\subsection{Giá trị quan sát và miền bác bỏ}
+Theo mục 3.3.2 \cite{c3}, với $\Delta_0=0$ và $\alpha=0{,}05$,
+\[
+z_0=\frac{32\,050{,}23-8\,434{,}27}
+{\sqrt{11\,541{,}55^2/274+5\,993{,}78^2/1\,064}}
+\simeq32{,}75.
+\]
+Vì $32{,}75\in W_\alpha=(-\infty;-1{,}96)\cup(1{,}96;+\infty)$, bác bỏ $H_0$ theo phép xấp xỉ chuẩn ($p<0{,}001$).
+\subsection{Khoảng tin cậy cho chênh lệch}
+Sai số chuẩn ước lượng là 721,06 USD. Dùng các giá trị chưa làm tròn, ta thu được khoảng tin cậy xấp xỉ 95\%
+\[
+23\,615{,}96\pm1{,}96\times721{,}06
+\ \simeq\ (22\,202{,}72\,;\,25\,029{,}21)\ \text{USD}.
+\]
+\section{Nhận xét}
+Cả hai đầu mút đều dương. Khoảng này mô tả độ bất định của hiệu hai kỳ vọng. Nó không phải khoảng dự báo cho hai cá nhân bất kỳ. Đây là mốc so sánh chung cho cả hai mô hình. Chương tiếp theo xét chênh lệch ở cùng tuổi và BMI.

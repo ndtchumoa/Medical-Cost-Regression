@@ -1,0 +1,33 @@
+# Kế hoạch phân công dự án MI3031 · Nhóm 10
+
+**Nguyễn Đức Thành (202419099)** điều phối, phụ trách mô hình và tích hợp kỹ thuật. **Hồ Thị Trang Uyên (202419118)** phụ trách dữ liệu, suy luận hai mẫu, notebook và trình bày kết quả. Đây là kế hoạch dự kiến. Người còn lại kiểm tra chéo từng sản phẩm trước khi đánh dấu hoàn thành.
+
+[Đề cương](proposal.md) · [Dữ liệu](../data/insurance.csv) · [Mã phân tích](../report/analysis.py) · [Báo cáo](../report/main.tex) · [Overleaf](https://www.overleaf.com/project/6acf038c01b0ac91f3470c63)
+
+| Hạng mục | Chủ trì | Sản phẩm cần làm | Cách kiểm tra |
+|---|---|---|---|
+| Phạm vi | Thành | Thống nhất 4 câu hỏi chính và 1 câu hỏi bổ sung. | Đối chiếu đề cương với mục 1.3 và 6.2. |
+| Dữ liệu | Uyên | Lưu nguồn, mô tả 7 biến, kiểm tra thiếu và trùng. | Xác nhận 1.338 hồ sơ, 274 hút thuốc, 1.064 không hút thuốc. Giữ tệp gốc. |
+| Khám phá | Uyên | Lập bảng mô tả và vẽ biểu đồ phân phối, phân tán, tương quan. | Đối chiếu đơn vị, nhãn, nhóm và chú thích với Chương 4. |
+| Kiểm định | Uyên | Tính kiểm định Z, khoảng tin cậy và diễn giải câu 1. | Tính lại chênh lệch 23.615,96 USD theo chiều hút thuốc trừ không hút thuốc. |
+| Hồi quy | Thành | Lập trình OLS, kiểm tra phần dư, ANOVA, kiểm định F và t. | Đối chiếu hệ số, bậc tự do và R² với Chương 5 và Phụ lục B. |
+| Độ nhạy | Thành | Thêm children trên cùng mẫu và chạy riêng mô hình ba biến sau khi bỏ dòng trùng. | Tách rõ hai phép kiểm tra, xác nhận thay đổi 12,28 USD và 1,50 USD. |
+| Notebook | Uyên | Ghép phần dữ liệu và kiểm định với mã hồi quy do Thành cung cấp. | Khởi động lại môi trường và chạy từ đầu, đối chiếu bảng và hình với PDF. |
+| Demo | Thành | Minh họa hai trạng thái hút thuốc ở cùng tuổi và BMI. | Thử tuổi 40, BMI 30, kiểm tra chênh lệch 23.823,68 USD trước làm tròn và cảnh báo ngoài miền dữ liệu. |
+| Lý thuyết và nguồn | Uyên | Viết Chương 2–4, Phụ lục C và quản lý tài liệu tham khảo. | Đối chiếu ký hiệu, số trang bài giảng MI3031 và nguồn dữ liệu. |
+| Tổng hợp báo cáo | Thành | Viết Chương 1, 5 và Phụ lục A, B. Ghép LaTeX và đồng bộ Overleaf. | Kiểm tra bản PDF, mục lục, hình, bảng và trích dẫn trên cả hai môi trường. |
+| Kết luận | Uyên | Soạn Chương 6 và Phụ lục E. Cùng Thành rà soát lời mở đầu. | Đối chiếu đủ 5 câu trả lời và xác nhận đóng góp thực tế của từng người. |
+| Tái lập | Thành | Quản lý phiên bản mã, hướng dẫn chạy và Phụ lục D. | Uyên thử chạy từ bản sao sạch và ghi lại lỗi hoặc khác biệt. |
+| Slide | Uyên | Thiết kế slide và trình bày bối cảnh, dữ liệu, kiểm định hai nhóm. | Thành đối chiếu các số liệu trên slide với PDF. |
+| Bảo vệ | Thành | Trình bày hồi quy, độ nhạy, demo và giới hạn. Chuẩn bị ảnh demo dự phòng. | Cả hai tập trình bày trong 10–15 phút và đổi vai hỏi đáp. |
+| Bàn giao | Thành | Đóng gói mã, hướng dẫn, báo cáo, slide và sản phẩm đã hoàn thành. | Uyên mở thử từng tệp, kiểm tra liên kết và xác nhận phiên bản cuối cùng trước khi nộp. |
+
+## Các mốc bàn giao
+
+- [ ] **Chốt dữ liệu.** Uyên bàn giao quy ước biến, thứ tự hồ sơ và bảng mô tả cho Thành trước khi chạy hồi quy.
+- [ ] **Chốt kết quả.** Thành bàn giao các phép tính và hình phần dư cho Uyên. Cả hai đối chiếu câu 1 ở Chương 4, câu 2–4 và câu bổ sung ở Chương 5.
+- [ ] **Kiểm tra sản phẩm.** Uyên chạy lại notebook trong `notebooks/`. Thành chạy demo trong `demo/`. Cả hai đối chiếu số liệu dùng trong `report/` và `slides/`.
+- [ ] **Tổng duyệt.** Uyên trình bày 4–5 phút, Thành trình bày và demo 5–7 phút, cả hai dành 1–2 phút kết luận. Chuẩn bị trả lời về tính độc lập, phương sai thay đổi và lý do giữ mô hình ba biến.
+- [ ] **Chốt bản nộp.** Hai thành viên xác nhận sản phẩm thực tế, cập nhật Phụ lục E và lưu phiên bản đã kiểm tra.
+
+Các ô đánh dấu theo dõi việc kiểm tra chéo. Notebook, demo và slide đang ở giai đoạn kế hoạch.
