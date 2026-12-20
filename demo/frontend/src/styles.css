@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --color-background: #f4f7fa;
+  --color-foreground: #172f42;
+  --color-card: white;
+  --color-card-foreground: var(--color-foreground);
+  --color-popover: white;
+  --color-popover-foreground: var(--color-foreground);
+  --color-primary: #146584;
+  --color-primary-foreground: white;
+  --color-secondary: #e5eff5;
+  --color-secondary-foreground: #11445a;
+  --color-muted: #edf2f5;
+  --color-muted-foreground: #52687a;
+  --color-accent: #e5eff5;
+  --color-accent-foreground: #104961;
+  --color-destructive: #b22e34;
+  --color-border: #dbe4ea;
+  --color-input: #bdced8;
+  --color-ring: #146584;
+  --color-sidebar: #102d41;
+  --color-sidebar-foreground: #fff;
+  --color-sidebar-accent: #146584;
+  --color-smoker: #b84b20;
+}
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased tabular-nums; }
+  button:not(:disabled), summary { cursor: pointer; }
+  h1 { @apply text-2xl font-semibold tracking-tight sm:text-3xl; }
+  h2 { @apply text-lg font-semibold; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+@layer components {
+  .panel { @apply min-w-0 rounded-2xl border bg-card p-5 sm:p-7; }
+  .caption { @apply text-sm leading-6 text-muted-foreground; }
+}
+@media (max-width: 22rem) {
+  .panel { padding: .7rem; }
+  .panel [role=group] { flex-wrap: wrap; }
+  .panel [role=group] button { padding-inline: .4rem; }
+  .scale span:nth-child(even) { display: none; }
+}
+@media (max-width: 16rem) {
+  header { gap: 4px; padding-inline: 6px; }
+  header button { width: 44px; height: 44px; padding: 0; }
+  main { padding-inline: 10px; overflow-wrap: anywhere; }
+  main > div, main > section { grid-template-columns: minmax(0, 1fr); }
+  main > section { padding: 12px; }
+  .panel { padding: 10px; }
+  main [data-slot=button] { white-space: normal; height: auto; max-width: 100%; }
+  .panel .size-44 { width: 100%; height: auto; aspect-ratio: 1; }
+  .scale span:not(:first-child, :last-child) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot^=sheet-] { animation: none; transition: none; }
+}

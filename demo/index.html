@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồi quy chi phí y tế</title>
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="preview.css">
+<main>
+  <h1 class="ts-title">Chi phí y tế theo tình trạng hút thuốc</h1>
+  <p id="scope"></p>
+  <article>
+    <section>
+      <div class="bar"><h2>Chi phí ước lượng</h2>
+        <select id="axis" aria-label="Biến trên trục ngang">
+          <option value="0">Theo tuổi</option><option value="1">Theo BMI</option>
+        </select>
+      </div>
+      <div class="pair" aria-live="polite">
+        <div>Không hút thuốc<b id="no"></b></div>
+        <div>Hút thuốc<b id="yes"></b></div>
+      </div>
+      <div id="chart"></div>
+      <label><input type="checkbox" id="points" checked> Hiện các hồ sơ trong mẫu</label>
+      <p id="note"></p>
+    </section>
+    <aside>
+      <h2>Hồ sơ so sánh</h2>
+      <form>
+        <label for="age">Tuổi <output id="a" for="age"></output></label>
+        <input id="age" type="range" value="40" step="1">
+        <label for="bmi">BMI (kg/m²) <output id="b" for="bmi"></output></label>
+        <input id="bmi" type="range" min="16" max="53" step="0.1" value="30">
+        <button class="ts-button" type="reset">Đặt lại hồ sơ</button>
+      </form>
+      <div class="effect">Chênh lệch ước lượng<b id="gap"></b>
+        <p>Ở cùng tuổi và BMI, nhóm hút thuốc có chi phí ước lượng cao hơn. Hai đường song song vì mô hình dùng chung hệ số tuổi và BMI cho cả hai nhóm.</p>
+      </div>
+      <p id="warn" role="status"></p>
+    </aside>
+  </article>
+  <details><summary>Phương trình hồi quy và cách đọc kết quả</summary>
+    <p id="eq"></p>
+    <p>Biến hút thuốc nhận giá trị 1 nếu có hút và 0 nếu không hút. Chênh lệch mô tả mối liên hệ trong dữ liệu mô phỏng, chưa đủ để kết luận quan hệ nhân quả.</p>
+  </details>
+</main>
+<script src="model.js"></script>
+<script src="preview.js"></script>
+</html>
