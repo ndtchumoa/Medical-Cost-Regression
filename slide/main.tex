@@ -1,0 +1,97 @@
+\documentclass[t,aspectratio=169]{beamer}
+\usepackage[utf8]{vietnam}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\def\slideContentLeftMargin{.65cm}
+\def\slideContentRightMargin{.65cm}
+\def\hustHeaderHeight{.86cm}
+\usepackage[blue,169]{beamerthemeHUST}
+\definecolor{navy}{HTML}{003366}
+\definecolor{crimson}{HTML}{C31930}
+\definecolor{mist}{HTML}{EDF3F8}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block body}{fg=black,bg=mist}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{itemize item}{\small\textbullet}
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{frametitle continuation}{}
+\renewcommand{\arraystretch}{1.18}
+\title{Xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân}
+\author{Nguyễn Đức Thành, Hồ Thị Trang Uyên}
+\newcommand{\backdrop}[1]{\setbeamertemplate{background}{\includegraphics[width=\paperwidth,height=\paperheight]{\hustbg{#1}}}}
+\newcommand{\badge}[1]{\colorbox{navy}{\makebox[1.45em]{\strut\color{white}\bfseries #1}}}
+\setbeamertemplate{section in toc}{\badge{\inserttocsectionnumber}\quad{\color{navy}\bfseries\inserttocsection}\par}
+\newif\ifchapters
+\setbeamertemplate{frametitle}{%
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)}]
+\fill[navy] (0,0) rectangle (16,-1.18);
+\fill[white] (0,-1.18) rectangle (16,-1.33);
+\fill[crimson] (0,-1.25) rectangle (16,-1.33);
+\ifchapters
+\foreach \labeltext [count=\i] in {Tổng quan,Dữ liệu,Kiểm định,Hồi quy,Độ nhạy,Kết luận}{
+\ifnum\i=\value{section}\def\bgcol{navy}\def\fgcol{white}\else\def\bgcol{white}\def\fgcol{navy}\fi
+\node[fill=\bgcol,text=\fgcol,minimum width=2.665cm,minimum height=.46cm,inner sep=0pt,font=\scriptsize\bfseries] at ({(\i-.5)*16/6},-.23) {\hyperlink{part\i}{\strut\labeltext}};
+}
+\def\ty{-.82}
+\else\def\ty{-.59}\fi
+\node[anchor=west,text=white,font=\large,inner sep=0pt] at (.48,\ty) {\insertframetitle};
+\end{scope}
+\begin{scope}[shift={(current page.south west)},font=\tiny\bfseries,text=navy]
+\fill[white] (.98,0) rectangle (16,.92);
+\draw[crimson,line width=.65pt] (1,.58)--(15.65,.58);
+\node[anchor=west] at (1,.30) {Nhóm 10 -- MI3031};
+\node at (8,.30) {Hồi quy tuyến tính bội cho chi phí y tế cá nhân};
+\node[anchor=east] at (15.7,.30) {Hà Nội, 12/2026\qquad\insertframenumber\,/\,\inserttotalframenumber};
+\end{scope}
+\end{tikzpicture}}
+\AtBeginSection[]{
+{\backdrop{end-empty}
+\begin{frame}[plain,c]
+\vspace*{1.25cm}\hypertarget{part\thesection}{}
+\hspace*{5.55cm}\badge{\thesection}\quad\parbox{7.8cm}{\color{navy}\bfseries\insertsection}
+\end{frame}}}
+\begin{document}
+{\backdrop{title}
+\begin{frame}[plain]
+\vspace*{1.95cm}
+{\fontsize{19}{23}\selectfont\bfseries\color{navy}
+XÂY DỰNG VÀ ĐÁNH GIÁ\\
+MÔ HÌNH HỒI QUY TUYẾN TÍNH BỘI\\
+CHO CHI PHÍ Y TẾ CÁ NHÂN\par}
+\medskip
+{\color{hustprimary}\bfseries Người thực hiện:\par}
+{\small Nguyễn Đức Thành -- 202419099\\
+Hồ Thị Trang Uyên -- 202419118\par}
+\smallskip
+{\small\bfseries\color{hustprimary} Suy luận thống kê (MI3031) -- Nhóm 10 -- Lớp 174387\par}
+{\footnotesize Giảng viên hướng dẫn: PGS. TS. Nguyễn Thị Thu Thủy\\
+Hà Nội, tháng 12 năm 2026\par}\end{frame}}
+\backdrop{content-full}
+\begin{frame}{Nội dung trình bày}
+\tableofcontents
+\end{frame}
+\chapterstrue
+\input{01_intro}
+\input{02_data}
+\input{03_test}
+\input{04_regression}
+\input{05_sensitivity}
+\input{06_conclusion}
+\chaptersfalse
+\begin{frame}{Tài liệu tham khảo}
+  \begin{thebibliography}{99}
+    \bibitem{c3} Nguyễn Thị Thu Thủy. \emph{MI3031, Chương 3. Kiểm định giả thuyết}, mục 3.3.2, 2025.
+    \bibitem{c4} Nguyễn Thị Thu Thủy. \emph{MI3031, Chương 4. Hồi quy và tương quan}, mục 4.1.6 và 4.3, 2025.
+    \bibitem{insurance} Miri Choi. \href{https://www.kaggle.com/datasets/mirichoi0218/insurance/data}{\emph{Medical Cost Personal Datasets}}, Kaggle.
+    \bibitem{liver} CRAN. \href{https://cran.r-project.org/web/packages/liver/liver.pdf}{\emph{Tài liệu gói liver}}, mục dữ liệu bảo hiểm mô phỏng.
+  \end{thebibliography}
+\end{frame}
+\backdrop{section}
+\begin{frame}[plain,c]
+\vspace*{1.2cm}\centering\color{white}
+{\LARGE\bfseries CẢM ƠN ĐÃ LẮNG NGHE!\par}
+\bigskip{\large Hỏi đáp}
+\end{frame}
+\end{document}

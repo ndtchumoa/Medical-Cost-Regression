@@ -1,0 +1,20 @@
+% !TeX root = main.tex
+\section[Hồi quy]{Hồi quy tuyến tính bội}
+\begin{frame}{Chênh lệch sau khi hiệu chỉnh theo tuổi và BMI}
+  \begin{block}{Mô hình chính}
+    \[
+      \widehat{Y}=-11\,676{,}83+259{,}55X_1+322{,}62X_2+23\,823{,}68X_3.
+    \]
+    $X_1$ là tuổi, $X_2$ là BMI. Biến $X_3$ bằng 1 nếu hút thuốc và bằng 0 nếu không hút thuốc.
+  \end{block}
+  \begin{itemize}
+    \item Ở cùng tuổi và BMI, chênh lệch ước lượng là \textbf{23.823,68 USD}, cao hơn chênh lệch trực tiếp 207,72 USD.
+    \item Mô hình giải thích khoảng 74,75\% biến thiên chi phí trong mẫu.
+  \end{itemize}
+\end{frame}
+\begin{frame}{Độ phân tán của phần dư khác nhau giữa hai nhóm}
+  \medskip\centering
+  \includegraphics[width=.92\linewidth]{diag.png}\par
+  \medskip
+  Nhóm hút thuốc có phần dư phân tán rộng hơn. Cần thận trọng khi diễn giải các kiểm định dựa trên giả thiết phương sai không đổi.
+\end{frame}

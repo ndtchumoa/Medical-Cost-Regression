@@ -26,7 +26,7 @@
 
 - [ ] **Chốt dữ liệu.** Thành bàn giao quy ước biến, thứ tự hồ sơ và bảng mô tả cho Uyên trước khi chạy hồi quy.
 - [ ] **Chốt kết quả.** Uyên bàn giao các phép tính và hình phần dư cho Thành. Cả hai đối chiếu câu 1 ở Chương 4, câu 2–4 và câu bổ sung ở Chương 5.
-- [ ] **Kiểm tra sản phẩm.** Hai thành viên chạy chéo notebook trong `notebooks/`. Thành chạy demo trong `demo/`. Cả hai đối chiếu số liệu dùng trong `report/` và `slides/`.
+- [ ] **Kiểm tra sản phẩm.** Hai thành viên chạy chéo notebook trong `notebooks/`. Thành chạy demo trong `demo/`. Cả hai đối chiếu số liệu dùng trong `report/` và `slide/`.
 - [ ] **Tổng duyệt.** Uyên trình bày 4–5 phút, Thành trình bày và demo 5–7 phút, cả hai dành 1–2 phút kết luận. Chuẩn bị trả lời về tính độc lập, phương sai thay đổi và lý do giữ mô hình ba biến.
 - [ ] **Chốt bản nộp.** Hai thành viên xác nhận sản phẩm thực tế, cập nhật Phụ lục E và lưu phiên bản đã kiểm tra.
 

@@ -12,6 +12,16 @@
 /report/*.synctex.gz
 /report/*.toc
 /report/*.xdv
+/slide/*.aux
+/slide/*.fdb_latexmk
+/slide/*.fls
+/slide/*.log
+/slide/*.nav
+/slide/*.out
+/slide/*.snm
+/slide/*.synctex.gz
+/slide/*.toc
+/slide/*.vrb
 __pycache__/
 .venv/
 .ipynb_checkpoints/

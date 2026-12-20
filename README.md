@@ -4,7 +4,7 @@
 
 [Đọc báo cáo (PDF)](report/main.pdf) · [Đề cương](docs/proposal.md) · [Notebook phân tích](notebooks/) · [Phân công công việc](docs/work_plan.md)
 
-Bài tập lớn Suy luận thống kê (MI3031) của Nhóm 10, lớp 174387. Trên 1.338 hồ sơ bảo hiểm mô phỏng, chi phí trung bình của nhóm hút thuốc cao hơn nhóm không hút thuốc **23.615,96 USD**. Khi so sánh ở cùng tuổi và BMI, chênh lệch ước lượng theo mô hình là **23.823,68 USD**.
+Bài tập lớn Suy luận thống kê (MI3031). Trên 1.338 hồ sơ bảo hiểm mô phỏng, chi phí trung bình của nhóm hút thuốc cao hơn nhóm không hút thuốc **23.615,96 USD**. Khi so sánh ở cùng tuổi và BMI, chênh lệch ước lượng theo mô hình là **23.823,68 USD**.
 
 ## Tổng quan
 
@@ -69,8 +69,8 @@ Medical-Cost-Regression/
 ├── scripts/          Chạy lại toàn bộ notebook
 ├── tests/            Kiểm thử kết quả thống kê
 ├── report/           Mã LaTeX, chương trình tạo hình và PDF
-├── demo/             Ứng dụng minh họa dự kiến
-├── slides/           Bài thuyết trình dự kiến
+├── demo/             Ứng dụng minh họa React và FastAPI
+├── slide/            Bài thuyết trình Beamer và bản PDF
 └── requirements.txt  Phiên bản thư viện Python
 ```
 
