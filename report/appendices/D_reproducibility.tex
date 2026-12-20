@@ -1,19 +1,22 @@
-% !TeX root = ../main.tex
+﻿% !TeX root = ../main.tex
 \chapter{Hướng dẫn tái lập kết quả thực nghiệm}
 \section{Dữ liệu và môi trường}
-Đặt tệp dữ liệu gốc \texttt{insurance.csv} \cite{insurance} trong thư mục \texttt{data/} cùng cấp với \texttt{report/}. Giữ thứ tự hồ sơ để đối chiếu các số thứ tự trong Phụ lục A. Mã phân tích nằm tại \texttt{report/analysis.py}.
-\section{Chạy phân tích}
-Từ thư mục gốc dự án trên Windows, dùng Python 3 và cài các thư viện nếu cần.
+Giữ nguyên thứ tự hồ sơ trong \texttt{data/insurance.csv} \cite{insurance} để đối chiếu với Phụ lục A. Từ thư mục gốc trên Windows, cài thư viện và chạy phân tích bằng Python 3.14.
 \begin{verbatim}
-py -m pip install numpy pandas scipy matplotlib
-py report/analysis.py
+py -3.14 -m pip install -r requirements.txt
+py -3.14 report/analysis.py
 \end{verbatim}
-Chương trình lần lượt in kết quả mô hình chính, mô hình mở rộng và mô hình ba biến sau khi bỏ dòng trùng. Mỗi hàng của bảng hệ số gồm ước lượng, sai số chuẩn, thống kê kiểm định, giá trị p và hai cận của khoảng tin cậy. Giá trị p rất nhỏ có thể hiển thị là 0 do giới hạn tính toán. Các hình được ghi vào \texttt{report/figures/}.
-\section{Đối chiếu và biên dịch}
-Kiểm tra cỡ mẫu 1.338, hạng ma trận 4 và hệ số hút thuốc 23.823,68 USD của mô hình chính. Các bảng trong báo cáo được nhập từ kết quả làm tròn, cần đối chiếu lại nếu thay dữ liệu.
+\section{Kiểm tra kết quả}
+Chương trình lần lượt in kết quả mô hình chính, mô hình mở rộng và mô hình ba biến sau khi bỏ dòng trùng. Với mô hình chính, kiểm tra cỡ mẫu 1.338, hạng ma trận 4 và hệ số hút thuốc 23.823,68 USD. Giá trị p rất nhỏ có thể hiển thị là 0 do giới hạn tính toán.
+\section{Notebook và ứng dụng minh họa}
+Nguyễn Đức Thành phụ trách notebook 01 (khám phá dữ liệu) và 02 (kiểm định hai kỳ vọng). Hồ Thị Trang Uyên phụ trách notebook 03 (hồi quy bội) và 04 (phân tích độ nhạy). Mỗi notebook đọc độc lập dữ liệu gốc. Chạy cả bốn bằng lệnh sau.
+\begin{verbatim}
+py -3.14 scripts/run_notebooks.py
+\end{verbatim}
+Trong khi ứng dụng minh họa đang được lên kế hoạch, có thể đối chiếu hai trạng thái hút thuốc bằng phương trình ở mục 5.2.
+\section{Biên dịch báo cáo}
+Kiểm tra hình trong \texttt{report/figures/} và cập nhật các bảng thủ công nếu dữ liệu thay đổi. Biên dịch bằng XeLaTeX và BibTeX.
 \begin{verbatim}
 cd report
 latexmk -xelatex main.tex
 \end{verbatim}
-\section{Notebook và ứng dụng minh họa}
-Phiên bản hiện tại sử dụng chương trình Python. Notebook và ứng dụng minh họa chưa được triển khai. Có thể đối chiếu hai trường hợp cùng tuổi và BMI bằng phương trình ở mục 5.2.

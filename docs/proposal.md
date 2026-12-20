@@ -63,7 +63,7 @@ Bộ [`insurance.csv`](../data/insurance.csv) gồm 1.338 hồ sơ mô phỏng v
 ## 5. Sản phẩm dự kiến
 
 - [**Báo cáo**](../report/main.tex) trình bày đầy đủ phương pháp, kết quả và giới hạn.
-- **Notebook** dự kiến sử dụng [mã phân tích Python](../report/analysis.py) để tái lập bảng, đồ thị và các phép tính trong báo cáo.
+- **[Bốn notebook](../notebooks/)** dùng các hàm trong [src](../src/) để tái lập và đối chiếu kết quả với [mã phân tích của báo cáo](../report/analysis.py).
 - **Slide** tóm tắt kết quả để trình bày trong 10–15 phút.
 - **Demo bổ sung** minh họa hai mức chi phí ước lượng cho cùng tuổi và BMI ở hai trạng thái hút thuốc.
 
@@ -77,4 +77,4 @@ Bộ [`insurance.csv`](../data/insurance.csv) gồm 1.338 hồ sơ mô phỏng v
 
 ## 7. Phân công toàn dự án
 
-Xem [kế hoạch phân công và kiểm tra sản phẩm](work_plan.md). Phụ lục E tóm tắt trách nhiệm của hai thành viên trong toàn bộ dự án.
+Nguyễn Đức Thành phụ trách notebook 01–02 (khám phá dữ liệu và kiểm định hai kỳ vọng). Hồ Thị Trang Uyên phụ trách notebook 03–04 (hồi quy tuyến tính bội và phân tích độ nhạy). Hai thành viên chạy lại notebook của nhau để kiểm tra chéo. Xem [kế hoạch phân công và kiểm tra sản phẩm](work_plan.md). Phụ lục E tóm tắt trách nhiệm của hai thành viên trong toàn bộ dự án.
