@@ -1,74 +1,174 @@
 % !TeX root = ../main.tex
 \chapter{Cơ sở lý thuyết}
+
 \section{Mẫu ngẫu nhiên và thống kê mô tả}
-Theo Chương 1 của bài giảng MI3031 \cite{c1}, xét mẫu ngẫu nhiên $W_X=(X_1,\ldots,X_n)$ gồm các biến ngẫu nhiên độc lập, cùng phân phối với $X$. Ký hiệu $\mu=E(X)$ và $\sigma^2=V(X)$. Trung bình mẫu và phương sai mẫu hiệu chỉnh là
-\begin{equation}
+Theo Chương 1 của bài giảng MI3031 \cite{c1}, xét mẫu ngẫu nhiên $W_X=(X_1,\ldots,X_n)$ gồm các biến ngẫu nhiên độc lập, cùng phân phối với $X$. Ký hiệu $\mu=E(X)$ là kỳ vọng và $\sigma^2=V(X)$ là phương sai của tổng thể. Trung bình mẫu và phương sai mẫu hiệu chỉnh lần lượt là
+\[
 \overline X=\frac{1}{n}\sum_{i=1}^n X_i,\qquad
 S^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\overline X)^2.
-\end{equation}
-Với mẫu cụ thể, các giá trị tương ứng là $\bar x$ và $s^2$. Độ lệch chuẩn $s$ cùng đơn vị với dữ liệu. Trung vị chia dãy đã sắp xếp thành hai nửa và ít nhạy với các khoản chi phí rất lớn hơn trung bình.
+\]
+Với mẫu cụ thể, các giá trị tương ứng được ký hiệu là $\bar x$ và $s^2$; độ lệch chuẩn mẫu là $s=\sqrt{s^2}$. Trung bình mô tả mức chi phí trung bình, trong khi trung vị và các tứ phân vị giúp mô tả vị trí và độ phân tán của dữ liệu. Các đại lượng này được sử dụng để so sánh đặc điểm và chi phí của hai nhóm hút thuốc và không hút thuốc.
+
 \section{Khoảng tin cậy cho hiệu hai kỳ vọng}
-Xét hai mẫu độc lập có kích thước $n_1,n_2$ đủ lớn. Đặt $\Delta=\mu_1-\mu_2$. Theo mục 2.3 \cite{c2}, khoảng tin cậy xấp xỉ mức $1-\alpha$ cho $\Delta$ có hai đầu mút
+Xét hai mẫu ngẫu nhiên độc lập có kích thước $n_1,n_2$ đủ lớn, với kỳ vọng lần lượt là $\mu_1,\mu_2$. Đặt $\Delta=\mu_1-\mu_2$. Khoảng tin cậy xấp xỉ mức $1-\alpha$ cho hiệu hai kỳ vọng theo mục 2.3 của bài giảng \cite{c2} là
 \begin{equation}
-(\bar x_1-\bar x_2)\ \pm\ z_{\alpha/2}
-\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}.
+\left(\bar x_1-\bar x_2-z_{\alpha/2}
+\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}};\
+\bar x_1-\bar x_2+z_{\alpha/2}
+\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}\right).
 \end{equation}
-Ở đây $P(Z>z_{\alpha/2})=\alpha/2$ với $Z\sim N(0,1)$. Khi lặp lại cách lấy mẫu và lập khoảng theo cùng quy tắc, tỷ lệ khoảng chứa $\Delta$ xấp xỉ $1-\alpha$.
+Ở đây, $z_{\alpha/2}$ là giá trị tới hạn đuôi phải của phân phối chuẩn tắc, tức $P(Z>z_{\alpha/2})=\alpha/2$ với $Z\sim N(0,1)$. Với mức tin cậy 95\%, $\alpha=0{,}05$ và $z_{0{,}025}\simeq1{,}96$. Khoảng tin cậy được lập cho hiệu kỳ vọng của hai tổng thể, không phải cho chênh lệch chi phí của hai cá nhân cụ thể.
+
 \section{Kiểm định giả thuyết về hai kỳ vọng}
-Theo mục 3.3.2, công thức (30)--(31) \cite{c3}, xét $H_0:\Delta=\Delta_0$ và $H_1:\Delta\ne\Delta_0$. Khi $H_0$ đúng và $n_1,n_2\ge30$, tiêu chuẩn
-\begin{equation}
+Theo mục 3.3.2, công thức (30)--(31), trong trường hợp hai mẫu độc lập có kích thước lớn \cite[tr. 119--122]{c3}, xét kiểm định hai phía
+\[
+H_0:\mu_1-\mu_2=\Delta_0,\qquad
+H_1:\mu_1-\mu_2\ne\Delta_0.
+\]
+Khi $H_0$ đúng, $n_1\geq30$, $n_2\geq30$ và các điều kiện lấy mẫu được thỏa mãn, tiêu chuẩn kiểm định
+\[
 Z_0=\frac{(\overline X_1-\overline X_2)-\Delta_0}
 {\sqrt{S_1^2/n_1+S_2^2/n_2}}
-\end{equation}
-có phân phối xấp xỉ chuẩn tắc dưới các giả thiết lấy mẫu đã nêu. Với giá trị quan sát $z_0$, bác bỏ $H_0$ nếu
-\[
-z_0\in W_\alpha=(-\infty;-z_{\alpha/2})\cup(z_{\alpha/2};+\infty).
 \]
-Giá trị $p$ hai phía xấp xỉ $2[1-\Phi(|z_0|)]$, với $\Phi$ là hàm phân phối chuẩn tắc. Mức ý nghĩa $\alpha$ được chọn trước để kiểm soát xác suất bác bỏ nhầm $H_0$.
-\section{Hồi quy tuyến tính bội}
-\subsection{Mô hình và phương pháp bình phương nhỏ nhất}
-Theo mục 4.3 \cite{c4}, với $k$ biến giải thích và $p=k+1$ tham số, mô hình có dạng
+có phân phối xấp xỉ chuẩn tắc. Từ hai mẫu cụ thể, tính
 \begin{equation}
-Y_i=\beta_0+\sum_{j=1}^{k}\beta_jx_{ij}+\varepsilon_i,\qquad
-\mathbf y=X\boldsymbol\beta+\boldsymbol\varepsilon.
+z_0=\frac{(\bar x_1-\bar x_2)-\Delta_0}
+{\sqrt{s_1^2/n_1+s_2^2/n_2}}.
 \end{equation}
-Cột đầu của $X$ gồm các số 1. Khi $X^\top X$ khả nghịch, nghiệm cực tiểu hóa tổng bình phương phần dư là
+Với mức ý nghĩa $\alpha$, miền bác bỏ là
 \[
-\widehat{\boldsymbol\beta}=(X^\top X)^{-1}X^\top\mathbf y,\quad
-\widehat{\mathbf y}=X\widehat{\boldsymbol\beta},\quad e_i=y_i-\widehat y_i.
+W_\alpha=(-\infty;-z_{\alpha/2})\cup(z_{\alpha/2};+\infty).
 \]
-\subsection{Giả thiết 2 và ước lượng phương sai}
-Bài giảng nêu bốn điều kiện cho mô hình bội \cite{c4}.
+Nếu $z_0\in W_\alpha$, bác bỏ $H_0$; nếu $z_0\notin W_\alpha$, chưa có cơ sở bác bỏ $H_0$. Trong nghiên cứu này, nhóm chọn $\Delta_0=0$ và $\alpha=0{,}05$ để so sánh kỳ vọng chi phí giữa hai nhóm. Kết quả phụ thuộc vào các điều kiện áp dụng kiểm định.
+
+\section{Hồi quy tuyến tính bội}
+\subsection{Mô hình hồi quy tuyến tính bội}
+Xét $k$ biến giải thích $x_1,\ldots,x_k$, biến phụ thuộc $Y$ và sai số ngẫu nhiên $\varepsilon$. Mô hình hồi quy tuyến tính bội có dạng \cite[tr. 155--157]{c4}
+\[
+Y=\beta_0+\beta_1x_1+\cdots+\beta_kx_k+\varepsilon,
+\]
+trong đó $\beta_0$ là hệ số chặn và $\beta_1,\ldots,\beta_k$ là các hệ số hồi quy riêng. Với điều kiện kỳ vọng của sai số bằng 0 khi biết các biến giải thích, hàm hồi quy lý thuyết là
+\[
+E(Y\mid x_1,\ldots,x_k)=\beta_0+\sum_{j=1}^k\beta_jx_j.
+\]
+Hệ số $\beta_j$ biểu diễn mức thay đổi của kỳ vọng $Y$ khi $x_j$ tăng một đơn vị và các biến giải thích còn lại không đổi.
+
+Với $n$ quan sát và $p=k+1$ tham số, biểu diễn các phương trình hồi quy dưới dạng ma trận \cite[tr. 161--162]{c4}:
+\[
+\mathbf y=X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad
+X=\begin{pmatrix}
+1&x_{11}&\cdots&x_{1k}\\
+1&x_{21}&\cdots&x_{2k}\\
+\vdots&\vdots&\ddots&\vdots\\
+1&x_{n1}&\cdots&x_{nk}
+\end{pmatrix}.
+\]
+Ma trận $X$ có kích thước $n\times p$, $\mathbf y$ và $\boldsymbol\varepsilon$ có kích thước $n\times1$, còn $\boldsymbol\beta$ có kích thước $p\times1$.
+
+\subsection{Giả thiết của mô hình}
+Các giả thiết được ký hiệu là Giả thiết I và Giả thiết II (tương ứng Giả thiết 1 và Giả thiết 2 trong bài giảng).
+
+Giả thiết I đặt điều kiện lên sai số ngẫu nhiên: các sai số độc lập, có kỳ vọng bằng 0, có cùng phương sai $\sigma^2$ và có phân phối chuẩn \cite[tr. 19]{c4}.
+
+Giả thiết II đối với hồi quy tuyến tính bội gồm bốn điều kiện \cite[tr. 163]{c4}:
 \begin{enumerate}
 \item Việc ước lượng dựa trên mẫu ngẫu nhiên $(X,\mathbf y)$.
 \item $E(\boldsymbol\varepsilon\mid X)=\mathbf 0$.
-\item $E(\boldsymbol\varepsilon\boldsymbol\varepsilon^\top\mid X)=\sigma^2 I_n$, tức phương sai không đổi và các sai số không tương quan có điều kiện.
-\item $X^\top X$ khả nghịch.
+\item $E(\boldsymbol\varepsilon\boldsymbol\varepsilon^\top\mid X)=\sigma^2 I_n$, tức phương sai sai số không đổi và các sai số không tương quan có điều kiện.
+\item Tồn tại ma trận nghịch đảo $(X^\top X)^{-1}$.
 \end{enumerate}
-Theo công thức (73), ước lượng phương sai sai số là
-\[
-s^2=\frac{SSE}{n-p}=\frac{\sum_{i=1}^n e_i^2}{n-k-1}.
-\]
-\subsection{Kiểm định và khoảng tin cậy}
-Kiểm định từng phần, còn gọi là kiểm định biên, xét đóng góp riêng của biến thứ $j$ khi mô hình đã có các biến còn lại \cite{c4}. Với đối thuyết $H_1:\beta_j\ne0$, miền bác bỏ gồm các giá trị $|t_0|>t_{\alpha/2,n-p}$. Mức ý nghĩa thống kê của hệ số và mức tăng khả năng giải thích của mô hình trả lời hai câu hỏi khác nhau.
+Điều kiện thứ tư được kiểm tra thông qua hạng của ma trận $X$. Các điều kiện về lấy mẫu và sai số không thể được xác nhận chỉ từ hạng ma trận; cần đối chiếu thông tin dữ liệu và kết quả phân tích phần dư.
 
-Đặt $C=(X^\top X)^{-1}$ và $c_{jj}$ là phần tử đường chéo ứng với $\beta_j$. Khi bổ sung giả thiết sai số chuẩn có điều kiện, dưới $H_0:\beta_j=0$ ta có
+\subsection{Ước lượng bình phương cực tiểu}
+Phương pháp bình phương cực tiểu tìm $\widehat{\boldsymbol\beta}$ sao cho tổng bình phương phần dư đạt giá trị nhỏ nhất:
 \[
-T_0=\frac{\widehat\beta_j}{s\sqrt{c_{jj}}}\sim t_{n-p},\qquad
-\text{hai đầu mút khoảng tin cậy}\quad
-\widehat\beta_j\pm t_{\alpha/2,n-p}s\sqrt{c_{jj}}.
+S(\boldsymbol\beta)=(\mathbf y-X\boldsymbol\beta)^\top
+(\mathbf y-X\boldsymbol\beta).
 \]
-Để kiểm định đồng thời $H_0:\beta_1=\cdots=\beta_k=0$ với đối thuyết có ít nhất một hệ số góc khác 0, dùng
+Giải hệ phương trình chuẩn
 \[
-F_0=\frac{SSR/k}{SSE/(n-p)},\qquad
-SSR=\sum_i(\widehat y_i-\bar y)^2.
+X^\top X\widehat{\boldsymbol\beta}=X^\top\mathbf y
 \]
-Bác bỏ $H_0$ khi giá trị quan sát vượt phân vị đuôi phải mức $\alpha$ của phân phối $F(k,n-p)$.
-\subsection{Hệ số xác định}
-Với hệ số chặn, $SST=\sum_i(y_i-\bar y)^2=SSR+SSE$. Khi đó
+thu được nghiệm duy nhất khi $X^\top X$ khả nghịch \cite[tr. 164--166]{c4}:
+\begin{equation}
+\widehat{\boldsymbol\beta}=(X^\top X)^{-1}X^\top\mathbf y.
+\end{equation}
+Vectơ giá trị ước lượng là $\widehat{\mathbf y}=X\widehat{\boldsymbol\beta}$ và phần dư tại quan sát thứ $i$ là $e_i=y_i-\widehat y_i$. Ước lượng phương sai sai số được tính theo công thức (73) \cite[tr. 174--175]{c4}:
 \[
-R^2=1-\frac{SSE}{SST},\qquad R^2_{\mathrm{adj}}=1-\frac{SSE/(n-p)}{SST/(n-1)}.
+SSE=\sum_{i=1}^{n}e_i^2,\qquad
+s^2=\frac{SSE}{n-p}.
 \]
-Hệ số hiệu chỉnh tính đến số tham số, giúp so sánh các mô hình trên cùng mẫu.
+Dưới Giả thiết II, $E(\widehat{\boldsymbol\beta}\mid X)=\boldsymbol\beta$. Đặt $C=(X^\top X)^{-1}$, ma trận hiệp phương sai của ước lượng là $\sigma^2 C$. Thay $\sigma^2$ bằng $s^2$, sai số chuẩn ước lượng của hệ số hồi quy thứ $j$ là \cite[tr. 176--180]{c4}
+\[
+se(\widehat\beta_j)=\sqrt{s^2C_{jj}},\qquad j=0,1,\ldots,k.
+\]
+
+\subsection{Phân tích phương sai và kiểm định ý nghĩa của hồi quy}
+Với mô hình có hệ số chặn, tổng bình phương toàn phần, tổng bình phương hồi quy và tổng bình phương phần dư được xác định bởi
+\[
+\begin{aligned}
+SST&=\sum_{i=1}^n(y_i-\bar y)^2,\\
+SSR&=\sum_{i=1}^n(\widehat y_i-\bar y)^2,\\
+SSE&=\sum_{i=1}^n(y_i-\widehat y_i)^2.
+\end{aligned}
+\]
+Theo tính chất của ước lượng bình phương cực tiểu, $SST=SSR+SSE$. Bậc tự do tương ứng là $n-1$, $k$ và $n-p$.
+
+Kiểm định ý nghĩa của hồi quy xét cặp giả thuyết \cite[tr. 181--188]{c4}:
+\[
+H_0:\beta_1=\beta_2=\cdots=\beta_k=0,\qquad
+H_1:\text{có ít nhất một }\beta_j\ne0,\ j=1,\ldots,k.
+\]
+Dưới $H_0$ và các giả thiết của mô hình, tiêu chuẩn kiểm định là
+\[
+F_0=\frac{SSR/k}{SSE/(n-p)}=\frac{MSR}{MSE}\sim F(k,n-p).
+\]
+Tính giá trị quan sát $f_0$ và so sánh với giá trị tới hạn $f_\alpha(k,n-p)$; bác bỏ $H_0$ nếu $f_0$ thuộc miền bác bỏ
+\[
+W_\alpha=(f_\alpha(k,n-p);+\infty).
+\]
+Kết luận bác bỏ $H_0$ cho thấy ít nhất một hệ số góc khác 0 dưới các giả thiết suy luận; không kết luận được từ riêng kiểm định này rằng mọi hệ số đều khác 0.
+
+\subsection{Hệ số xác định và hệ số xác định hiệu chỉnh}
+Hệ số xác định $R^2$ mô tả phần biến thiên của biến phụ thuộc quanh trung bình mẫu được giải thích bởi mô hình hồi quy \cite[tr. 189]{c4}:
+\[
+R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}.
+\]
+Khi bổ sung một biến giải thích trên cùng mẫu, $R^2$ không giảm. Vì vậy, khi so sánh các mô hình có số biến khác nhau, sử dụng hệ số xác định hiệu chỉnh theo công thức (82) \cite[tr. 196--197]{c4}:
+\[
+R^2_{\mathrm{adj}}=1-\frac{SSE/(n-p)}{SST/(n-1)}.
+\]
+Trên cùng mẫu, $R^2_{\mathrm{adj}}$ tăng nếu bình phương trung bình phần dư $SSE/(n-p)$ giảm. Các chỉ tiêu này được dùng để đánh giá mức độ phù hợp trong mẫu.
+
+\subsection{Kiểm định giả thuyết về hệ số hồi quy riêng}
+Kiểm định hệ số hồi quy riêng, còn gọi là kiểm định biên, dùng để xem xét đóng góp của từng biến giải thích khi mô hình đã chứa các biến còn lại \cite[tr. 198--203]{c4}. Với hệ số thứ $j$, xét
+\[
+H_0:\beta_j=\beta_{j0},\qquad H_1:\beta_j\ne\beta_{j0}.
+\]
+Dưới $H_0$ và Giả thiết I, II, tiêu chuẩn kiểm định Student có dạng
+\[
+T_0=\frac{\widehat\beta_j-\beta_{j0}}{se(\widehat\beta_j)}
+\sim t(n-p).
+\]
+Từ mẫu, tính giá trị quan sát $t_0$; miền bác bỏ hai phía tại mức ý nghĩa $\alpha$ là
+\[
+W_\alpha=\{t_0:\ |t_0|>t_{\alpha/2}(n-p)\}.
+\]
+Bác bỏ $H_0$ nếu $t_0\in W_\alpha$. Trong nghiên cứu, nhóm xét $\beta_{j0}=0$ để đánh giá ý nghĩa thống kê của từng hệ số. Khoảng tin cậy mức $1-\alpha$ cho $\beta_j$ được xác định từ cùng phân phối Student, với hai đầu mút
+\[
+\widehat\beta_j\pm t_{\alpha/2}(n-p)\,se(\widehat\beta_j).
+\]
+Khoảng tin cậy không chứa 0 tương ứng với kết luận bác bỏ $H_0:\beta_j=0$ trong kiểm định hai phía ở mức $\alpha$. Các kết luận kiểm định và khoảng tin cậy phụ thuộc vào việc các giả thiết suy luận được thỏa mãn.
+
+Khi bổ sung biến giải thích, cần xem xét cả kết quả kiểm định hệ số của biến bổ sung và sự thay đổi của hệ số xác định hiệu chỉnh \cite[tr. 201]{c4}. Đây là cơ sở đánh giá mô hình mở rộng của nghiên cứu.
+
 \section{Phân tích phần dư}
-Đồ thị $e_i$ theo $\widehat y_i$ giúp nhận biết xu hướng cong hoặc độ phân tán thay đổi. Đồ thị phân vị chuẩn cho thấy phần dư có lệch khỏi đường tham chiếu ở hai đuôi hay không. Theo mục 4.1.6 của bài giảng về hồi quy đơn \cite{c4}, có thể dùng $d_i=e_i/s$ để nhận diện các phần dư lớn. Nhóm vận dụng ngưỡng $|d_i|>2$ trong hồi quy bội như dấu hiệu cần xem xét. Ngưỡng này không phải quy tắc loại hồ sơ. Các đồ thị này không xác minh được cơ chế chọn mẫu.
+Phần dư $e_i=y_i-\widehat y_i$ là chênh lệch giữa giá trị quan sát và giá trị ước lượng, không đồng nhất với sai số ngẫu nhiên $\varepsilon_i$. Phân tích phần dư giúp nhận diện dấu hiệu về dạng tuyến tính, phương sai không đổi và phân phối chuẩn của sai số \cite[tr. 87--91]{c4}.
+
+Nhóm vận dụng phần dư chuẩn hóa từ hồi quy đơn:
+\[
+d_i=\frac{e_i}{s},\qquad s=\sqrt{\frac{SSE}{n-p}},\quad i=1,\ldots,n.
+\]
+Nếu sai số có phân phối chuẩn và mô hình phù hợp, khoảng 95\% các giá trị phần dư chuẩn hóa nằm trong khoảng $(-2;2)$. Các quan sát có $|d_i|>2$ được xem xét riêng, không tự động loại bỏ.
+
+Đồ thị phần dư $e_i$ theo giá trị ước lượng $\widehat y_i$ giúp nhận biết phần dư có phân tán tương đối đều quanh 0 hay không. Đồ thị phân vị chuẩn (đồ thị xác suất chuẩn) giúp xem xét mức độ sai lệch khỏi phân phối chuẩn. Các đồ thị cung cấp dấu hiệu khảo sát, không đủ để xác nhận toàn bộ Giả thiết I và II, đặc biệt là cơ chế lấy mẫu và kỳ vọng có điều kiện của sai số.

@@ -1,23 +1,35 @@
 % !TeX root = ../main.tex
 \chapter{Kết luận và hướng phát triển}
-\enlargethispage{1\baselineskip}
+
 \section{Tổng hợp kết quả}
-Trên 1.338 hồ sơ, nhóm hút thuốc chiếm khoảng một phần năm mẫu và có chi phí trung bình 32.050,23 USD. Mức tương ứng ở nhóm không hút thuốc là 8.434,27 USD. Cả trung bình và trung vị đều cho thấy cùng chiều chênh lệch.
+Nghiên cứu xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân trên 1.338 quan sát thuộc bộ dữ liệu bảo hiểm mô phỏng. Trong mẫu, có 274 quan sát hút thuốc (20,48\%) và 1.064 quan sát không hút thuốc (79,52\%). Nhóm hút thuốc có chi phí trung bình 32.050,23 USD, cao hơn mức 8.434,27 USD của nhóm không hút thuốc.
+
+Nhóm sử dụng kiểm định hai kỳ vọng để so sánh trực tiếp hai nhóm; phương pháp bình phương cực tiểu để xây dựng mô hình hồi quy; kiểm định F, kiểm định Student, khoảng tin cậy, hệ số xác định và phân tích phần dư để đánh giá mô hình. Kết quả được đối chiếu khi bổ sung số người phụ thuộc và khi loại bỏ một quan sát trùng lặp.
+
 \section{Trả lời câu hỏi nghiên cứu}
 \begin{enumerate}
-\item \textbf{Chênh lệch trực tiếp.} Chi phí trung bình của nhóm hút thuốc cao hơn 23.615,96 USD. Với giả thiết hai mẫu độc lập, kiểm định hai phía cho $z_0=32{,}75$ và $p<0{,}001$. Nhóm bác bỏ giả thuyết hai kỳ vọng bằng nhau ở mức 5\%. Khoảng tin cậy xấp xỉ 95\% cho chênh lệch là từ 22.202,72 đến 25.029,21 USD.
-\item \textbf{Mối liên hệ với từng biến.} Khi giữ cố định các biến còn lại, thêm một năm tuổi hoặc một đơn vị BMI lần lượt gắn với chi phí kỳ vọng cao hơn 259,55 USD hoặc 322,62 USD. Ở cùng tuổi và BMI, nhóm hút thuốc có chi phí kỳ vọng cao hơn 23.823,68 USD.
-\item \textbf{Mức độ phù hợp và các giả thiết.} Mô hình giải thích 74,75\% biến thiên chi phí trong mẫu ($R^2_{\mathrm{adj}}=0{,}7469$). Ma trận thiết kế có hạng đầy đủ. Độ lệch chuẩn phần dư ở nhóm hút thuốc gấp khoảng 1,81 lần nhóm còn lại, cho thấy dấu hiệu phương sai thay đổi. Đồ thị phân vị cũng lệch ở đuôi trên. Chưa đủ căn cứ xác nhận toàn bộ Giả thiết 2 hay điều kiện chuẩn của sai số.
-\item \textbf{Chênh lệch sau hiệu chỉnh.} Chênh lệch tăng 207,72 USD, tương đương khoảng 0,88\%. Khác biệt về tuổi và BMI giữa hai nhóm chỉ giải thích một phần nhỏ của khoảng cách quan sát được theo mô hình cộng.
+\item \textbf{Chênh lệch chi phí trực tiếp.} Hiệu trung bình mẫu theo chiều hút thuốc trừ không hút thuốc bằng 23.615,96 USD. Với điều kiện áp dụng kiểm định hai mẫu lớn, giá trị quan sát $z_0=32{,}75$ vượt ngưỡng 1,96, nên bác bỏ giả thuyết hai kỳ vọng bằng nhau ở mức ý nghĩa 5\%. Khoảng tin cậy xấp xỉ 95\% cho hiệu hai kỳ vọng là $(22\,202{,}72;25\,029{,}21)$ USD.
+
+\item \textbf{Mối liên hệ với từng biến giải thích.} Khi giữ các biến còn lại cố định, tăng một năm tuổi hoặc một đơn vị BMI gắn với chi phí kỳ vọng ước lượng cao hơn lần lượt 259,55 và 322,62 USD. Tại cùng tuổi và BMI, nhóm hút thuốc có chi phí kỳ vọng ước lượng cao hơn 23.823,68 USD. Kiểm định F và kiểm định Student cho kết luận bác bỏ các giả thuyết không tương ứng theo suy luận cổ điển, với điều kiện các giả thiết của mô hình được thỏa mãn.
+
+\item \textbf{Mức độ phù hợp và các giả thiết của mô hình.} Mô hình chính giải thích khoảng 74,75\% biến thiên chi phí trong mẫu, với $R^2_{\mathrm{adj}}=0{,}7469$. Ma trận thiết kế có hạng đầy đủ bằng 4 nên nghiệm bình phương cực tiểu tồn tại duy nhất. Tuy nhiên, có 72 quan sát với $|d_i|>2$, 16 giá trị ước lượng âm và chênh lệch độ lệch chuẩn phần dư giữa hai nhóm khoảng 1,81 lần. Đồ thị phân vị chuẩn cũng lệch ở đuôi trên. Do đó, chưa đủ cơ sở xác nhận toàn bộ Giả thiết I và II; kết quả kiểm định và khoảng tin cậy cần được diễn giải thận trọng.
+
+\item \textbf{Chênh lệch sau hiệu chỉnh theo tuổi và BMI.} Chênh lệch tăng từ 23.615,96 lên 23.823,68 USD, tức tăng 207,72 USD (khoảng 0,88\%). Trong mô hình cộng, khác biệt về tuổi và BMI trung bình giữa hai nhóm chỉ đóng góp một phần nhỏ vào chênh lệch chi phí quan sát.
 \end{enumerate}
 
-\noindent\textbf{Câu hỏi bổ sung.} Khi thêm số người phụ thuộc, $R^2_{\mathrm{adj}}$ tăng từ 0,7469 lên 0,7489. Hệ số tuổi, BMI và hút thuốc lần lượt giảm 1,70 USD, 0,76 USD và 12,28 USD, tính từ các ước lượng chưa làm tròn. Cả ba thay đổi đều dưới 1\% về độ lớn. Hệ số của biến bổ sung là 473,50 USD với $p\simeq0{,}000608$ theo kiểm định biên cổ điển. Nhóm giữ mô hình ba biến theo phạm vi nghiên cứu và dùng mô hình mở rộng để đánh giá độ ổn định của các hệ số.
+\noindent\textbf{Câu hỏi bổ sung.} Khi bổ sung biến số người phụ thuộc, hệ số của biến này bằng 473,50 USD, với $t_0=3{,}4364$ và khoảng tin cậy cổ điển 95\% $(203{,}19;743{,}81)$ USD. Hệ số xác định hiệu chỉnh tăng từ 0,7469 lên 0,7489; cả ba hệ số góc chung thay đổi dưới 1\%. Hệ số hút thuốc giảm 12,28 USD. Tuy nhiên, mô hình mở rộng vẫn có sự khác biệt rõ về độ phân tán phần dư giữa hai nhóm.
 
-Trong phép kiểm tra riêng ở Phụ lục A, bỏ một dòng trùng làm hệ số hút thuốc giảm 1,50 USD và không thay đổi kết luận của các kiểm định biên.
-\section{Ý nghĩa thống kê và thực tiễn}
-Giá trị $p$ nhỏ cho biết mức độ bất tương thích với giả thuyết không theo mô hình đã chọn. Độ lớn chênh lệch cho biết quy mô khác biệt trên thang USD. Đối với bài toán mô tả chi phí, trình bày riêng phân phối của từng nhóm giúp người đọc thấy đồng thời mức chi và độ phân tán mà trung bình chung che khuất.
+Khi loại bỏ riêng quan sát trùng lặp 582, hệ số hút thuốc giảm 1,50 USD và kết luận kiểm định Student của ba hệ số góc không đổi theo suy luận cổ điển. Như vậy, các kết quả chính tương đối ổn định trước hai thay đổi cụ thể đã khảo sát. Nhóm giữ mô hình ba biến trên đầy đủ 1.338 quan sát theo phạm vi nghiên cứu.
+
+\section{Ý nghĩa của kết quả}
+Mô hình hồi quy giúp định lượng chênh lệch chi phí giữa hai nhóm khi so sánh tại cùng tuổi và BMI. Việc kết hợp kiểm định hệ số hồi quy với hệ số xác định và phân tích phần dư cho phép nhận xét đồng thời về kết quả ước lượng, mức độ phù hợp và giới hạn của mô hình. Kết quả nghiên cứu có ý nghĩa mô tả đối với mẫu dữ liệu sử dụng; không được diễn giải thành mức chi phí chắc chắn hoặc mức tiết kiệm của một cá nhân nếu thay đổi tình trạng hút thuốc.
 
 \section{Hạn chế}
-Dữ liệu mô phỏng thiếu thông tin về cơ chế lấy mẫu và các đặc điểm sức khỏe khác. Mô hình áp đặt chênh lệch cố định dù biểu đồ cho thấy mức phân tán khác nhau. Không thể dùng hệ số hút thuốc để suy ra mức tiết kiệm của một cá nhân nếu người đó bỏ thuốc.
+\begin{itemize}
+\item Dữ liệu mô phỏng thiếu thông tin về quá trình lấy mẫu, mã định danh cá nhân và thời gian tích lũy chi phí, nên chưa thể xác nhận đầy đủ điều kiện mẫu ngẫu nhiên.
+\item Mô hình tuyến tính có một số hạn chế thể hiện qua đồ thị phần dư, độ phân tán khác nhau giữa hai nhóm và các giá trị ước lượng âm. Vì các giả thiết suy luận chưa được xác nhận đầy đủ, kết quả F, Student và khoảng tin cậy cần được xem xét dưới các điều kiện tương ứng.
+\item Việc so sánh hai mô hình và hai mẫu chỉ phản ánh những thay đổi đã khảo sát. Không khẳng định kết quả ổn định trước mọi cách lựa chọn biến hoặc mẫu dữ liệu.
+\end{itemize}
+
 \section{Hướng phát triển}
-Ưu tiên bổ sung tích $x_{i2}x_{i3}$ để kiểm tra liệu độ dốc theo BMI có khác nhau giữa hai nhóm. Tiếp theo, có thể so sánh sai số chuẩn cổ điển với sai số chuẩn vững khi phương sai thay đổi. Nếu mục tiêu chuyển sang dự báo, cần đánh giá trên mẫu riêng và so sánh sai số theo từng nhóm.
+Để tiếp tục nghiên cứu trong phạm vi các phương pháp hồi quy đã học, nhóm đề xuất sử dụng dữ liệu có quy trình lấy mẫu rõ ràng và đầy đủ hơn về các yếu tố liên quan đến chi phí. Dựa trên nhận xét đồ thị phần dư, có thể xem xét bổ sung biến giải thích phù hợp hoặc khảo sát các dạng hồi quy khác được trình bày trong nội dung đánh giá tính đủ của mô hình \cite[tr. 87--91]{c4}. Sau mỗi thay đổi, tiếp tục ước lượng, đối chiếu hệ số xác định hiệu chỉnh và phân tích phần dư để xem xét mức độ cải thiện của mô hình. Đây là hướng nghiên cứu tiếp theo, chưa được thực hiện trong báo cáo này.

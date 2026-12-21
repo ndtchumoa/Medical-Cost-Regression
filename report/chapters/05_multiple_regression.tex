@@ -1,129 +1,250 @@
 % !TeX root = ../main.tex
 \chapter{Xây dựng và đánh giá mô hình hồi quy tuyến tính bội}
+
 \section{Xây dựng mô hình}
 \subsection{Lựa chọn biến và phát biểu mô hình}
-Nhóm chọn tuổi và BMI để hiệu chỉnh chênh lệch giữa hai nhóm hút thuốc. Việc chọn ba biến xuất phát từ câu hỏi nghiên cứu đã xác định trước khi kiểm định hệ số của các biến bổ sung.
+Nghiên cứu sử dụng đầy đủ 1.338 quan sát đã xử lý ở Chương 3. Mô hình chính gồm ba biến giải thích là tuổi, BMI và tình trạng hút thuốc, được chọn trước theo mục tiêu nghiên cứu. Số người phụ thuộc chỉ được đưa vào mô hình mở rộng ở mục 5.6.
 
-Với quy ước ở Chương 3, xét mô hình
+Với quan sát thứ $i$, mô hình hồi quy tuyến tính bội được phát biểu như sau:
 \begin{equation}
-Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}+\varepsilon_i.
+Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}+\varepsilon_i,
 \end{equation}
-Khi chuyển $x_{i3}$ từ 0 sang 1 tại cùng tuổi và BMI, hai biểu thức kỳ vọng có điều kiện chỉ khác nhau ở $\beta_3$. Mô hình này giả định chênh lệch đó giống nhau tại mọi mức tuổi và BMI.
+trong đó $Y_i$ biểu diễn chi phí y tế ghi nhận qua bảo hiểm (USD); $x_{i1}$ là tuổi (năm), $x_{i2}$ là BMI và $x_{i3}$ nhận giá trị 1 nếu hút thuốc, 0 nếu không hút thuốc. Các tham số $\beta_0,\ldots,\beta_3$ là các hệ số hồi quy cần ước lượng.
 
-\subsection{Giả thiết 2}
-Giả thiết 2 yêu cầu mẫu ngẫu nhiên, kỳ vọng có điều kiện của sai số bằng 0, phương sai không đổi, các sai số không tương quan có điều kiện và ma trận $X^\top X$ khả nghịch \cite{c4}.
-
-Đối chiếu Giả thiết 2, ma trận $X$ có 1.338 hàng, 4 cột và hạng 4 nên $X^\top X$ khả nghịch. Tính ngẫu nhiên của mẫu và điều kiện $E(\boldsymbol\varepsilon\mid X)=\mathbf0$ chưa thể xác minh từ tệp. Nhóm khảo sát điều kiện phương sai qua phần dư ở mục 5.3.
-\section{Ước lượng bằng bình phương nhỏ nhất}
-\subsection{Ma trận thiết kế}
-Mỗi hàng của $X$ có dạng $(1,x_{i1},x_{i2},x_{i3})$. Phụ lục B trình bày các tích ma trận và phép tính sai số chuẩn.
-
-\subsection{Phương trình ước lượng}
-Giải hệ phương trình chuẩn $X^\top X\widehat{\boldsymbol\beta}=X^\top\mathbf y$ cho phương trình ước lượng theo USD
+Khi kỳ vọng có điều kiện của sai số bằng 0, kỳ vọng chi phí tại các giá trị đã biết của biến giải thích là
 \[
-\widehat y_i=-11\,676{,}83+259{,}55x_{i1}+322{,}62x_{i2}
-+23\,823{,}68x_{i3}.
+E(Y_i\mid X)=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}.
 \]
-Ví dụ, ở tuổi 40 và BMI bằng 30, chi phí ước lượng khoảng 8.384 USD nếu không hút thuốc và 32.207 USD nếu hút thuốc. Hai con số là giá trị trung bình theo mô hình.
+Ở cùng tuổi và BMI, chênh lệch kỳ vọng giữa nhóm hút thuốc và nhóm không hút thuốc bằng $\beta_3$.
+
+\subsection{Giả thiết II}
+Mô hình được xét dưới các điều kiện của Giả thiết II ở mục 2.4.2. Ma trận thiết kế có $n=1338$ hàng, $p=k+1=4$ cột và hạng 4. Vì vậy, $X^\top X$ khả nghịch và tồn tại duy nhất nghiệm bình phương cực tiểu.
+
+Dữ liệu không cung cấp đủ thông tin để xác minh cơ chế lấy mẫu ngẫu nhiên. Điều kiện kỳ vọng có điều kiện của sai số bằng 0 cũng không thể được kiểm chứng trực tiếp từ các giá trị quan sát. Các dấu hiệu về phương sai không đổi và phân phối chuẩn được khảo sát qua phần dư ở mục 5.3. Nhóm không khẳng định toàn bộ Giả thiết I và II đã được thỏa mãn.
+
+\section{Ước lượng bằng phương pháp bình phương cực tiểu}
+\subsection{Ma trận thiết kế và phương pháp ước lượng}
+Mỗi hàng của ma trận $X$ có dạng $(1,x_{i1},x_{i2},x_{i3})$. Từ hệ phương trình chuẩn $X^\top X\widehat{\boldsymbol\beta}=X^\top\mathbf y$, xác định
+\[
+\widehat{\boldsymbol\beta}=(X^\top X)^{-1}X^\top\mathbf y.
+\]
+Các phép tính ma trận trung gian, ước lượng phương sai và sai số chuẩn được trình bày tại Phụ lục B.
+
+\subsection{Phương trình hồi quy ước lượng}
+Các hệ số ước lượng cho phương trình hồi quy (làm tròn đến hai chữ số thập phân):
+\begin{equation}
+\widehat y_i=-11\,676{,}83+259{,}55x_{i1}
++322{,}62x_{i2}+23\,823{,}68x_{i3}.
+\end{equation}
+Ví dụ, một người 40 tuổi có BMI bằng 30 có chi phí ước lượng khoảng 8.384 USD nếu không hút thuốc và 32.207 USD nếu hút thuốc. Hai giá trị này là mức chi phí trung bình ước lượng tại cùng tuổi và BMI, không phải chi phí chắc chắn của một cá nhân.
+
 \subsection{Diễn giải các hệ số}
-Khi giữ cố định hai biến còn lại, thêm một năm tuổi gắn với mức tăng trung bình 259,55 USD. Tăng một đơn vị BMI gắn với mức tăng 322,62 USD. Chuyển từ nhóm không hút thuốc sang nhóm hút thuốc tương ứng với chênh lệch 23.823,68 USD.
+Khi giữ các biến giải thích còn lại cố định:
+\begin{itemize}
+\item Tuổi: thêm một năm tuổi gắn với mức tăng chi phí kỳ vọng ước lượng là 259,55 USD.
+\item BMI: tăng một đơn vị BMI gắn với mức tăng chi phí kỳ vọng ước lượng là 322,62 USD.
+\item Tình trạng hút thuốc: nhóm hút thuốc có chi phí kỳ vọng ước lượng cao hơn nhóm không hút thuốc 23.823,68 USD tại cùng tuổi và BMI.
+\end{itemize}
+Hệ số chặn âm ứng với tuổi và BMI bằng 0, nằm ngoài miền dữ liệu. Do đó, hệ số này không được diễn giải thành một mức chi phí thực tế. Các nhận xét trên mô tả mối liên hệ trong mô hình, không khẳng định quan hệ nhân quả.
 
-Hệ số chặn âm ứng với tuổi và BMI cùng bằng 0, nằm ngoài miền dữ liệu. Do đó, hệ số này chỉ đóng vai trò xác định vị trí của mặt phẳng hồi quy.
 \section{Phân tích phần dư}
-\plotfile{1}{diag}{Phần dư theo giá trị ước lượng và đồ thị phân vị chuẩn}
-\subsection{Dạng tuyến tính và phân phối phần dư}
-Phần dư tạo thành các dải thay vì phân bố đều quanh đường 0. Đồ thị phân vị cho thấy sai lệch ở đuôi trên. Một số hồ sơ có chi phí thực tế cao hơn nhiều so với giá trị ước lượng. Dấu hiệu này phù hợp với nhận xét ở Chương 4 rằng mối liên hệ giữa BMI và chi phí có thể khác nhau theo nhóm.
-\subsection{Nhận diện phần dư lớn}
-Với $s=6\,092{,}32$ USD, có 72 trong 1.338 hồ sơ (5,38\%) thỏa $|e_i/s|>2$. Chẳng hạn, các hồ sơ thứ 243, 578 và 1.301 theo thứ tự dữ liệu có phần dư lần lượt là 23.915,77, 26.088,22 và 28.971,79 USD. Mô hình ước lượng thấp hơn chi phí ghi nhận ở cả ba trường hợp. Chưa có bằng chứng sai dữ liệu nên nhóm giữ nguyên các hồ sơ này. Tỷ lệ 5,38\% tự nó không xác nhận phân phối chuẩn.
-\subsection{Phương sai sai số}
-Độ lệch chuẩn mẫu của phần dư là 5.035,48 USD ở nhóm không hút thuốc và 9.090,46 USD ở nhóm hút thuốc. Tỷ số khoảng 1,81 cho thấy giả thiết phương sai không đổi đáng nghi ngờ. Vì vậy, các kết luận từ kiểm định $F$, $t$ và khoảng tin cậy ở mục 5.4 phụ thuộc vào giả thiết có thể chưa phù hợp.
-\subsection{Đa cộng tuyến}
-Hạng đầy đủ loại trừ quan hệ tuyến tính chính xác giữa các cột. Trị tuyệt đối lớn nhất của tương quan từng cặp biến giải thích là 0,109. Hai quan sát này chưa cho thấy dấu hiệu rõ của đa cộng tuyến mạnh trong mô hình ba biến.
-\section{Kiểm định ý nghĩa thống kê}
-\subsection{Kiểm định F cho toàn mô hình}
-Xét $H_0:\beta_1=\beta_2=\beta_3=0$ và $H_1:$ có ít nhất một hệ số góc khác 0. Với $k=3$, $p=4$, ta có
+Phần dư và phần dư chuẩn hóa được tính bởi
 \[
-f_0=\frac{146\,561\,002\,054/3}{49\,513\,219\,514/1\,334}=1\,316{,}23.
+e_i=y_i-\widehat y_i,\qquad
+s^2=\frac{SSE}{n-p},\qquad
+d_i=\frac{e_i}{s}.
 \]
-Theo phân phối tham chiếu $F(3,1334)$, giá trị $p<0{,}001$. Kiểm định cổ điển bác bỏ $H_0$ ở mức 5\%.
-\subsection{Kiểm định biên từng hệ số và khoảng tin cậy}
-Với mỗi $j$, xét $H_0:\beta_j=0$ và $H_1:\beta_j\ne0$. Bảng dưới dùng phân phối Student với 1.334 bậc tự do.
-\begin{table}[H]\centering\caption{Ước lượng OLS và khoảng tin cậy cổ điển 95\%}
-\small\begin{tabular}{lrrrrr}\toprule
+Với $n-p=1334$, thu được $s^2\simeq37\,116\,356{,}46\ \text{USD}^2$ và $s\simeq6\,092{,}32$ USD. Chẳng hạn, quan sát thứ nhất có $y_1=16\,884{,}924$ USD, $\widehat y_1\simeq26\,079{,}219$ USD, suy ra $e_1\simeq-9\,194{,}295$ USD và $d_1\simeq-1{,}509$.
+
+\plotfile{1}{diag}{Đồ thị phần dư theo giá trị ước lượng và đồ thị phân vị chuẩn của mô hình chính}
+
+\subsection{Dạng tuyến tính và phân phối phần dư}
+Đồ thị phần dư theo giá trị ước lượng cho thấy các điểm tạo thành những dải thay vì phân tán tương đối ngẫu nhiên quanh đường 0. Đồ thị phân vị chuẩn có các điểm lệch khỏi đường tham chiếu, rõ nhất ở đuôi trên. Đây là dấu hiệu mô hình tuyến tính chưa mô tả đầy đủ cấu trúc chi phí và giả thiết phân phối chuẩn của sai số chưa được xác nhận.
+
+Ngoài ra, có 16 trong 1.338 quan sát (1,20\%) cho giá trị ước lượng âm, dù chi phí quan sát dương. Kết quả này cho thấy giới hạn của mô hình tuyến tính khi ước lượng chi phí riêng lẻ.
+
+\subsection{Nhận diện phần dư lớn}
+Có 72 trong 1.338 quan sát (5,38\%) thỏa $|d_i|>2$. Ba quan sát có độ lớn phần dư chuẩn hóa lớn nhất là 1301, 578 và 243; phần dư tương ứng là 28.971,79, 26.088,22 và 23.915,77 USD. Trong cả ba trường hợp, chi phí ước lượng thấp hơn giá trị quan sát.
+
+Tỷ lệ vượt ngưỡng gần 5\% không đủ để khẳng định sai số có phân phối chuẩn. Do chưa có bằng chứng các quan sát này bị ghi nhận sai, nhóm giữ nguyên toàn bộ mẫu trong phân tích chính.
+
+\subsection{Phương sai sai số}
+\begin{table}[H]
+\centering
+\caption{Độ lệch chuẩn mẫu của phần dư theo tình trạng hút thuốc}
+\begin{tabular}{lr}\toprule
+Nhóm & Độ lệch chuẩn (USD)\\\midrule
+Không hút thuốc & 5.035,48\\
+Hút thuốc & 9.090,46\\\bottomrule
+\end{tabular}
+\end{table}
+Độ lệch chuẩn phần dư của nhóm hút thuốc bằng khoảng 1,81 lần nhóm không hút thuốc. Kết hợp với hình dạng đồ thị, đây là dấu hiệu phương sai sai số không đồng nhất. Vì vậy, các sai số chuẩn, kiểm định F, kiểm định Student và khoảng tin cậy ở mục 5.4 cần được diễn giải thận trọng.
+
+\subsection{Đa cộng tuyến}
+Ma trận $X$ có hạng đầy đủ nên không tồn tại quan hệ đa cộng tuyến hoàn hảo giữa các biến giải thích. Trị tuyệt đối lớn nhất của hệ số tương quan từng cặp biến giải thích là 0,109, tương ứng với tuổi và BMI. Các kết quả này chưa cho thấy dấu hiệu rõ ràng của đa cộng tuyến mạnh trong mô hình ba biến.
+
+Tóm lại, phần dư cung cấp thông tin về những hạn chế của mô hình, nhưng không đủ để xác nhận đầy đủ các điều kiện của Giả thiết I và II. Nghiệm bình phương cực tiểu vẫn tồn tại duy nhất do ma trận thiết kế có hạng đầy đủ; nhóm giữ mô hình chính để mô tả mối liên hệ trong mẫu.
+
+\section{Kiểm định ý nghĩa thống kê}
+Các phép kiểm định ở mục này sử dụng mức ý nghĩa $\alpha=0{,}05$ và được thực hiện theo công thức cổ điển dưới Giả thiết I và II. Các kết luận cần được đọc cùng nhận xét phần dư ở mục 5.3.
+
+\subsection{Kiểm định ý nghĩa của hồi quy}
+Xét cặp giả thuyết
+\[
+H_0:\beta_1=\beta_2=\beta_3=0,\qquad
+H_1:\text{có ít nhất một hệ số góc khác }0.
+\]
+Nếu $H_0$ đúng và các giả thiết suy luận thỏa mãn, tiêu chuẩn kiểm định là
+\[
+F_0=\frac{SSR/k}{SSE/(n-p)}\sim F(3,1334).
+\]
+Từ các tổng bình phương trong bảng ANOVA (mục 5.5), giá trị quan sát là
+\[
+f_0=\frac{146\,561\,002\,054/3}{49\,513\,219\,514/1334}
+\simeq1\,316{,}23.
+\]
+Với $\alpha=0{,}05$, giá trị tới hạn $f_{0{,}05}(3,1334)\simeq2{,}612$. Vì $f_0>2{,}612$ nên $f_0$ thuộc miền bác bỏ $W_\alpha$. Theo kiểm định F cổ điển, bác bỏ $H_0$ ở mức ý nghĩa 5\% ($p<0{,}001$), tức có ít nhất một hệ số góc khác 0 dưới các giả thiết tương ứng.
+
+\subsection{Kiểm định giả thuyết về hệ số hồi quy riêng và khoảng tin cậy}
+Với từng hệ số $j=0,1,2,3$, xét
+\[
+H_0:\beta_j=0,\qquad H_1:\beta_j\ne0.
+\]
+Đặt $C=(X^\top X)^{-1}$, sai số chuẩn ước lượng $se(\widehat\beta_j)=\sqrt{s^2C_{jj}}$. Nếu $H_0$ đúng và Giả thiết I, II được thỏa mãn thì
+\[
+T_0=\frac{\widehat\beta_j}{se(\widehat\beta_j)}\sim t(1334).
+\]
+Miền bác bỏ hai phía ở mức 5\% là $|t_0|>t_{0{,}025}(1334)\simeq1{,}9617$. Khoảng tin cậy 95\% có hai đầu mút $\widehat\beta_j\pm t_{0{,}025}(1334)\,se(\widehat\beta_j)$.
+
+\begin{table}[H]
+\centering
+\caption{Ước lượng, kiểm định Student và khoảng tin cậy cổ điển 95\%}
+\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
 Tham số & Ước lượng & Sai số chuẩn & $t_0$ & Cận dưới & Cận trên\\\midrule
-$\beta_0$&$-11.676{,}83$&937,57&$-12{,}45$&$-13.516{,}10$&$-9.837{,}56$\\
-$\beta_1$&259,55&11,93&21,75&236,14&282,96\\
-$\beta_2$&322,62&27,49&11,74&268,69&376,54\\
-$\beta_3$&23.823,68&412,87&57,70&23.013,75&24.633,62\\\bottomrule
-\end{tabular}\end{table}
-Cả ba hệ số góc có giá trị $p<0{,}001$ theo công thức cổ điển. Khoảng cho $\beta_3$ hẹp hơn khoảng ở Chương 4, nhưng hai khoảng ứng với hai đại lượng khác nhau. Dấu hiệu phương sai thay đổi ở mục 5.3 còn làm giảm độ tin cậy của sai số chuẩn cổ điển.
+$\beta_0$ & $-11.676{,}83$ & 937,57 & $-12{,}45$ & $-13.516{,}10$ & $-9.837{,}56$\\
+$\beta_1$ & 259,55 & 11,93 & 21,75 & 236,14 & 282,96\\
+$\beta_2$ & 322,62 & 27,49 & 11,74 & 268,69 & 376,54\\
+$\beta_3$ & 23.823,68 & 412,87 & 57,70 & 23.013,75 & 24.633,62\\\bottomrule
+\end{tabular}
+\end{table}
+Chẳng hạn, với hệ số hút thuốc, $t_0\simeq23\,823{,}6845/412{,}8667=57{,}7031$. Trị tuyệt đối của các thống kê đều lớn hơn 1,9617 và các khoảng tin cậy 95\% đều không chứa 0. Do đó, kết luận từ kiểm định Student và khoảng tin cậy thống nhất: các hệ số góc khác 0 ở mức ý nghĩa 5\% theo suy luận cổ điển.
+
+Cần lưu ý các dấu hiệu phương sai không đồng nhất và phân phối phần dư lệch chuẩn ở mục 5.3. Vì vậy, chưa thể bảo đảm mức ý nghĩa thực tế và độ tin cậy danh định của các khoảng khi những giả thiết suy luận chưa được xác nhận đầy đủ.
+
 \section{Mức độ phù hợp của mô hình}
 \subsection{Phân tích phương sai}
-\begin{table}[H]\centering\caption{Phân tích phương sai của mô hình chính}
-\begin{tabular}{lrrr}\toprule
-Nguồn & Bậc tự do & Tổng bình phương & Bình phương trung bình\\\midrule
-Hồi quy &3&146.561.002.054&48.853.667.351\\
-Phần dư &1.334&49.513.219.514&37.116.356\\
-Toàn phần &1.337&196.074.221.568&\\\bottomrule
-\end{tabular}\end{table}
+\begin{table}[H]
+\centering
+\caption{Bảng ANOVA của mô hình chính}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Nguồn & Bậc tự do & \shortstack{Tổng bình\\phương} & \shortstack{Bình phương\\trung bình} & $f_0$\\\midrule
+Hồi quy & 3 & 146.561.002.054 & 48.853.667.351,40 & 1.316,23\\
+Phần dư & 1.334 & 49.513.219.514 & 37.116.356,46 & ---\\
+Toàn phần & 1.337 & 196.074.221.568 & --- & ---\\\bottomrule
+\end{tabular}
+\end{table}
+Các tổng bình phương thỏa mãn $SST=SSR+SSE$. Thống kê $f_0$ được tính bằng tỷ số giữa bình phương trung bình hồi quy và bình phương trung bình phần dư, nhất quán với kết quả ở mục 5.4.1.
+
 \subsection{Hệ số xác định và hệ số xác định hiệu chỉnh}
-Ta có $R^2=0{,}7475$, $R^2_{\mathrm{adj}}=0{,}7469$ và $s=6\,092{,}32$ USD. Mô hình giải thích khoảng 74,75\% biến thiên chi phí quanh trung bình mẫu. Độ lệch chuẩn phần dư vẫn tương đối lớn so với trung vị chi phí 9.382,03 USD. Chưa có đánh giá sai số dự báo trên dữ liệu mới.
-\section{Mở rộng và đánh giá độ nhạy của mô hình hồi quy}
-\subsection{Cơ sở bổ sung số người phụ thuộc}
-Biến \texttt{children} phản ánh số người phụ thuộc được bảo hiểm. Nhóm kiểm tra xem việc bổ sung thông tin này có làm thay đổi kết luận về ba biến ban đầu hay không. Cả hai mô hình dùng cùng 1.338 hồ sơ.
-\subsection{Xây dựng và ước lượng mô hình mở rộng}
-Giữ nguyên ba cột giải thích ban đầu và đặt $x_{i4}$ là số người phụ thuộc. Ký hiệu các hệ số dưới đây thuộc mô hình mở rộng.
 \[
-Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}+\beta_4x_{i4}+\varepsilon_i.
+R^2=1-\frac{SSE}{SST}\simeq0{,}7475,\qquad
+R^2_{\mathrm{adj}}=1-\frac{SSE/(n-p)}{SST/(n-1)}
+\simeq0{,}7469.
 \]
-Ma trận thiết kế có hạng 5. Phương trình ước lượng là
+Mô hình giải thích khoảng 74,75\% tổng biến thiên của chi phí quanh trung bình mẫu; phần còn lại khoảng 25,25\% thuộc phần dư. Hệ số xác định hiệu chỉnh đạt 74,69\%, thấp hơn nhẹ sau khi tính đến số tham số. Tuy nhiên, $s=6\,092{,}32$ USD và kết quả phần dư cho thấy mức độ phù hợp còn giới hạn. Hệ số xác định không phải tỷ lệ dự báo đúng.
+
+\section{Đánh giá tính ổn định của kết quả hồi quy}
+\subsection{Xây dựng và ước lượng mô hình mở rộng}
+Bổ sung số người phụ thuộc để xem xét mức độ thay đổi của các kết quả hồi quy, giữ nguyên 1.338 quan sát và ba biến giải thích ban đầu. Mô hình mới có $k=4$, $p=5$:
+\[
+Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}
++\beta_4x_{i4}+\varepsilon_i,
+\]
+với $x_{i4}$ là số người phụ thuộc. Các hệ số trong phương trình này thuộc mô hình mở rộng. Ma trận thiết kế mới có hạng 5 nên tồn tại $(X^\top X)^{-1}$. Sử dụng cùng phương pháp bình phương cực tiểu thu được
 \[
 \begin{aligned}
 \widehat y_i={}&-12\,102{,}77+257{,}85x_{i1}+321{,}85x_{i2}\\
 &+23\,811{,}40x_{i3}+473{,}50x_{i4}.
 \end{aligned}
 \]
-\subsection{Kiểm định biên đối với biến bổ sung}
-Theo mục 4.3.5 \cite{c4}, xét $H_0:\beta_4=0$ và $H_1:\beta_4\ne0$ tại $\alpha=0{,}05$. Nếu $H_0$ đúng và các điều kiện suy luận cổ điển được thỏa mãn thì
+Khi giữ ba biến còn lại cố định, thêm một người phụ thuộc tương ứng với mức tăng chi phí trung bình ước lượng 473,50 USD.
+
+\subsection{Kiểm định hệ số hồi quy riêng của biến bổ sung}
+Xét $H_0:\beta_4=0$ và $H_1:\beta_4\ne0$, với $\alpha=0{,}05$. Nếu các giả thiết suy luận được thỏa mãn và $H_0$ đúng,
 \[
-T_0=\frac{\widehat\beta_4}{s\sqrt{C_{44}}}\sim t(1338-5),\qquad
-t_0=\frac{473{,}5023}{137{,}7917}=3{,}4364.
+T_0=\frac{\widehat\beta_4}{se(\widehat\beta_4)}
+\sim t(1333).
 \]
-Vì $t_0\in W_\alpha=(-\infty;-1{,}9617)\cup(1{,}9617;+\infty)$, bác bỏ $H_0$. Giá trị $p\simeq0{,}000608$ cũng nhỏ hơn 0,01. Khoảng tin cậy cổ điển 95\% có hai đầu mút
-\[
-473{,}5023\pm1{,}961745\times137{,}7917
-\simeq (203{,}19\,;\,743{,}81)\ \text{USD}.
-\]
-Ở cùng tuổi, BMI và tình trạng hút thuốc, thêm một người phụ thuộc gắn với chi phí kỳ vọng cao hơn 473,50 USD. Độ lệch chuẩn phần dư vẫn khác nhau giữa nhóm không hút thuốc (4.988,79 USD) và hút thuốc (9.103,09 USD). Do đó cần thận trọng với mức ý nghĩa và khoảng tin cậy dựa trên giả thiết phương sai không đổi.
-\subsection{So sánh hai mô hình}
-\begin{table}[H]\centering\caption{Thay đổi khi bổ sung số người phụ thuộc}
-\small\begin{tabular}{lrrr}\toprule
-Đại lượng & Ba biến & Bốn biến & Thay đổi\\\midrule
-Tuổi &259,55&257,85&$-1{,}70$\\
-BMI &322,62&321,85&$-0{,}76$\\
-Hút thuốc &23.823,68&23.811,40&$-12{,}28$\\
-$R^2$ &0,7475&0,7497&$+0{,}0022$\\
-$R^2_{\mathrm{adj}}$ &0,7469&0,7489&$+0{,}0020$\\
-$SSE$ &49.513.219.514&49.078.450.117&$-434.769.398$\\\bottomrule
-\end{tabular}\end{table}
-Chênh lệch được tính trước khi làm tròn. Với hai mô hình lồng nhau trên cùng mẫu, thêm biến không thể làm tăng $SSE$ khi dùng OLS. Ở đây $SSE$ giảm khoảng 0,88\% và $R^2_{\mathrm{adj}}$ tăng khoảng 0,20 điểm phần trăm.
-\subsection{Tính ổn định của các hệ số}
-Cả ba hệ số góc ban đầu đều giữ dấu và thay đổi dưới 1\% về độ lớn. Riêng hệ số hút thuốc giảm khoảng 0,052\%. Biến bổ sung có đóng góp riêng theo kiểm định cổ điển, nhưng mức thay đổi của các ước lượng chính nhỏ. Nhóm giữ mô hình ba biến theo phạm vi đã xác định. Kết quả chưa chứng minh mô hình ba biến dự báo tốt hơn mô hình mở rộng.
+Từ mẫu, $t_0\simeq473{,}5023/137{,}7917=3{,}4364$. Vì $|t_0|>t_{0{,}025}(1333)\simeq1{,}9617$, bác bỏ $H_0$ theo kiểm định Student ở mức 5\% ($p\simeq0{,}000608$). Khoảng tin cậy cổ điển 95\% cho $\beta_4$ là $(203{,}19;743{,}81)$ USD, không chứa 0. Kết quả cho thấy biến bổ sung có đóng góp tuyến tính riêng dưới các giả thiết của kiểm định.
+
+\subsection{So sánh mức độ phù hợp và các hệ số hồi quy}
+\begin{table}[H]
+\centering
+\caption{So sánh mô hình chính và mô hình mở rộng trên cùng mẫu}
+\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Đại lượng & Mô hình chính & Mô hình mở rộng & Thay đổi\\\midrule
+Hệ số tuổi & 259,55 & 257,85 & $-1{,}70$\\
+Hệ số BMI & 322,62 & 321,85 & $-0{,}76$\\
+Hệ số hút thuốc & 23.823,68 & 23.811,40 & $-12{,}28$\\
+$R^2$ & 0,7475 & 0,7497 & $+0{,}0022$\\
+$R^2_{\mathrm{adj}}$ & 0,7469 & 0,7489 & $+0{,}0020$\\
+$SSE$ (USD$^2$) & 49.513.219.514 & 49.078.450.117 & $-434.769.398$\\\bottomrule
+\end{tabular}
+\end{table}
+Do hai mô hình dùng cùng mẫu, thêm biến không làm giảm $R^2$. Trong trường hợp này, $SSE$ giảm khoảng 0,88\% và $R^2_{\mathrm{adj}}$ tăng khoảng 0,203 điểm phần trăm (tính trước khi làm tròn), cho thấy mức độ phù hợp trong mẫu chỉ cải thiện nhẹ. Cả ba hệ số góc chung giữ dấu dương; mức thay đổi lần lượt khoảng $-0{,}6542\%$, $-0{,}2367\%$ và $-0{,}0516\%$ (tính từ hệ số chưa làm tròn), đều có độ lớn dưới 1\%. Riêng hệ số hút thuốc giảm 12,28 USD.
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu thống kê Student của ba hệ số hồi quy chung}
+\begin{tabular}{lrr}\toprule
+Hệ số & Mô hình chính & Mô hình mở rộng\\\midrule
+Tuổi & 21,7483 & 21,6746\\
+BMI & 11,7368 & 11,7560\\
+Hút thuốc & 57,7031 & 57,9043\\\bottomrule
+\end{tabular}
+\end{table}
+Ở cả hai mô hình, trị tuyệt đối của các thống kê Student đều vượt giá trị tới hạn tương ứng, xấp xỉ 1,9617. Kết luận kiểm định từng hệ số không thay đổi ở mức 5\% theo suy luận cổ điển.
+
+\subsection{Phân tích phần dư của mô hình mở rộng}
+\plotfile{1}{diag_extended}{Đồ thị phần dư theo giá trị ước lượng và đồ thị phân vị chuẩn của mô hình mở rộng}
+\begin{table}[H]
+\centering
+\caption{Đối chiếu phần dư giữa hai mô hình}
+\begin{tabular}{@{}lrr@{}}\toprule
+Đại lượng & Mô hình chính & Mô hình mở rộng\\\midrule
+$s$ (USD) & 6.092,32 & 6.067,79\\
+Độ lệch chuẩn phần dư, không hút (USD) & 5.035,48 & 4.988,79\\
+Độ lệch chuẩn phần dư, hút thuốc (USD) & 9.090,46 & 9.103,09\\
+Số giá trị ước lượng âm & 16 & 19\\\bottomrule
+\end{tabular}
+\end{table}
+Đồ thị phần dư vẫn tạo thành các dải, còn đồ thị phân vị chuẩn tiếp tục lệch đường tham chiếu ở đuôi trên. Tỷ số độ lệch chuẩn phần dư giữa hai nhóm tăng nhẹ từ 1,81 lên 1,82 và số giá trị ước lượng âm tăng từ 16 lên 19. Như vậy, việc bổ sung số người phụ thuộc chưa khắc phục dấu hiệu phương sai không đồng nhất và sai lệch phân phối chuẩn. Các kết luận từ kiểm định và khoảng tin cậy vẫn cần được diễn giải thận trọng.
+
+\subsection{Ảnh hưởng của việc loại bỏ quan sát trùng lặp}
+Hai quan sát 196 và 582 trùng cả bảy trường gốc. Do thiếu mã định danh cá nhân, nhóm giữ cả hai trong mẫu chính. Để khảo sát ảnh hưởng của mẫu, chỉ loại bỏ quan sát 582 và ước lượng lại mô hình ba biến trên 1.337 quan sát, không kết hợp với việc bổ sung biến số người phụ thuộc.
+
+Kết quả chi tiết tại Phụ lục A cho thấy hệ số hút thuốc giảm từ 23.823,68 xuống 23.822,18 USD, tức giảm khoảng 1,50 USD. Hệ số xác định và hệ số xác định hiệu chỉnh lần lượt là 0,7473 và 0,7467. Ba hệ số góc vẫn dương và kết luận kiểm định Student không thay đổi theo suy luận cổ điển. Đây là so sánh kết quả trên hai mẫu, không phải một kiểm định riêng về tính ổn định.
+
+\subsection{Nhận xét}
+Kết quả hồi quy tương đối ổn định trước hai thay đổi đã khảo sát. Mức cải thiện của mô hình mở rộng trong mẫu nhỏ và các hạn chế về phần dư vẫn tồn tại. Nhóm giữ mô hình chính gồm ba biến tuổi, BMI, tình trạng hút thuốc trên đầy đủ 1.338 quan sát, phù hợp phạm vi nghiên cứu đã xác định.
+
 \section{Thảo luận kết quả}
-\subsection{Đối chiếu trước và sau hiệu chỉnh}
-\begin{table}[H]\centering\caption{Chênh lệch chi phí giữa hai nhóm}
+\subsection{So sánh chênh lệch trước và sau hiệu chỉnh}
+Từ Chương 4, chênh lệch trung bình chi phí quan sát giữa nhóm hút thuốc và không hút thuốc là 23.615,96 USD. Trong mô hình hồi quy bội, hệ số $\widehat\beta_3$ biểu diễn chênh lệch kỳ vọng ước lượng khi giữ tuổi và BMI không đổi.
+\begin{table}[H]
+\centering
+\caption{Chênh lệch chi phí trước và sau hiệu chỉnh theo tuổi và BMI}
 \begin{tabular}{lr}\toprule
 Cách so sánh & Chênh lệch (USD)\\\midrule
-Hiệu trung bình mẫu &23.615,96\\
-Giữ cố định tuổi và BMI &23.823,68\\
-Mức thay đổi &207,72\\\bottomrule
-\end{tabular}\end{table}
-Hiệu chỉnh làm chênh lệch tăng khoảng 0,88\%. Có thể giải thích kết quả này bằng tính chất của OLS có hệ số chặn và biến chỉ báo nhóm. Trung bình phần dư ở mỗi nhóm bằng 0 nên
-\[
-\bar y_1-\bar y_2=\widehat\beta_3+
-\widehat\beta_1(\bar a_1-\bar a_2)+
-\widehat\beta_2(\bar b_1-\bar b_2),
-\]
-trong đó $\bar a_j,\bar b_j$ là tuổi và BMI trung bình của nhóm $j$. Hai thành phần liên quan đến tuổi và BMI cộng lại bằng khoảng $-207{,}72$ USD.
+Trước hiệu chỉnh (hiệu trung bình mẫu) & 23.615,96\\
+Sau hiệu chỉnh (cùng tuổi và BMI) & 23.823,68\\
+Mức thay đổi & $+207{,}72$\\\bottomrule
+\end{tabular}
+\end{table}
+Sau hiệu chỉnh, chênh lệch tăng 207,72 USD, tương đương khoảng 0,88\%. Theo mô hình cộng, sự khác biệt về tuổi và BMI trung bình giữa hai nhóm đóng góp lần lượt $-226{,}00$ và $+18{,}28$ USD vào chênh lệch trước hiệu chỉnh; hai thành phần cộng lại bằng $-207{,}72$ USD.
+
 \subsection{Thảo luận}
-Tuổi và BMI có liên hệ với chi phí, nhưng khác biệt về hai biến này giữa hai nhóm chỉ đóng góp một phần nhỏ vào chênh lệch chung theo mô hình cộng. Kết quả vẫn có thể thay đổi nếu cho phép hệ số góc của BMI khác nhau giữa hai nhóm.
+Kết quả cho thấy tuổi và BMI có liên hệ với chi phí, song sự khác biệt giữa hai nhóm về các biến này chỉ đóng góp một phần nhỏ vào chênh lệch trung bình mẫu theo mô hình đã chọn. Cần phân biệt so sánh mô tả trong mẫu với kết luận nhân quả. Mô hình có mức độ phù hợp tương đối trong mẫu nhưng các dấu hiệu từ phần dư chưa ủng hộ đầy đủ những giả thiết suy luận cổ điển.
