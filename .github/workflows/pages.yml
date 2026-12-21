@@ -1,0 +1,65 @@
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'data/insurance.csv'
+      - 'src/**'
+      - 'requirements.txt'
+      - 'demo/backend/**'
+      - 'demo/frontend/**'
+      - 'demo/export_pages.py'
+      - 'tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            demo/backend/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: demo/frontend/package-lock.json
+      - run: python -m pip install -r demo/backend/requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: npm ci --prefix demo/frontend
+      - run: npm --prefix demo/frontend run build:pages
+      - run: python -m demo.export_pages
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo/frontend/pages-dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

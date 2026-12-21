@@ -2,6 +2,12 @@
 
 Ứng dụng dùng React, TypeScript và Vite trong `frontend/`. FastAPI trong `backend/` đọc CSV và tính thống kê qua mã Python trong `src/` ở gốc dự án. Trang đầu hiển thị trung bình mẫu theo tình trạng hút thuốc, trước khi hiệu chỉnh theo tuổi và BMI.
 
+## [Mở demo trực tuyến](https://ndtchumoa.github.io/Medical-Cost-Regression/)
+
+GitHub Pages phục vụ giao diện và dữ liệu tĩnh. Khi mã phân tích, ứng dụng hoặc CSV thay đổi trên nhánh `main`, [GitHub Actions](../.github/workflows/pages.yml) chạy kiểm thử, build giao diện và gọi cùng hàm Python với `GET /api/overview` để tạo `overview.json`. Các thao tác lọc, mô phỏng và so sánh chạy trong trình duyệt. Bản trực tuyến cập nhật sau khi triển khai thành công.
+
+Để tạo bản tĩnh trên máy sau khi cài đặt, chạy `npm.cmd --prefix demo/frontend run build:pages` rồi `.\.venv\Scripts\python.exe -m demo.export_pages`. Thư mục xuất bản là `demo/frontend/pages-dist/`. Bản chạy bằng FastAPI bên dưới vẫn đọc trực tiếp CSV.
+
 ## Cài đặt
 
 Dùng Python 3.14 và Node.js 24. Chạy các lệnh PowerShell từ thư mục gốc của repository. Nếu đã có `.venv`, bỏ qua lệnh đầu tiên.

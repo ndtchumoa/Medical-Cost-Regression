@@ -2,13 +2,13 @@
 
 **Xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân**
 
-[Chạy demo](#cài-đặt-và-chạy) · [Notebook phân tích](#notebook-phân-tích) · [Kết quả](#kết-quả-phân-tích) · [Đề cương](docs/proposal.md)
+[Mở demo trực tuyến](https://ndtchumoa.github.io/Medical-Cost-Regression/) · [Chạy trên máy](#cài-đặt-và-chạy) · [Notebook phân tích](#notebook-phân-tích) · [Kết quả](#kết-quả-phân-tích) · [Đề cương](docs/proposal.md)
 
 Khi so sánh những người cùng tuổi và cùng BMI, chênh lệch chi phí y tế giữa nhóm hút thuốc và nhóm không hút thuốc thay đổi bao nhiêu?
 
 Trên **1.338 hồ sơ bảo hiểm mô phỏng**, nhóm hút thuốc có chi phí trung bình cao hơn **23.615,96 USD**. Sau khi hiệu chỉnh theo tuổi và BMI, chênh lệch ước lượng tăng **207,72 USD**, lên **23.823,68 USD**.
 
-[![Trang Tổng quan với phân phối chi phí và mức chi trung bình theo tình trạng hút thuốc](docs/images/overview.png)](demo/README.md)
+[![Trang Tổng quan với phân phối chi phí và mức chi trung bình theo tình trạng hút thuốc](docs/images/overview.png)](https://ndtchumoa.github.io/Medical-Cost-Regression/)
 
 ## Chức năng
 

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 
 const output = fileURLToPath(new URL('./dist/', import.meta.url))
 const origin = process.env.DEMO_URL || 'http://127.0.0.1:8080'
+const endpoint = process.env.DEMO_STATIC === '1' ? '/overview.json' : '/api/overview'
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   const page = await browser.newPage()
@@ -29,7 +30,7 @@ try {
     }
   }
   await page.setViewportSize({width:1280,height:800})
-  const summary = await (await page.request.get(origin+'/api/overview')).json()
+  const summary = await (await page.request.get(origin+endpoint)).json()
   for (const group of ['smokers','non_smokers']) {
     assert.equal(summary.distribution.reduce((sum,bin) => sum+bin[group],0),summary[group].count)
   }
@@ -161,10 +162,10 @@ try {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await page.getByLabel('Chọn hồ sơ').press('End')
   await page.getByText(/Ước lượng -/).waitFor()
-  await page.route('**/api/overview', route=>route.fulfill({status:503, body:'Unavailable'}))
+  await page.route('**'+endpoint, route=>route.fulfill({status:503, body:'Unavailable'}))
   await page.reload()
   await page.getByRole('alert').waitFor()
-  await page.unroute('**/api/overview')
+  await page.unroute('**'+endpoint)
   await choose('Thử lại')
   await shows('23.823,68 USD')
   await choose('Giao diện tối')

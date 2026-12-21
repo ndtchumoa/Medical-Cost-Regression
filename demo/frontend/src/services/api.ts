@@ -34,7 +34,8 @@ export type Summary = {
 }
 
 export async function fetchOverview(signal: AbortSignal): Promise<Summary> {
-  const response = await fetch('/api/overview', { signal })
+  const endpoint = import.meta.env.MODE === 'pages' ? './overview.json' : '/api/overview'
+  const response = await fetch(endpoint, { signal })
   if (!response.ok) throw new Error('Không tải được dữ liệu')
   return response.json()
 }

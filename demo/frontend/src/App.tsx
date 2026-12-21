@@ -19,7 +19,7 @@ export function App() {
 
   return <Shell total={data?.total}>{page => {
     if (failed) return <div className="panel space-y-4" role="alert">
-      <p>Chưa tải được dữ liệu. Hãy kiểm tra kết nối với FastAPI.</p>
+      <p>Chưa tải được dữ liệu. Hãy kiểm tra kết nối rồi thử lại.</p>
       <Button onClick={() => { setFailed(false); setAttempt(attempt + 1) }}>Thử lại</Button>
     </div>
     if (!data) return <p role="status">Đang đọc dữ liệu…</p>
