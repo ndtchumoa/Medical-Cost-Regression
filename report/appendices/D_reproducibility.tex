@@ -1,22 +1,57 @@
-﻿% !TeX root = ../main.tex
-\chapter{Hướng dẫn tái lập kết quả thực nghiệm}
-\section{Dữ liệu và môi trường}
-Giữ nguyên thứ tự hồ sơ trong \texttt{data/insurance.csv} \cite{insurance} để đối chiếu với Phụ lục A. Từ thư mục gốc trên Windows, cài thư viện và chạy phân tích bằng Python 3.14.
-\begin{verbatim}
-py -3.14 -m pip install -r requirements.txt
-py -3.14 report/analysis.py
+% !TeX root = ../main.tex
+\chapter{Tái lập kết quả và sử dụng ứng dụng minh họa}
+\section{Chuẩn bị môi trường}
+Nhóm sử dụng Python 3.14, Node.js 24 và TeX Live trên Windows. Từ thư mục gốc của dự án, chạy các lệnh sau trong PowerShell. Tệp yêu cầu của ứng dụng đã bao gồm các thư viện phân tích. Giữ nguyên thứ tự trong \texttt{data/insurance.csv} \cite{insurance} để đối chiếu mã hồ sơ.
+{\small\begin{verbatim}
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r demo/backend/requirements.txt
+npm.cmd --prefix demo/frontend ci
 \end{verbatim}
-\section{Kiểm tra kết quả}
-Chương trình lần lượt in kết quả mô hình chính, mô hình mở rộng và mô hình ba biến sau khi bỏ dòng trùng. Với mô hình chính, kiểm tra cỡ mẫu 1.338, hạng ma trận 4 và hệ số hút thuốc 23.823,68 USD. Giá trị p rất nhỏ có thể hiển thị là 0 do giới hạn tính toán.
-\section{Notebook và ứng dụng minh họa}
-Nguyễn Đức Thành phụ trách notebook 01 (khám phá dữ liệu) và 02 (kiểm định hai kỳ vọng). Hồ Thị Trang Uyên phụ trách notebook 03 (hồi quy bội) và 04 (phân tích độ nhạy). Mỗi notebook đọc độc lập dữ liệu gốc. Chạy cả bốn bằng lệnh sau.
-\begin{verbatim}
-py -3.14 scripts/run_notebooks.py
+}
+\section{Chạy notebook và kiểm tra kết quả}
+Bốn notebook trong thư mục \texttt{notebooks/} đọc độc lập tệp CSV gốc. Lệnh thứ nhất kiểm tra các hàm phân tích, bao gồm cả trường hợp đầu vào không hợp lệ. Lệnh thứ hai chạy lần lượt bốn notebook bằng các kernel riêng, lưu đầu ra và cập nhật tám hình trong \texttt{report/figures/}.
+{\small\begin{verbatim}
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe scripts/run_notebooks.py
 \end{verbatim}
-Trong khi ứng dụng minh họa đang được lên kế hoạch, có thể đối chiếu hai trạng thái hút thuốc bằng phương trình ở mục 5.2.
+}
+\begin{table}[H]\centering
+\caption{Các mốc đối chiếu giữa notebook, báo cáo và ứng dụng}
+\small
+\begin{tabular}{@{}lp{11.6cm}@{}}\toprule
+Notebook & Kết quả cần đối chiếu\\\midrule
+01 & 1.338 hồ sơ, 274 người hút thuốc và 139 hồ sơ vượt ngưỡng chung.\\
+02 & Chênh lệch 23.615,96 USD và $z_0=32{,}7519$.\\
+03 & Hệ số hút thuốc 23.823,68 USD, 72 phần dư lớn và 16 ước lượng âm.\\
+04 & Hệ số hút thuốc giảm 12,28 USD khi thêm số người phụ thuộc và giảm 1,50 USD khi chỉ bỏ hồ sơ 582.\\\bottomrule
+\end{tabular}
+\end{table}
+\section{Sử dụng ứng dụng minh họa}
+Sau khi cài đặt, nhóm tạo bản chạy của giao diện. Lệnh thứ nhất chỉ cần thực hiện lại khi mã giao diện thay đổi. Lệnh thứ hai khởi động cả giao diện và API trên cùng một cổng. Ứng dụng đọc dữ liệu trên máy và sử dụng phông chữ cục bộ nên có thể trình bày khi không có kết nối mạng.
+{\small\begin{verbatim}
+npm.cmd --prefix demo/frontend run build
+.\.venv\Scripts\python.exe -m demo
+\end{verbatim}
+}
+Giữ cửa sổ lệnh đang chạy và mở \url{http://127.0.0.1:8080/}. Tại trang Tổng quan, chọn trung bình để so sánh với kết quả kiểm định. Nếu chọn trung vị, chỉ biểu đồ so sánh nhóm thay đổi.
+
+\begin{enumerate}
+\item \textbf{Khám phá dữ liệu.} Chọn nhóm hút thuốc và đối chiếu 136 hồ sơ vượt ngưỡng chung 34.489,35 USD. Ngưỡng này vẫn tính trên toàn mẫu khi lọc nhóm.
+\item \textbf{Kiểm định giả thuyết.} Giảm mức ý nghĩa từ 5\% xuống 1\%. Khoảng tin cậy rộng hơn nhưng vẫn không chứa 0. Đối chiếu với Phụ lục C.
+\item \textbf{Hồi quy tuyến tính bội.} Chọn tuổi 40 và BMI 30. Hai mức ước lượng lần lượt là 8.383,52 và 32.207,21 USD. Thay đổi tuổi để kiểm tra tính chất chênh lệch cố định của mô hình cộng. Trong mục Phần dư, lần lượt lọc các phần dư lớn và các ước lượng âm.
+\item \textbf{Phân tích độ nhạy.} So sánh riêng từng phương án với mô hình chính. Các bộ lọc trên biểu đồ không làm thay đổi mẫu ước lượng.
+\end{enumerate}
+Để kiểm tra API và giao diện, mở cửa sổ PowerShell thứ hai tại thư mục gốc. Kiểm thử giao diện yêu cầu Chrome. Sau khi kiểm tra, dùng Ctrl+C trong cửa sổ thứ nhất để dừng ứng dụng.
+{\small\begin{verbatim}
+.\.venv\Scripts\python.exe -m demo.check_api -v
+node demo/frontend/smoke.mjs
+\end{verbatim}
+}
 \section{Biên dịch báo cáo}
-Kiểm tra hình trong \texttt{report/figures/} và cập nhật các bảng thủ công nếu dữ liệu thay đổi. Biên dịch bằng XeLaTeX và BibTeX.
-\begin{verbatim}
-cd report
-latexmk -xelatex main.tex
+Các bảng trong mã nguồn LaTeX được nhập riêng. Khi dữ liệu thay đổi, cần đối chiếu lại các bảng với đầu ra notebook và kiểm tra các bản sao hình dùng trong slide trước khi biên dịch.
+{\small\begin{verbatim}
+Set-Location report
+latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 \end{verbatim}
+}
+Kiểm tra mục lục, số thứ tự hình, bảng và tài liệu tham khảo trong \texttt{main.pdf}.

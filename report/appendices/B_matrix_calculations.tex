@@ -1,6 +1,6 @@
 % !TeX root = ../main.tex
 \chapter{Các kết quả tính toán trung gian}
-\section{Ma trận thiết kế và véc-tơ quan sát}
+\section{Ma trận thiết kế và vectơ quan sát}
 Với thứ tự các cột là hằng số, tuổi, BMI và chỉ báo hút thuốc, hai dòng đầu và dòng cuối của mẫu chính cho
 \[
 X=\begin{pmatrix}1&19&27{,}90&1\\1&18&33{,}77&0\\
@@ -8,7 +8,7 @@ X=\begin{pmatrix}1&19&27{,}90&1\\1&18&33{,}77&0\\
 \quad\mathbf y=\begin{pmatrix}16884{,}924\\1725{,}5523\\\vdots\\29141{,}3603\end{pmatrix}.
 \]
 \section{Các ma trận trung gian}
-Các số trong phụ lục được làm tròn để trình bày. Phép tính sử dụng dữ liệu gốc.
+Nhóm giữ nguyên độ chính xác trong phép tính và chỉ làm tròn khi trình bày. Ma trận nghịch đảo dưới đây được nhân với $10^6$ để dễ đọc. Khi tính hệ số và phương sai, nhóm dùng $C$ chưa nhân hệ số này.
 {\small
 \[
 X^\top X\simeq\begin{pmatrix}
@@ -50,4 +50,4 @@ s^2 C\simeq\begin{pmatrix}
 -37578{,}34&126{,}05&-74{,}05&170458{,}90
 \end{pmatrix}.
 \]}
-Lấy căn bậc hai từng phần tử đường chéo thu được sai số chuẩn. Chẳng hạn, $se(\widehat\beta_3)=\sqrt{170458{,}90}\simeq412{,}87$ USD. Chia hệ số 23.823,68 cho sai số chuẩn này cho $t_0\simeq57{,}70$, khớp với Chương 5.
+Lấy căn bậc hai từng phần tử đường chéo thu được sai số chuẩn. Chẳng hạn, $se(\widehat\beta_3)=\sqrt{170458{,}90}\simeq412{,}87$ USD. Với các giá trị chưa làm tròn, nhóm thu được $t_0\simeq57{,}7031$. Notebook 03 cũng đối chiếu nghiệm tính từ các tích ma trận với nghiệm bình phương cực tiểu do NumPy trả về.
