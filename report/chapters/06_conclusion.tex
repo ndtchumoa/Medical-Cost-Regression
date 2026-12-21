@@ -1,5 +1,6 @@
 % !TeX root = ../main.tex
 \chapter{Kết luận và hướng phát triển}
+\label{ch:conclusion}
 
 \section{Tổng hợp kết quả}
 Nhóm phân tích 1.338 hồ sơ mô phỏng, gồm 274 người hút thuốc và 1.064 người không hút thuốc. Chi phí trung bình của hai nhóm lần lượt là 32.050,23 và 8.434,27 USD.
@@ -12,7 +13,7 @@ Chênh lệch trung bình giữa hai nhóm thay đổi ít sau khi hiệu chỉn
 
 \item \textbf{Mối liên hệ với từng biến giải thích.} Khi giữ các biến còn lại cố định, tăng một năm tuổi hoặc một đơn vị BMI gắn với chi phí kỳ vọng ước lượng cao hơn lần lượt 259,55 và 322,62 USD. Tại cùng tuổi và BMI, nhóm hút thuốc có chi phí kỳ vọng ước lượng cao hơn 23.823,68 USD. Kiểm định $F$ cho thấy ít nhất một hệ số góc khác 0. Khi xét riêng từng biến, cả ba kiểm định biên đều cho $p<0{,}001$ theo công thức cổ điển.
 
-\item \textbf{Mức độ phù hợp và các giả thiết của mô hình.} Mô hình chính giải thích khoảng 74,75\% biến thiên chi phí trong mẫu, với $R^2_{\mathrm{adj}}=0{,}7469$. Ma trận thiết kế có hạng đầy đủ bằng 4 nên nghiệm bình phương cực tiểu tồn tại duy nhất. Tuy nhiên, có 72 quan sát với $|d_i|>2$, 16 giá trị ước lượng âm và độ lệch chuẩn phần dư của nhóm hút thuốc gấp khoảng 1,81 lần nhóm không hút thuốc. Đồ thị phân vị chuẩn cũng lệch ở đuôi trên. Vì chưa thể xác nhận đầy đủ Giả thiết 1 và 2, nhóm thận trọng khi diễn giải các kiểm định và khoảng tin cậy.
+\item \textbf{Mức độ phù hợp và các giả thiết của mô hình.} Mô hình chính giải thích khoảng 74,75\% biến thiên chi phí trong mẫu, với $R^2_{\mathrm{adj}}=0{,}7469$. Ma trận thiết kế có hạng đầy đủ bằng 4 nên nghiệm bình phương cực tiểu tồn tại duy nhất. Tuy nhiên, có 72 quan sát với $|d_i|>2$, 16 giá trị ước lượng âm và độ lệch chuẩn phần dư của nhóm hút thuốc gấp khoảng 1,81 lần nhóm không hút thuốc. Đồ thị phân vị chuẩn cũng lệch ở đuôi trên. Vì chưa thể xác nhận đầy đủ \hyperref[sec:assumptions]{Giả thiết 1 và 2}, nhóm thận trọng khi diễn giải các kiểm định và khoảng tin cậy.
 
 \item \textbf{Chênh lệch sau hiệu chỉnh theo tuổi và BMI.} Chênh lệch tăng từ 23.615,96 lên 23.823,68 USD, tức tăng 207,72 USD (khoảng 0,88\%). Trong chênh lệch trực tiếp, tuổi trung bình thấp hơn ở nhóm hút thuốc đóng góp $-226{,}00$ USD, còn BMI trung bình cao hơn đóng góp $+18{,}28$ USD.
 \end{enumerate}
@@ -30,6 +31,6 @@ Hai người cùng tuổi và BMI có thể có chi phí thực tế rất khác
 \textbf{Dạng mô hình.} Mô hình cộng giả định mỗi đơn vị BMI tăng thêm gắn với cùng một mức chênh lệch chi phí ở cả hai nhóm. Các dải điểm trên đồ thị phần dư và 16 giá trị ước lượng âm cho thấy dạng tuyến tính này chưa mô tả tốt mọi hồ sơ. Hai phép kiểm tra độ nhạy cũng chưa đánh giá khả năng dự báo ngoài mẫu.
 
 \section{Hướng phát triển}
-\textbf{Kiểm tra sự khác biệt về hệ số góc.} Từ đồ thị chi phí theo BMI ở Chương 4, nhóm đề xuất bổ sung biến tương tác $(BMI-30)\times\texttt{smoke}$ ở bước nghiên cứu tiếp theo. Số hạng tương tác cho phép hệ số góc theo BMI khác nhau giữa hai nhóm \cite{psuInteraction}. Khi đó, hệ số của chỉ báo hút thuốc biểu diễn chênh lệch giữa hai nhóm tại BMI bằng 30 và cùng tuổi. Kiểm định biên đối với hệ số tương tác sẽ giúp xem xét liệu độ dốc theo BMI có khác nhau giữa hai nhóm hay không.
+\textbf{Kiểm tra sự khác biệt về hệ số góc.} Từ đồ thị chi phí theo BMI ở \reportref{Chương}{ch:analysis}, nhóm đề xuất bổ sung biến tương tác $(BMI-30)\times\texttt{smoke}$ ở bước nghiên cứu tiếp theo. Số hạng tương tác cho phép hệ số góc theo BMI khác nhau giữa hai nhóm \cite{psuInteraction}. Khi đó, hệ số của chỉ báo hút thuốc biểu diễn chênh lệch giữa hai nhóm tại BMI bằng 30 và cùng tuổi. Kiểm định biên đối với hệ số tương tác sẽ giúp xem xét liệu độ dốc theo BMI có khác nhau giữa hai nhóm hay không.
 
 \textbf{Đánh giá trên dữ liệu mới.} Nhóm đề xuất thu thập dữ liệu có thời gian ghi nhận và quy trình lấy mẫu rõ ràng. Trên cùng một tập hồ sơ độc lập, có thể so sánh sai số tuyệt đối trung bình, số ước lượng âm và độ phân tán phần dư theo từng nhóm. Các chỉ tiêu này giúp kiểm tra liệu thay đổi mô hình có cải thiện kết quả ở cả hai nhóm hay chỉ ở một nhóm.

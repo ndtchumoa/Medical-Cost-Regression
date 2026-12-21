@@ -1,5 +1,6 @@
 % !TeX root = ../main.tex
 \chapter{Dữ liệu và phương pháp nghiên cứu}
+\label{ch:methods}
 \section{Nguồn gốc và đặc điểm dữ liệu}
 Nhóm sử dụng tệp \texttt{insurance.csv} thuộc bộ \emph{Medical Cost Personal Datasets} do Miri Choi công bố trên Kaggle \cite{insurance}. Theo tài liệu của gói \texttt{liver}, đây là dữ liệu bảo hiểm mô phỏng \cite{liver}. Nhóm khai thác dữ liệu thứ cấp, không tiến hành khảo sát hay thu thập hồ sơ bệnh án.
 
@@ -23,18 +24,20 @@ Tên cột & Ký hiệu & Nội dung & Vai trò\\\midrule
 \end{tabular}
 \end{table}
 
-Tuổi và BMI được giữ trên thang đo gốc để có thể diễn giải hệ số hồi quy theo mỗi năm tuổi và mỗi đơn vị BMI. Nhóm chọn trước ba biến giải thích theo mục tiêu ở Chương 1. Việc bổ sung số người phụ thuộc ở mục 5.6 nhằm kiểm tra tính ổn định của các hệ số ban đầu.
+Tuổi và BMI được giữ trên thang đo gốc để có thể diễn giải hệ số hồi quy theo mỗi năm tuổi và mỗi đơn vị BMI. Nhóm chọn trước ba biến giải thích theo mục tiêu ở \reportref{Chương}{ch:intro}. Việc bổ sung số người phụ thuộc ở \reportref{mục}{sec:extended} nhằm kiểm tra tính ổn định của các hệ số ban đầu.
 
 \section{Tiền xử lý dữ liệu}
 \subsection{Kiểm tra dữ liệu thiếu và trùng lặp}
 Nhóm kiểm tra kiểu dữ liệu, số ô trống và các giá trị phân biệt của từng cột. Cả bảy cột đều có đủ 1.338 giá trị. Có 1.337 mức chi phí khác nhau. Do hai người có thể có cùng khoản chi, nhóm chỉ đánh dấu các dòng trùng khớp trên cả bảy trường.
 
-Đánh số từ 1 theo thứ tự trong tệp và bỏ qua hàng tiêu đề, hồ sơ 196 và 582 có thông tin giống nhau. Cả hai đều ghi nhận nam giới 19 tuổi, BMI bằng 30,59, không hút thuốc, không có người phụ thuộc, sống ở vùng Tây Bắc và có chi phí 1.639,56 USD. Không có mã định danh để xác định đây có phải là một người được ghi nhận hai lần hay không. Nhóm giữ cả hai hồ sơ trong mẫu chính và kiểm tra riêng ảnh hưởng của việc bỏ hồ sơ 582 ở Phụ lục A.
+Đánh số từ 1 theo thứ tự trong tệp và bỏ qua hàng tiêu đề, hồ sơ 196 và 582 có thông tin giống nhau. Cả hai đều ghi nhận nam giới 19 tuổi, BMI bằng 30,59, không hút thuốc, không có người phụ thuộc, sống ở vùng Tây Bắc và có chi phí 1.639,56 USD. Không có mã định danh để xác định đây có phải là một người được ghi nhận hai lần hay không. Nhóm giữ cả hai hồ sơ trong mẫu chính và kiểm tra riêng ảnh hưởng của việc bỏ hồ sơ 582 ở \reportref{Phụ lục}{app:sensitivity}.
 
 \subsection{Mã hóa tình trạng hút thuốc}
+\label{sec:encoding}
 Từ cột \texttt{smoker}, nhóm tạo biến chỉ báo \texttt{smoke} dùng trong ma trận thiết kế. Kết quả đối chiếu cho thấy 274 hồ sơ có nhãn \texttt{yes} nhận giá trị $x_{i3}=1$ và 1.064 hồ sơ có nhãn \texttt{no} nhận giá trị $x_{i3}=0$. Như vậy, nhóm không hút thuốc là nhóm đối chiếu trong mô hình hồi quy.
 
 \subsection{Xem xét các khoản chi phí cao}
+\label{sec:outliers}
 Nhóm tính khoảng tứ phân vị $IQR=Q_3-Q_1$ và đánh dấu các giá trị nằm ngoài đoạn $[Q_1-1{,}5IQR;\ Q_3+1{,}5IQR]$. Với toàn mẫu, $Q_1=4\,740{,}29$ USD và $Q_3=16\,639{,}91$ USD. Tính từ số liệu chưa làm tròn, ngưỡng trên là 34.489,35 USD. Ngưỡng dưới âm nên không có khoản chi nào nhỏ hơn ngưỡng này.
 
 \begin{table}[H]\centering
@@ -53,12 +56,12 @@ NIST/SEMATECH khuyến nghị tìm hiểu nguyên nhân của những giá trị
 \subsection{So sánh trực tiếp hai nhóm}
 Nhóm sử dụng trung bình, trung vị, độ lệch chuẩn mẫu và các tứ phân vị để mô tả chi phí. Biểu đồ phân tán theo tuổi và BMI được phân màu theo tình trạng hút thuốc để xem xét xu hướng riêng của mỗi nhóm trước khi ước lượng hồi quy.
 
-Quy ước nhóm 1 hút thuốc và nhóm 2 không hút thuốc. Gọi $\bar x_j$ và $s_j$ là trung bình và độ lệch chuẩn mẫu của chi phí trong nhóm $j$. Chênh lệch trực tiếp là $\bar x_1-\bar x_2$. Với hai mẫu lớn, nhóm dùng kiểm định hai phía theo xấp xỉ chuẩn ở mục 2.3, ước lượng riêng hai phương sai và lập khoảng tin cậy 95\% cho $\mu_1-\mu_2$. Mức ý nghĩa được chọn là $\alpha=0{,}05$. Tính độc lập giữa các hồ sơ là giả thiết chưa thể xác minh từ tệp dữ liệu.
+Quy ước nhóm 1 hút thuốc và nhóm 2 không hút thuốc. Gọi $\bar x_j$ và $s_j$ là trung bình và độ lệch chuẩn mẫu của chi phí trong nhóm $j$. Chênh lệch trực tiếp là $\bar x_1-\bar x_2$. Với hai mẫu lớn, nhóm dùng kiểm định hai phía theo xấp xỉ chuẩn ở \reportref{mục}{sec:test}, ước lượng riêng hai phương sai và lập khoảng tin cậy 95\% cho $\mu_1-\mu_2$. Mức ý nghĩa được chọn là $\alpha=0{,}05$. Tính độc lập giữa các hồ sơ là giả thiết chưa thể xác minh từ tệp dữ liệu.
 
 \subsection{Ước lượng và đánh giá mô hình hồi quy}
-Nhóm ước lượng mô hình bằng phương pháp bình phương nhỏ nhất. Trong hồi quy, $x_{ij}$ là giá trị của biến giải thích thứ $j$ tại hồ sơ $i$. Với cách mã hóa ở mục 3.3.2, hệ số $\widehat\beta_3$ ước lượng chênh lệch chi phí giữa nhóm hút thuốc và nhóm không hút thuốc ở cùng tuổi và BMI. Mức thay đổi sau hiệu chỉnh được tính bằng $\widehat\beta_3-(\bar x_1-\bar x_2)$, theo đơn vị USD.
+Nhóm ước lượng mô hình bằng phương pháp bình phương nhỏ nhất. Trong hồi quy, $x_{ij}$ là giá trị của biến giải thích thứ $j$ tại hồ sơ $i$. Với cách mã hóa ở \reportref{mục}{sec:encoding}, hệ số $\widehat\beta_3$ ước lượng chênh lệch chi phí giữa nhóm hút thuốc và nhóm không hút thuốc ở cùng tuổi và BMI. Mức thay đổi sau hiệu chỉnh được tính bằng $\widehat\beta_3-(\bar x_1-\bar x_2)$, theo đơn vị USD.
 
-Nhóm dùng kiểm định $F$ cho toàn mô hình, kiểm định biên $t$ cho từng hệ số và đánh giá mức độ phù hợp qua $R^2$ và $R^2_{\mathrm{adj}}$. Đồ thị phần dư theo giá trị ước lượng và đồ thị phân vị chuẩn giúp xem xét tính tuyến tính, phương sai không đổi và dạng phân phối của sai số. Các hồ sơ có $|e_i/s|>2$ được xem xét riêng vì chi phí quan sát khác xa mức ước lượng của mô hình. Tiêu chí này khác với ngưỡng chi phí ở mục 3.3.3.
+Nhóm dùng kiểm định $F$ cho toàn mô hình, kiểm định biên $t$ cho từng hệ số và đánh giá mức độ phù hợp qua $R^2$ và $R^2_{\mathrm{adj}}$. Đồ thị phần dư theo giá trị ước lượng và đồ thị phân vị chuẩn giúp xem xét tính tuyến tính, phương sai không đổi và dạng phân phối của sai số. Các hồ sơ có $|e_i/s|>2$ được xem xét riêng vì chi phí quan sát khác xa mức ước lượng của mô hình. Tiêu chí này khác với ngưỡng chi phí ở \reportref{mục}{sec:outliers}.
 
 Các kiểm định và khoảng tin cậy của hệ số hồi quy dùng sai số chuẩn cổ điển. Nếu độ phân tán của phần dư khác nhau rõ rệt giữa hai nhóm, các kết quả suy luận này cần được diễn giải thận trọng.
 
@@ -74,4 +77,4 @@ Mỗi lần kiểm tra, nhóm chỉ thay đổi một yếu tố. Trước hết
 \node (d) at (0,-3.6) {Đối chiếu chênh lệch và kiểm tra độ nhạy};
 \draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
 \end{tikzpicture}\caption{Quy trình phân tích dữ liệu}\end{figure}
-Bốn notebook trong thư mục \texttt{notebooks/} lần lượt thực hiện các bước trên. Mỗi notebook đọc trực tiếp tệp gốc. Nhóm dùng pandas để tổng hợp dữ liệu, NumPy để ước lượng hồi quy, SciPy để tính phân vị và giá trị $p$, Matplotlib để vẽ biểu đồ. Các phép tính ma trận được trình bày ở Phụ lục B, các bảng thống kê bổ sung ở Phụ lục C và hướng dẫn tái lập kết quả ở Phụ lục D.
+Bốn notebook trong thư mục \texttt{notebooks/} lần lượt thực hiện các bước trên. Mỗi notebook đọc trực tiếp tệp gốc. Nhóm dùng pandas để tổng hợp dữ liệu, NumPy để ước lượng hồi quy, SciPy để tính phân vị và giá trị $p$, Matplotlib để vẽ biểu đồ. Các phép tính ma trận được trình bày ở \reportref{Phụ lục}{app:matrices}, các bảng thống kê bổ sung ở \reportref{Phụ lục}{app:statistics} và hướng dẫn tái lập kết quả ở \reportref{Phụ lục}{app:reproduce}.

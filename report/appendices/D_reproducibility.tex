@@ -1,5 +1,6 @@
 % !TeX root = ../main.tex
 \chapter{Tái lập kết quả và sử dụng ứng dụng minh họa}
+\label{app:reproduce}
 \section{Chuẩn bị môi trường}
 Nhóm sử dụng Python 3.14, Node.js 24 và TeX Live trên Windows. Từ thư mục gốc của dự án, chạy các lệnh sau trong PowerShell. Tệp yêu cầu của ứng dụng đã bao gồm các thư viện phân tích. Giữ nguyên thứ tự trong \texttt{data/insurance.csv} \cite{insurance} để đối chiếu mã hồ sơ.
 {\small\begin{verbatim}
@@ -27,7 +28,7 @@ Notebook & Kết quả cần đối chiếu\\\midrule
 \end{tabular}
 \end{table}
 \section{Sử dụng ứng dụng minh họa}
-Sau khi cài đặt, nhóm tạo bản chạy của giao diện. Lệnh thứ nhất chỉ cần thực hiện lại khi mã giao diện thay đổi. Lệnh thứ hai khởi động cả giao diện và API trên cùng một cổng. Ứng dụng đọc dữ liệu trên máy và sử dụng phông chữ cục bộ nên có thể trình bày khi không có kết nối mạng.
+Lệnh đầu tạo bản chạy giao diện và chỉ cần chạy lại khi giao diện thay đổi. Lệnh sau khởi động ứng dụng và API trên cùng một cổng. Dữ liệu và phông chữ được lưu cục bộ nên sau khi cài đặt, nhóm có thể trình bày khi không có kết nối mạng.
 {\small\begin{verbatim}
 npm.cmd --prefix demo/frontend run build
 .\.venv\Scripts\python.exe -m demo
@@ -35,12 +36,17 @@ npm.cmd --prefix demo/frontend run build
 }
 Giữ cửa sổ lệnh đang chạy và mở \url{http://127.0.0.1:8080/}. Tại trang Tổng quan, chọn trung bình để so sánh với kết quả kiểm định. Nếu chọn trung vị, chỉ biểu đồ so sánh nhóm thay đổi.
 
+\plotfile{1}{demo_overview}{Giao diện tổng quan của ứng dụng minh họa}
+\begin{minipage}{\linewidth}
+\textbf{Kiểm tra kết quả trên bốn trang phân tích}
 \begin{enumerate}
 \item \textbf{Khám phá dữ liệu.} Chọn nhóm hút thuốc và đối chiếu 136 hồ sơ vượt ngưỡng chung 34.489,35 USD. Ngưỡng này vẫn tính trên toàn mẫu khi lọc nhóm.
-\item \textbf{Kiểm định giả thuyết.} Giảm mức ý nghĩa từ 5\% xuống 1\%. Khoảng tin cậy rộng hơn nhưng vẫn không chứa 0. Đối chiếu với Phụ lục C.
+\item \textbf{Kiểm định giả thuyết.} Giảm mức ý nghĩa từ 5\% xuống 1\%. Khoảng tin cậy rộng hơn nhưng vẫn không chứa 0. Đối chiếu với \reportref{Bảng}{tab:confidence-levels}.
 \item \textbf{Hồi quy tuyến tính bội.} Chọn tuổi 40 và BMI 30. Hai mức ước lượng lần lượt là 8.383,52 và 32.207,21 USD. Thay đổi tuổi để kiểm tra tính chất chênh lệch cố định của mô hình cộng. Trong mục Phần dư, lần lượt lọc các phần dư lớn và các ước lượng âm.
 \item \textbf{Phân tích độ nhạy.} So sánh riêng từng phương án với mô hình chính. Các bộ lọc trên biểu đồ không làm thay đổi mẫu ước lượng.
 \end{enumerate}
+\end{minipage}
+
 Để kiểm tra API và giao diện, mở cửa sổ PowerShell thứ hai tại thư mục gốc. Kiểm thử giao diện yêu cầu Chrome. Sau khi kiểm tra, dùng Ctrl+C trong cửa sổ thứ nhất để dừng ứng dụng.
 {\small\begin{verbatim}
 .\.venv\Scripts\python.exe -m demo.check_api -v

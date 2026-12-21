@@ -1,12 +1,43 @@
-% !TeX root = ../main.tex
-\chapter*{Danh mục từ viết tắt}
-\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
-\begin{tabular}{ll}\toprule
-ANOVA & Phân tích phương sai\\
-BMI & Chỉ số khối cơ thể (Body Mass Index)\\
-OLS & Phương pháp bình phương nhỏ nhất thông thường\\
-SST & Tổng bình phương toàn phần\\
-SSR & Tổng bình phương hồi quy\\
-SSE & Tổng bình phương phần dư\\
-USD & Đô la Mỹ\\\bottomrule
-\end{tabular}
+﻿% !TeX root = ../main.tex
+\chapter*{Danh mục từ viết tắt và ký hiệu}
+\addcontentsline{toc}{chapter}{Danh mục từ viết tắt và ký hiệu}
+\section*{Từ viết tắt}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textbf{Viết tắt} & \textbf{Tên tiếng Anh} & \textbf{Nghĩa tiếng Việt}\\
+\midrule
+ANOVA & Analysis of Variance & Phân tích phương sai\\
+API & Application Programming Interface & Giao diện lập trình ứng dụng\\
+BMI & Body Mass Index & Chỉ số khối cơ thể\\
+CSV & Comma-Separated Values & Dữ liệu phân tách bằng dấu phẩy\\
+IQR & Interquartile Range & Khoảng tứ phân vị\\
+MEPS & Medical Expenditure Panel Survey & Khảo sát chi tiêu y tế\\
+MSE & Mean Square Error & Trung bình bình phương sai số\\
+MSR & Mean Square Regression & Trung bình bình phương hồi quy\\
+OLS & Ordinary Least Squares & Bình phương nhỏ nhất thông thường\\
+SSE & Error Sum of Squares & Tổng bình phương phần dư\\
+SSR & Regression Sum of Squares & Tổng bình phương hồi quy\\
+SST & Total Sum of Squares & Tổng bình phương toàn phần\\
+USD & United States Dollar & Đô la Mỹ\\
+\bottomrule
+\end{tabular*}
+
+\section*{Ký hiệu toán học}
+\begin{tabular*}{\linewidth}{@{}l@{\hspace{1cm}}l@{\extracolsep{\fill}}}
+\toprule
+\textbf{Ký hiệu} & \textbf{Ý nghĩa}\\
+\midrule
+$n$, $k$, $p=k+1$ & Cỡ mẫu, số biến giải thích và số hệ số kể cả hệ số tự do\\
+$H_0$, $H_1$ & Giả thuyết không và đối thuyết\\
+$\alpha$, $1-\alpha$ & Mức ý nghĩa và độ tin cậy\\
+$y_i$, $\widehat y_i$ & Chi phí quan sát và chi phí ước lượng của hồ sơ thứ $i$\\
+$\beta_j$, $\widehat\beta_j$ & Hệ số hồi quy thứ $j$ và ước lượng của hệ số đó\\
+$\varepsilon_i$, $e_i$ & Sai số ngẫu nhiên và phần dư của hồ sơ thứ $i$\\
+$R^2$, $R^2_{\mathrm{adj}}$ & Hệ số xác định và hệ số xác định hiệu chỉnh\\
+\bottomrule
+\end{tabular*}
+\endgroup

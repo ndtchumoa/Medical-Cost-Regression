@@ -1,6 +1,8 @@
 % !TeX root = ../main.tex
 \chapter{Giới thiệu}
+\label{ch:intro}
 \section{Bối cảnh và lý do chọn đề tài}
+\label{sec:context}
 Chi phí y tế phân bố không đều giữa các cá nhân. Theo Khảo sát Chi tiêu Y tế (MEPS) tại Hoa Kỳ năm 2022, nhóm 1\% dân số có mức chi cao nhất chiếm 21,7\% tổng chi phí. Người từ 65 tuổi trở lên chỉ chiếm 18,1\% dân số khảo sát nhưng chiếm tới 40,5\% trong nhóm 5\% có chi phí cao nhất \cite{meps560}. Sự khác biệt về cơ cấu tuổi vì thế có thể ảnh hưởng đến kết quả so sánh chi phí giữa các nhóm.
 
 Chỉ số khối cơ thể (BMI) cũng có liên hệ với chi phí y tế. Phân tích dữ liệu MEPS của 175.726 người giai đoạn 2011--2016, Ward và cộng sự ghi nhận mối liên hệ dạng chữ J. Ở mức BMI trên 30, mỗi đơn vị BMI tăng thêm gắn với mức chi phí y tế hằng năm cao hơn trung bình 253 USD mỗi người, tính theo giá năm 2019 \cite{ward2021}. Trong nghiên cứu UK Biobank, O'Halloran và cộng sự cũng ghi nhận chi phí nằm viện hằng năm cao hơn khi BMI tăng ở những người chưa từng hút thuốc có BMI trên 20 \cite{ohalloran2020}. Kết quả này gợi ý cần xét đến BMI ngay cả khi đã phân nhóm theo tình trạng hút thuốc.
@@ -28,9 +30,9 @@ Chỉ số khối cơ thể (BMI) cũng có liên hệ với chi phí y tế. Ph
 \end{enumerate}
 \noindent\textbf{Câu hỏi bổ sung.} Khi bổ sung số người phụ thuộc, mức độ phù hợp và các hệ số của ba biến ban đầu thay đổi bao nhiêu?
 \section{Đối tượng và phạm vi nghiên cứu}
-Mẫu gồm 1.338 hồ sơ mô phỏng của những người từ 18 đến 64 tuổi trong bộ dữ liệu \emph{Medical Cost Personal Datasets} \cite{insurance,liver}. Nhóm so sánh 274 hồ sơ hút thuốc với 1.064 hồ sơ không hút thuốc. Chi phí ghi nhận qua bảo hiểm được tính bằng USD. Do dữ liệu không nêu thời gian tích lũy chi phí, nhóm không quy đổi thành chi phí hằng năm. Các số liệu khảo sát ở mục 1.1 chỉ dùng để trình bày bối cảnh.
+Mẫu gồm 1.338 hồ sơ mô phỏng của những người từ 18 đến 64 tuổi trong bộ dữ liệu \emph{Medical Cost Personal Datasets} \cite{insurance,liver}. Nhóm so sánh 274 hồ sơ hút thuốc với 1.064 hồ sơ không hút thuốc. Chi phí ghi nhận qua bảo hiểm được tính bằng USD. Do dữ liệu không nêu thời gian tích lũy chi phí, nhóm không quy đổi thành chi phí hằng năm. Các số liệu khảo sát ở \reportref{mục}{sec:context} chỉ dùng để trình bày bối cảnh.
 
 Mô hình chính gồm tuổi, BMI và tình trạng hút thuốc. Giới tính và khu vực cư trú được dùng để mô tả mẫu. Số người phụ thuộc chỉ xuất hiện trong mô hình mở rộng. Dữ liệu không theo dõi cùng một người trước và sau khi bỏ thuốc nên kết quả chỉ phản ánh mối liên hệ thống kê trong mẫu.
 
 \section{Cấu trúc báo cáo}
-Chương 2 trình bày cơ sở lý thuyết. Chương 3 mô tả dữ liệu và phương pháp phân tích. Chương 4 so sánh trực tiếp chi phí của hai nhóm. Chương 5 xây dựng và đánh giá mô hình hồi quy, đối chiếu chênh lệch trước và sau hiệu chỉnh, đồng thời kiểm tra độ nhạy. Chương 6 tổng hợp kết quả, thảo luận giới hạn và đề xuất hướng phát triển.
+\reportref{Chương}{ch:theory} trình bày cơ sở lý thuyết. \reportref{Chương}{ch:methods} mô tả dữ liệu và phương pháp phân tích. \reportref{Chương}{ch:analysis} so sánh trực tiếp chi phí của hai nhóm. \reportref{Chương}{ch:regression} xây dựng và đánh giá mô hình hồi quy, đối chiếu chênh lệch trước và sau hiệu chỉnh, đồng thời kiểm tra độ nhạy. \reportref{Chương}{ch:conclusion} tổng hợp kết quả, thảo luận giới hạn và đề xuất hướng phát triển.

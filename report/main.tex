@@ -20,6 +20,7 @@
 \usepackage{float}
 \usepackage[skip=5pt plus 1pt minus 1pt,indent=0pt]{parskip}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
+\newcommand{\reportref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
 \graphicspath{{figures/}{report/figures/}}
 \setcounter{tocdepth}{1}
 \setlength{\emergencystretch}{2em}
@@ -31,8 +32,12 @@
 \pagenumbering{roman}
 \input{frontmatter/preface}
 \tableofcontents
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
 \listoffigures
+\addcontentsline{toc}{chapter}{\listfigurename}
 \listoftables
+\addcontentsline{toc}{chapter}{\listtablename}
 \input{frontmatter/abbreviations}
 
 \clearpage\pagenumbering{arabic}

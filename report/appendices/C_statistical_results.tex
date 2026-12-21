@@ -1,5 +1,6 @@
 % !TeX root = ../main.tex
 \chapter{Kết quả thống kê bổ sung}
+\label{app:statistics}
 \section{Đặc điểm mẫu}
 \begin{table}[H]\centering\caption{Tần số và tỷ lệ theo từng đặc điểm}
 \begin{tabular}{llrr}\toprule
@@ -26,7 +27,18 @@ Giá trị $p$ hai phía &$<0{,}001$\\
 Khoảng tin cậy 95\% (USD)&$(22\,202{,}72\,;\,25\,029{,}21)$\\\bottomrule
 \end{tabular}\end{table}
 
-Giữ nguyên mẫu và thay đổi mức ý nghĩa trong ứng dụng, nhóm thu được khoảng tin cậy 90\% từ 22.429,93 đến 24.802,00 USD và khoảng 99\% từ 21.758,64 đến 25.473,28 USD. Cả hai khoảng đều nằm phía trên 0. Báo cáo dùng mức tin cậy 95\% cho phân tích chính.
+\begin{table}[H]
+\centering
+\caption{So sánh khoảng tin cậy cho hiệu hai kỳ vọng chi phí}
+\label{tab:confidence-levels}
+\begin{tabular}{rrrr}\toprule
+Độ tin cậy & Mức ý nghĩa $\alpha$ & Cận dưới (USD) & Cận trên (USD)\\\midrule
+90\% & 0,10 & 22.429,93 & 24.802,00\\
+95\% & 0,05 & 22.202,72 & 25.029,21\\
+99\% & 0,01 & 21.758,64 & 25.473,28\\\bottomrule
+\end{tabular}
+\end{table}
+Trên cùng một mẫu, khoảng tin cậy rộng hơn khi độ tin cậy tăng. Cả ba khoảng đều nằm phía trên 0. Nhóm dùng mức 95\% cho phân tích chính.
 \section{Mô hình chính}
 \begin{table}[H]\centering\caption{Kiểm định biên và khoảng tin cậy 95\% với 1.334 bậc tự do}
 \footnotesize\begin{tabular}{lrrrrr}\toprule
@@ -36,7 +48,7 @@ Tuổi &259,55&11,93&21,7483&$<0{,}001$&$(236{,}14;282{,}96)$\\
 BMI &322,62&27,49&11,7368&$<0{,}001$&$(268{,}69;376{,}54)$\\
 Hút thuốc &23823,68&412,87&57,7031&$<0{,}001$&$(23013{,}75;24633{,}62)$\\\bottomrule
 \end{tabular}\end{table}
-Kiểm định toàn mô hình cho $f_0=1316{,}23$ với bậc tự do $(3,1334)$, $p<0{,}001$. Bảng ANOVA nằm ở mục 5.5.
+Kiểm định toàn mô hình cho $f_0=1316{,}23$ với bậc tự do $(3,1334)$, $p<0{,}001$. Bảng ANOVA nằm ở \reportref{mục}{sec:fit}.
 \section{Mô hình mở rộng}
 \begin{table}[H]\centering\caption{Kiểm định biên và khoảng tin cậy 95\% với 1.333 bậc tự do}
 \footnotesize\begin{tabular}{lrrrrr}\toprule
@@ -47,4 +59,4 @@ BMI &321,85&27,38&11,7560&$<0{,}001$&$(268{,}14;375{,}56)$\\
 Hút thuốc &23811,40&411,22&57,9043&$<0{,}001$&$(23004{,}69;24618{,}11)$\\
 Số người phụ thuộc &473,50&137,79&3,4364&0,000608&$(203{,}19;743{,}81)$\\\bottomrule
 \end{tabular}\end{table}
-Kiểm định toàn mô hình cho $f_0=998{,}12$ với bậc tự do $(4,1333)$, $p<0{,}001$. Sai số chuẩn của hồi quy là 6.067,79 USD. Các bảng sử dụng sai số chuẩn cổ điển, cần đọc cùng kết quả phân tích phần dư tại mục 5.3 và 5.6.
+Kiểm định toàn mô hình cho $f_0=998{,}12$ với bậc tự do $(4,1333)$, $p<0{,}001$. Sai số chuẩn của hồi quy là 6.067,79 USD. Các bảng sử dụng sai số chuẩn cổ điển, cần đọc cùng kết quả phân tích phần dư tại \reportref{mục}{sec:residuals} và \ref{sec:extended}.

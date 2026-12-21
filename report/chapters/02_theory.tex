@@ -1,7 +1,9 @@
 % !TeX root = ../main.tex
 \chapter{Cơ sở lý thuyết}
+\label{ch:theory}
 
 \section{Mẫu ngẫu nhiên và thống kê mô tả}
+\label{sec:sample}
 Theo Chương 1 của bài giảng MI3031 \cite{c1}, xét mẫu ngẫu nhiên $W_X=(X_1,\ldots,X_n)$ gồm các biến ngẫu nhiên độc lập, cùng phân phối với $X$. Ký hiệu $\mu=E(X)$ là kỳ vọng và $\sigma^2=V(X)$ là phương sai của tổng thể. Trung bình mẫu và phương sai mẫu hiệu chỉnh lần lượt là
 \[
 \overline X=\frac{1}{n}\sum_{i=1}^n X_i,\qquad
@@ -16,9 +18,10 @@ Theo quy tắc biểu đồ hộp của NIST/SEMATECH \cite{nistOutliers}, nhóm
  r_{xy}=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}
  {\sqrt{\sum_i(x_i-\bar x)^2\sum_i(y_i-\bar y)^2}}.
 \]
-Hệ số này mô tả từng cặp biến. Để xét mối liên hệ của một biến với chi phí khi giữ các biến khác cố định, nhóm sử dụng hồi quy bội ở mục 2.4.
+Hệ số này mô tả từng cặp biến. Để xét mối liên hệ của một biến với chi phí khi giữ các biến khác cố định, nhóm sử dụng hồi quy bội ở \reportref{mục}{sec:ols}.
 
 \section{Khoảng tin cậy cho hiệu hai kỳ vọng}
+\label{sec:interval}
 Xét hai mẫu ngẫu nhiên độc lập có kích thước $n_1,n_2$ đủ lớn, với kỳ vọng lần lượt là $\mu_1,\mu_2$. Nhóm 1 gồm người hút thuốc, nhóm 2 gồm người không hút thuốc. Đặt $\Delta=\mu_1-\mu_2$ và $\widehat\Delta=\bar x_1-\bar x_2$. Khoảng tin cậy xấp xỉ mức $1-\alpha$ cho hiệu hai kỳ vọng theo mục 2.3 của bài giảng \cite{c2} là
 \begin{equation}
 \left(\bar x_1-\bar x_2-z_{\alpha/2}
@@ -29,6 +32,7 @@ Xét hai mẫu ngẫu nhiên độc lập có kích thước $n_1,n_2$ đủ l�
 Ở đây, $z_{\alpha/2}$ là giá trị tới hạn đuôi phải của phân phối chuẩn tắc, tức $P(Z>z_{\alpha/2})=\alpha/2$ với $Z\sim N(0,1)$. Với mức tin cậy 95\%, $\alpha=0{,}05$ và $z_{0{,}025}\simeq1{,}96$. Khoảng tin cậy được lập cho hiệu kỳ vọng của hai tổng thể, không phải cho chênh lệch chi phí của hai cá nhân cụ thể.
 
 \section{Kiểm định giả thuyết về hai kỳ vọng}
+\label{sec:test}
 Theo mục 3.3.2, công thức (30)--(31), trong trường hợp hai mẫu độc lập có kích thước lớn \cite[tr. 119--122]{c3}, xét kiểm định hai phía
 \[
 H_0:\mu_1-\mu_2=\Delta_0,\qquad
@@ -48,9 +52,10 @@ Với mức ý nghĩa $\alpha$, miền bác bỏ là
 \[
 W_\alpha=(-\infty;-z_{\alpha/2})\cup(z_{\alpha/2};+\infty).
 \]
-Nhóm bác bỏ $H_0$ khi $|z_0|>z_{\alpha/2}$. Với $\Phi$ là hàm phân phối chuẩn tắc, giá trị $p$ hai phía xấp xỉ $2[1-\Phi(|z_0|)]$. Ở cùng mức ý nghĩa, quyết định bác bỏ tương ứng với việc $\Delta_0$ nằm ngoài khoảng tin cậy ở mục 2.2. Nhóm chọn $\Delta_0=0$ và $\alpha=0{,}05$. Việc ước lượng riêng hai phương sai cho phép hai nhóm có độ phân tán khác nhau.
+Nhóm bác bỏ $H_0$ khi $|z_0|>z_{\alpha/2}$. Với $\Phi$ là hàm phân phối chuẩn tắc, giá trị $p$ hai phía xấp xỉ $2[1-\Phi(|z_0|)]$. Ở cùng mức ý nghĩa, quyết định bác bỏ tương ứng với việc $\Delta_0$ nằm ngoài khoảng tin cậy ở \reportref{mục}{sec:interval}. Nhóm chọn $\Delta_0=0$ và $\alpha=0{,}05$. Việc ước lượng riêng hai phương sai cho phép hai nhóm có độ phân tán khác nhau.
 
 \section{Hồi quy tuyến tính bội}
+\label{sec:ols}
 \subsection{Mô hình hồi quy tuyến tính bội}
 Xét $k$ biến giải thích $x_1,\ldots,x_k$, biến phụ thuộc $Y$ và sai số ngẫu nhiên $\varepsilon$. Mô hình hồi quy tuyến tính bội có dạng \cite[tr. 155--157]{c4}
 \[
@@ -75,6 +80,7 @@ X=\begin{pmatrix}
 Ma trận $X$ có kích thước $n\times p$, $\mathbf y$ và $\boldsymbol\varepsilon$ có kích thước $n\times1$, còn $\boldsymbol\beta$ có kích thước $p\times1$.
 
 \subsection{Giả thiết của mô hình}
+\label{sec:assumptions}
 Nhóm phân biệt các điều kiện để tìm nghiệm bình phương cực tiểu với các điều kiện dùng để suy luận về hệ số hồi quy.
 
 Giả thiết 1 đặt điều kiện lên sai số ngẫu nhiên: các sai số độc lập, có kỳ vọng bằng 0, có cùng phương sai $\sigma^2$ và có phân phối chuẩn \cite[tr. 19]{c4}.
@@ -107,7 +113,7 @@ Vectơ giá trị ước lượng là $\widehat{\mathbf y}=X\widehat{\boldsymbol
 SSE=\sum_{i=1}^{n}e_i^2,\qquad
 s^2=\frac{SSE}{n-p}.
 \]
-Dưới Giả thiết 2, $E(\widehat{\boldsymbol\beta}\mid X)=\boldsymbol\beta$. Đặt $C=(X^\top X)^{-1}$, ma trận hiệp phương sai của ước lượng là $\sigma^2 C$. Thay $\sigma^2$ bằng $s^2$, sai số chuẩn ước lượng của hệ số hồi quy thứ $j$ là \cite[tr. 176--180]{c4}
+Dưới \hyperref[sec:assumptions]{Giả thiết 2}, $E(\widehat{\boldsymbol\beta}\mid X)=\boldsymbol\beta$. Đặt $C=(X^\top X)^{-1}$, ma trận hiệp phương sai của ước lượng là $\sigma^2 C$. Thay $\sigma^2$ bằng $s^2$, sai số chuẩn ước lượng của hệ số hồi quy thứ $j$ là \cite[tr. 176--180]{c4}
 \[
 se(\widehat\beta_j)=\sqrt{s^2C_{jj}},\qquad j=0,1,\ldots,k.
 \]
@@ -154,7 +160,7 @@ Kiểm định hệ số hồi quy riêng, còn gọi là kiểm định biên, 
 \[
 H_0:\beta_j=\beta_{j0},\qquad H_1:\beta_j\ne\beta_{j0}.
 \]
-Dưới $H_0$ và Giả thiết 1 và 2, tiêu chuẩn kiểm định Student có dạng
+Dưới $H_0$ và \hyperref[sec:assumptions]{Giả thiết 1 và 2}, tiêu chuẩn kiểm định Student có dạng
 \[
 T_0=\frac{\widehat\beta_j-\beta_{j0}}{se(\widehat\beta_j)}
 \sim t(n-p).
@@ -178,25 +184,41 @@ Nhóm vận dụng phần dư chuẩn hóa từ hồi quy đơn:
 \[
 d_i=\frac{e_i}{s},\qquad s=\sqrt{\frac{SSE}{n-p}},\quad i=1,\ldots,n.
 \]
-Ngưỡng $|d_i|>2$ giúp nhận diện hồ sơ có sai lệch lớn so với mức phân tán chung. Một hồ sơ có thể có chi phí cao nhưng phần dư nhỏ nếu mô hình cũng ước lượng chi phí cao. Vì vậy, nhóm xem xét riêng hai tiêu chí ở mục 2.1 và mục này. Tỷ lệ phần dư vượt ngưỡng không đủ để kiểm định tính chuẩn của sai số.
+Ngưỡng $|d_i|>2$ giúp nhận diện hồ sơ có sai lệch lớn so với mức phân tán chung. Một hồ sơ có thể có chi phí cao nhưng phần dư nhỏ nếu mô hình cũng ước lượng chi phí cao. Vì vậy, nhóm xem xét riêng hai tiêu chí ở \reportref{mục}{sec:sample} và mục này. Tỷ lệ phần dư vượt ngưỡng không đủ để kiểm định tính chuẩn của sai số.
 
-Đồ thị phần dư $e_i$ theo giá trị ước lượng $\widehat y_i$ giúp nhận biết phần dư có phân tán tương đối đều quanh 0 hay không. Đồ thị phân vị chuẩn (đồ thị xác suất chuẩn) giúp xem xét mức độ sai lệch khỏi phân phối chuẩn. Các đồ thị cung cấp dấu hiệu khảo sát, không đủ để xác nhận toàn bộ Giả thiết 1 và 2, đặc biệt là cơ chế lấy mẫu và kỳ vọng có điều kiện của sai số.
+Đồ thị phần dư $e_i$ theo giá trị ước lượng $\widehat y_i$ giúp nhận biết phần dư có phân tán tương đối đều quanh 0 hay không. Đồ thị phân vị chuẩn (đồ thị xác suất chuẩn) giúp xem xét mức độ sai lệch khỏi phân phối chuẩn. Các đồ thị cung cấp dấu hiệu khảo sát, không đủ để xác nhận toàn bộ \hyperref[sec:assumptions]{Giả thiết 1 và 2}, đặc biệt là cơ chế lấy mẫu và kỳ vọng có điều kiện của sai số.
 
-\section{Chênh lệch sau hiệu chỉnh và độ nhạy của kết quả}
+\section{Chênh lệch sau hiệu chỉnh và kiểm tra độ nhạy}
 \label{sec:decomp}
-Gọi $G$ là chỉ báo hút thuốc, $A$ là tuổi và $B$ là BMI. Trong mô hình cộng, hai nhóm có cùng hệ số góc theo tuổi và BMI. Lấy hiệu hai kỳ vọng có điều kiện tại cùng $A=a$ và $B=b$ cho
+
+\subsection{Mối liên hệ giữa hiệu hai trung bình và hệ số hồi quy của biến chỉ báo}
+Gọi $A$ là tuổi, $B$ là BMI và $G$ là biến chỉ báo hút thuốc. Nhóm 1 gồm những người hút thuốc ($G=1$), nhóm 2 gồm những người không hút thuốc ($G=0$). Trong mô hình cộng, hai nhóm có cùng hệ số góc theo tuổi và BMI. Khi so sánh tại cùng tuổi $a$ và BMI $b$, ta có
 \[
  E(Y\mid A=a,B=b,G=1)-E(Y\mid A=a,B=b,G=0)=\beta_3.
 \]
-Đại lượng này khác với $\Delta$ ở mục 2.2 vì hai nhóm trong mẫu có thể khác nhau về tuổi và BMI trung bình.
+Trong khi đó, hiệu hai kỳ vọng $\Delta$ ở \reportref{mục}{sec:interval} so sánh trực tiếp hai nhóm có thể khác nhau về tuổi và BMI trung bình.
 
-Hệ phương trình chuẩn $X^\top\mathbf e=\mathbf 0$ cho $\sum_i e_i=0$ và $\sum_i G_i e_i=0$. Do đó, tổng phần dư bằng 0 trong từng nhóm. Lấy trung bình phương trình ước lượng theo nhóm rồi trừ hai vế theo cùng chiều, nhóm thu được
+Để liên hệ hai cách so sánh trên cùng một mẫu, nhóm vận dụng hệ phương trình chuẩn $X^\top\mathbf e=\mathbf 0$ của phương pháp OLS ở \reportref{mục}{sec:ols}. Hai cột tương ứng với hằng số và biến $G$ cho
+\[
+ \sum_{i=1}^n e_i=0,\qquad \sum_{i=1}^n G_i e_i=\sum_{i:G_i=1}e_i=0.
+\]
+Như vậy, tổng phần dư của nhóm hút thuốc bằng 0. Vì tổng phần dư toàn mẫu cũng bằng 0 nên phần dư trung bình của từng nhóm đều bằng 0. Lấy trung bình đẳng thức $y_i=\widehat y_i+e_i$ trong từng nhóm, ta có
+\[
+\begin{aligned}
+ \bar y_1&=\widehat\beta_0+\widehat\beta_1\bar A_1+\widehat\beta_2\bar B_1+\widehat\beta_3,\\
+ \bar y_2&=\widehat\beta_0+\widehat\beta_1\bar A_2+\widehat\beta_2\bar B_2.
+\end{aligned}
+\]
+Lấy phương trình thứ nhất trừ phương trình thứ hai, nhóm suy ra
 \begin{equation}\label{eq:gap}
- \widehat\Delta=\widehat\beta_3+
+ \widehat\Delta=\bar y_1-\bar y_2=\widehat\beta_3+
  \widehat\beta_1(\bar A_1-\bar A_2)+\widehat\beta_2(\bar B_1-\bar B_2).
 \end{equation}
-Hai số hạng cuối cho biết chênh lệch về đặc điểm trung bình đóng góp bao nhiêu vào hiệu chi phí trong mẫu theo mô hình đã chọn.
+Hai số hạng cuối cho biết phần chênh lệch gắn với khác biệt về tuổi và BMI trung bình. Nhóm dùng đẳng thức này ở \reportref{mục}{sec:discussion} để giải thích vì sao hai ước lượng khác nhau.
 
-Để kiểm tra độ nhạy, nhóm lần lượt thay đổi tập biến và tập quan sát. Với mỗi hệ số chung, nhóm tính mức thay đổi bằng ước lượng mới trừ ước lượng chính, rồi chia cho trị tuyệt đối của ước lượng chính khác 0 để biểu diễn theo tỷ lệ. Chỉ khi giữ nguyên mẫu và biến đáp ứng, nhóm mới so sánh mức giảm $SSE$ để đánh giá đóng góp của biến bổ sung.
+\subsection{Kiểm tra độ nhạy của kết quả hồi quy}
+Nhóm thực hiện hai phân tích bổ sung. Ở \reportref{mục}{sec:extended}, nhóm thêm số người phụ thuộc vào mô hình và giữ nguyên mẫu. Ở \reportref{Phụ lục}{app:sensitivity}, nhóm giữ nguyên ba biến giải thích và bỏ một hồ sơ trùng lặp.
 
-Có thể gặp trường hợp biến bổ sung có ý nghĩa thống kê nhưng các hệ số ban đầu thay đổi rất ít. Kiểm định biên xét hệ số riêng của biến mới khi mô hình đã chứa các biến cũ. So sánh hệ số giữa hai mô hình lại trả lời câu hỏi khác, cụ thể là kết quả ước lượng ban đầu phụ thuộc đến mức nào vào việc đưa biến mới vào mô hình. Nhóm trình bày riêng hai kết quả này ở mục 5.6.
+Với mỗi hệ số chung, nhóm lấy ước lượng mới trừ ước lượng chính. Nếu ước lượng chính khác 0, nhóm chia mức thay đổi này cho trị tuyệt đối của ước lượng chính rồi nhân với 100 để biểu diễn theo phần trăm.
+
+Kiểm định biên đánh giá đóng góp riêng của biến bổ sung khi đã xét các biến ban đầu. Một biến có thể có ý nghĩa thống kê dù các hệ số ban đầu thay đổi rất ít. Nhóm chỉ so sánh mức giảm $SSE$ khi hai mô hình dùng cùng mẫu và cùng biến đáp ứng.
