@@ -1,9 +1,13 @@
+import { Export, Formula } from '@/components/ResultTools'
 import { useState } from 'react'
 import type { Page } from '@/components/layout/Shell'
 import type { Summary } from '@/services/api'
 import { money, number } from '@/lib/format'
-import { AnalysisPage, Bars, Choices, Facts, Scatter, probability, signed } from '@/components/AnalysisTools'
-import { Button } from '@/components/ui/button'
+import { AnalysisPage, Choices, Facts, Scatter, probability, signed } from '@/components/AnalysisTools'
+import { Planes, predict } from '@/components/Planes'
+import { Sampling } from '@/components/Sampling'
+import { Profiles } from '@/components/Profiles'
+
 
 type Props = {data: Summary}
 const grid = 'grid grid-cols-1 gap-5 xl:grid-cols-[1.45fr_1fr]'
@@ -34,6 +38,7 @@ function Explore({data}:Props) {
         <p className="caption">Trung bình của {number(n)} hồ sơ · {number(n/data.total*100,1)}% mẫu</p>
         <Facts rows={[['Trung vị',money(median)],['Độ lệch chuẩn mẫu',money(sd)],['Thấp nhất',money(sorted[0])],['Cao nhất',money(sorted[n-1])]]}/>
         <div className="mt-4 rounded-xl bg-secondary p-4 text-sm leading-6">
+          <Formula id="iqr" label="Ngưỡng IQR"/><br/>
           <strong>{high.length} hồ sơ vượt {money(data.upper_fence)}</strong>
           <p className="mt-1">Ngưỡng trên được tính bằng Q₃ + 1,5 × IQR của toàn mẫu và giữ nguyên khi lọc nhóm.
           {!group && ' Trong đó, '+high.filter(p=>p.smoke).length+' hồ sơ thuộc nhóm hút thuốc.'}</p>
@@ -62,7 +67,7 @@ function Testing({data}:Props) {
         <div aria-live="polite">
           <p className="caption mt-7">Chênh lệch trung bình mẫu</p>
           <strong className="text-3xl text-primary">{money(delta)}</strong>
-          <h3 className="mt-8 font-semibold">Khoảng tin cậy {number((1-alpha)*100)}%</h3>
+          <h3 className="mt-8 font-semibold"><Formula id="ci" label={'Khoảng tin cậy '+number((1-alpha)*100)+'%'}/></h3>
           <p className="caption mt-1">Từ {number(low,2)} đến {money(high)}</p>
           <div aria-hidden className="my-6 px-4">
             <div className="relative h-8">
@@ -79,14 +84,17 @@ function Testing({data}:Props) {
             <p>{low>0?'Cả hai cận đều dương. Nhóm hút thuốc có chi phí trung bình cao hơn trước khi hiệu chỉnh theo tuổi và BMI.':high<0?'Cả hai cận đều âm.':'Khoảng tin cậy chứa 0.'}</p>
           </div>
         </div>
+        <Export name="kiem-dinh" rows={[['alpha','hieu','se','z','p','can_duoi','can_tren'],[alpha,delta,data.se,data.z,data.p_value,low,high]]}/>
       </section>
       <section className="panel">
         <h2>Quy tắc kiểm định</h2>
+        <div className="mt-3 flex flex-wrap gap-3 text-sm text-primary"><Formula id="se"/><Formula id="z"/></div>
         <p className="mt-4 text-sm leading-7">H₀ · Hai kỳ vọng chi phí bằng nhau.<br/>H₁ · Hai kỳ vọng chi phí khác nhau.</p>
         <Facts rows={[['Sai số chuẩn',money(data.se)],['Giá trị quan sát z₀',number(data.z,4)],['Giá trị tới hạn','±'+number(critical,4)],['Giá trị p',probability(data.p_value)]]}/>
         <p className="caption mt-4">Bác bỏ H₀ khi |z₀| &gt; {number(critical,4)}. Khi giảm α, khoảng tin cậy rộng hơn vì giá trị tới hạn tăng.</p>
       </section>
     </div>
+    <Sampling data={data} index={index}/>
     <section className="panel">
       <h2>Số liệu dùng trong kiểm định</h2>
       <div className="grid gap-5 md:grid-cols-2">
@@ -100,11 +108,11 @@ function Testing({data}:Props) {
 }
 
 const terms: Record<string,string>={intercept:'Hệ số chặn',age:'Tuổi',bmi:'BMI',smoke:'Hút thuốc',children:'Số người phụ thuộc'}
-function Residuals({ data }: Props) {
+function Residuals({ data,model }: Props & {model:Summary["main"]}) {
   const [filter, setFilter] = useState(0)
-  const { coefficients: c } = data.main
+  const c = model.coefficients
   const points = data.observations.map((p, i) => {
-    const x = c.intercept.beta + c.age.beta*p.age + c.bmi.beta*p.bmi + c.smoke.beta*p.smoke
+    const x = predict(c,p.age,p.bmi,p.smoke,p.children)
     return { ...p, id: i+1, x, y: p.charges-x }
   })
   // Same e_i / s convention as src.diagnostics, including the intercept in p.
@@ -121,57 +129,38 @@ function Residuals({ data }: Props) {
         : 'Phần dư bằng chi phí quan sát trừ chi phí ước lượng. Nhóm đánh dấu các hồ sơ có |eᵢ| > 2s, tương ứng với ngưỡng '+money(2*s)+'.'}
       {' '}Bộ lọc chỉ thay đổi biểu đồ, mô hình vẫn dùng đủ {number(points.length)} hồ sơ.
     </p>
-    <Scatter key={filter} residual label="Chi phí ước lượng (nghìn USD)" points={groups[filter]}/>
+    <div className="mt-2 text-sm text-primary"><Formula id="residual" label="Cách tính phần dư"/></div>
+    <Scatter key={filter} scale={s} residual label="Chi phí ước lượng (nghìn USD)" points={groups[filter]}/>
   </div>
 }
 
 function Regression({data}:Props) {
-  const [age,setAge]=useState('40')
-  const [bmi,setBmi]=useState('30')
   const [detail,setDetail]=useState(0)
-  const model=data.main
+  const [extended,setExtended]=useState(false)
+  const model=extended?data.extended:data.main
   const c=model.coefficients
-  const estimate=(a:number,b:number)=>c.intercept.beta+c.age.beta*a+c.bmi.beta*b
-  const base=estimate(+age,+bmi)
-  const valid=age!=='' && bmi!=='' && Number.isInteger(+age) && +age>0 && +bmi>0 && Number.isFinite(base)
-  const fields=[
-    {name:'Tuổi',value:age,set:setAge,step:1,values:data.observations.map(o=>o.age)},
-    {name:'BMI (kg/m²)',value:bmi,set:setBmi,step:.01,values:data.observations.map(o=>o.bmi)},
-  ].map(f=>({...f,min:Math.min(...f.values),max:Math.max(...f.values)}))
-  const ceiling = Math.ceil((estimate(fields[0].max,fields[1].max)+model.smoke)/5000)*5000
-  const outside=fields.some(f=>+f.value<f.min||+f.value>f.max)
-  const delta=model.smoke-(data.smokers.mean_charges-data.non_smokers.mean_charges)
-  return <AnalysisPage title="Hồi quy tuyến tính bội" intro="So sánh chi phí trung bình ước lượng của hai nhóm khi giữ nguyên tuổi và BMI." next={['do-nhay','Kiểm tra độ nhạy']}>
-    <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_1.3fr]">
-      <section className="panel">
-        <div className={control}><h2>Hồ sơ so sánh</h2>
-          <Button variant="outline" size="sm" onClick={()=>{setAge('40');setBmi('30')}}>Đặt lại</Button></div>
-        {fields.map(f=><div key={f.name} className="mt-5">
-          <label className="flex flex-wrap items-center justify-between gap-2 text-sm font-medium">{f.name}
-            <input className="w-24 rounded-lg border border-input px-3 py-2 text-right" type="number"
-              step={f.step===1?1:'any'} min={f.min} max={f.max} value={f.value} onChange={e=>f.set(e.target.value)}/></label>
-          <input type="range" className="mt-3 w-full accent-primary" aria-label={'Điều chỉnh '+f.name}
-            min={f.min} max={f.max} step={f.step} value={f.value||f.min} onChange={e=>f.set(e.target.value)}/>
-          <p className="caption">Trong mẫu từ {number(f.min,f.step===1?0:2)} đến {number(f.max,f.step===1?0:2)}</p>
-        </div>)}
-        {(!valid||outside||base<0) && <p role="alert" className="mt-3 text-sm text-smoker">
-          {!valid?'Nhập tuổi nguyên dương và BMI lớn hơn 0.':outside?'Ngoài phạm vi dữ liệu. Mô hình chưa được kiểm chứng cho giá trị này.':'Mô hình cho ước lượng âm. Không thể diễn giải giá trị này như chi phí thực tế.'}</p>}
-      </section>
-      <section className="panel" aria-live="polite">
-        <h2>Chi phí ước lượng</h2>
-        {valid&&!outside&&base>=0?<Bars ceiling={ceiling} values={[base,base+model.smoke]}/>:<p className="caption my-6">Hãy chọn hồ sơ khác để so sánh hai mức chi phí.</p>}
-        <div className="border-t pt-4">
-          <p className="caption">Hệ số hút thuốc của mô hình</p>
-          <strong className="text-2xl text-primary">{money(model.smoke)}</strong>
-          <p className="caption mt-2">Mức này {delta>=0?'cao':'thấp'} hơn chênh lệch trực tiếp {money(Math.abs(delta))}. Vì mô hình không có tương tác nên hiệu giữa hai nhóm giữ nguyên khi đổi tuổi hoặc BMI.</p>
-        </div>
-      </section>
-    </div>
+  return <AnalysisPage title="Hồi quy tuyến tính bội" intro="So sánh hai hồ sơ hoặc giữ các đặc điểm khác cố định để xem chênh lệch theo tình trạng hút thuốc." next={['do-nhay','Kiểm tra độ nhạy']}>
+    <section className="panel">
+      <div className={control}>
+        <h2>{extended?'Mô hình mở rộng':'Mô hình chính'}</h2>
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" className="size-4 accent-primary" checked={extended} onChange={e=>setExtended(e.target.checked)}/>
+          Thêm số người phụ thuộc</label>
+      </div>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-live="polite">
+        <span><Formula id="r2" label="R²"/> <b>{number(model.r2,4)}</b></span>
+        <span><Formula id="adj"/> <b>{number(model.adjusted_r2,4)}</b></span>
+        <span>Hệ số hút thuốc <b>{money(model.smoke)}</b></span>
+        {extended && <span>Mỗi người phụ thuộc <b>{signed(c.children.beta)} USD</b></span>}
+      </div>
+      <p className="caption mt-2">{extended?'So với mô hình chính, R² hiệu chỉnh tăng '+number(100*(model.adjusted_r2-data.main.adjusted_r2),2)+' điểm phần trăm.':'Ba biến giải thích gồm tuổi, BMI và tình trạng hút thuốc.'}</p>
+    </section>
+    <Profiles data={data} model={model}/>
     <section className="panel">
       <div className={control}><h2>Đánh giá mô hình</h2>
-        <Choices label="Kết quả hồi quy" items={['Hệ số','Phần dư']} index={detail} select={setDetail}/></div>
+        <Choices label="Kết quả hồi quy" items={['Hệ số','Hồi quy 3D','Phần dư']} index={detail} select={setDetail}/></div>
       {!detail?<><div className="rounded-xl bg-secondary p-4 font-medium leading-7">
-        Ŷ = {number(c.intercept.beta,2)} + {number(c.age.beta,2)} × Tuổi + {number(c.bmi.beta,2)} × BMI + {number(model.smoke,2)} × Hút thuốc
+        Ŷ = {number(c.intercept.beta,2)} + {number(c.age.beta,2)} × Tuổi + {number(c.bmi.beta,2)} × BMI + {number(model.smoke,2)} × Hút thuốc{extended && ' + '+number(c.children.beta,2)+' × Số người phụ thuộc'}
         <p className="caption">Hút thuốc nhận giá trị 1 nếu có hút thuốc và 0 nếu không.</p></div>
         <div className="mt-4 grid gap-x-8 md:grid-cols-2">
           <Facts rows={[['R²',number(model.r2,4)],['R² hiệu chỉnh',number(model.adjusted_r2,4)],['Kiểm định F',number(model.f,2)+' · p '+probability(model.p_f)]]}/>
@@ -181,7 +170,11 @@ function Regression({data}:Props) {
           <summary className="text-sm font-semibold text-primary">Kiểm định t cho từng hệ số</summary>
           <Facts rows={Object.entries(c).map(([key,v])=>[terms[key],'t = '+number(v.t,3)+' · p '+probability(v.p_value)])}/>
         </details>
-      </>:<Residuals data={data}/>}
+        <Export name={extended?'hoi-quy-mo-rong':'hoi-quy-chinh'} rows={[
+          ['bien','he_so','se','t','p','can_duoi','can_tren','r2','r2_hieu_chinh','F','p_F'],
+          ...Object.entries(c).map(([k,v])=>[k,v.beta,v.se,v.t,v.p_value,v.lower,v.upper,model.r2,model.adjusted_r2,model.f,model.p_f])
+        ]}/>
+      </>:detail===1?<Planes data={data} model={model}/>:<Residuals key={String(extended)} data={data} model={model}/>}
       <p className="caption mt-4">Phần dư phân tán rộng hơn ở nhóm hút thuốc. Cần thận trọng với kiểm định và khoảng tin cậy cổ điển dựa trên giả thiết phương sai không đổi. Kết quả mô tả dữ liệu mô phỏng, chưa cho phép suy luận nhân quả.</p>
     </section>
   </AnalysisPage>
@@ -206,7 +199,7 @@ function Sensitivity({data}:Props) {
     <Choices label="Phương án so sánh" items={['Thêm người phụ thuộc','Bỏ dòng trùng']} index={mode} select={setMode}/>
     <div className={grid}>
       <section className="panel">
-        <h2>Thay đổi của các hệ số góc</h2>
+        <h2><Formula id="change" label="Thay đổi của các hệ số góc"/></h2>
         <p className="caption mt-1">Tỷ lệ thay đổi so với mô hình chính</p>
         {changes.map(({key,percent})=><div key={key} className="my-5">
           <div className="mb-2 flex justify-between text-sm">{terms[key]}<strong>{signed(percent,3)}%</strong></div>
@@ -217,6 +210,9 @@ function Sensitivity({data}:Props) {
           </div>
         </div>)}
         <div className="caption flex justify-between"><span>−{number(scale,1)}%</span><span>0</span><span>+{number(scale,1)}%</span></div>
+        <Export name={mode?'bo-dong-trung':'them-children'} rows={[
+          ['dai_luong','mo_hinh_chinh','phuong_an','chenh_lech'],...rows.map(([label,x,y])=>[label,x,y,y-x])
+        ]}/>
       </section>
       <section className="panel" aria-live="polite">
         <h2>Hệ số hút thuốc</h2>

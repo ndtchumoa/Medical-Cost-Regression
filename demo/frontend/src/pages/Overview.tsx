@@ -1,6 +1,8 @@
+import { Export, Formula } from '@/components/ResultTools'
 import { useState } from 'react'
 import { ArrowRight, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Waterfall } from '@/components/Waterfall'
 import { CostDistribution } from '@/components/CostDistribution'
 import { money, number } from '@/lib/format'
 import type { Summary } from '@/services/api'
@@ -16,7 +18,7 @@ function GroupComparison({ data }: { data: Summary }) {
       <div className="flex rounded-lg bg-muted p-1" role="group" aria-label="Thống kê chi phí">
         {['Trung bình', 'Trung vị'].map((name,i) =>
           <Button key={name} variant="ghost" size="sm" aria-pressed={median === Boolean(i)}
-            className="aria-pressed:bg-white aria-pressed:shadow-sm" onClick={() => setMedian(Boolean(i))}>{name}</Button>)}
+            className="aria-pressed:bg-card aria-pressed:shadow-sm" onClick={() => setMedian(Boolean(i))}>{name}</Button>)}
       </div>
     </div>
     <div className="my-auto space-y-6 py-5">
@@ -34,6 +36,7 @@ function GroupComparison({ data }: { data: Summary }) {
       <p className="caption">Chênh lệch {median ? 'trung vị' : 'trung bình'} trước hiệu chỉnh</p>
       <strong className="text-2xl font-semibold text-primary sm:text-3xl">{money(data.smokers[metric]-data.non_smokers[metric])}</strong>
     </div>
+    <Export name="chi-phi-nhom" rows={[['hut_thuoc','so_ho_so',metric],...groups.map((g,i)=>[i,g.count,g[metric]])]}/>
   </section>
 }
 
@@ -65,7 +68,7 @@ export function Overview({ data }: { data: Summary }) {
     </div>
     <dl className="panel mt-6 grid grid-cols-1 gap-y-5 min-[23rem]:grid-cols-2 xl:grid-cols-4 xl:divide-x">
       {metrics.map(([label,value,unit]) => <div key={label} className="xl:px-6 xl:first:pl-0 xl:last:pr-0">
-        <dt className="caption">{label}</dt>
+        <dt className="caption">{label==='Chi phí trung bình'?<Formula id="mean" label={String(label)}/>:label}</dt>
         <dd className="mt-1 text-xl font-semibold sm:text-2xl">{value} <span className="text-sm font-medium text-muted-foreground">{unit}</span></dd>
       </div>)}
     </dl>
@@ -73,7 +76,8 @@ export function Overview({ data }: { data: Summary }) {
       <CostDistribution bins={data.distribution}/>
       <GroupComparison data={data}/>
     </div>
-    <p className="caption mt-3">Trung vị toàn mẫu là {money(data.median_charges)}. Các khoản chi lớn kéo trung bình lên cao hơn trung vị {money(data.mean_charges-data.median_charges)}.</p>
+    <p className="caption mt-3"><Formula id="median"/> toàn mẫu là {money(data.median_charges)}. Các khoản chi lớn kéo trung bình lên cao hơn trung vị {money(data.mean_charges-data.median_charges)}.</p>
+    <Waterfall data={data}/>
     <section className="panel mt-5">
       <h2>Kết quả nghiên cứu</h2>
       <div className="mt-2 divide-y">

@@ -4,7 +4,7 @@ export type Group = {
   median_charges: number
   std_charges: number
 }
-export type Observation = { age: number; bmi: number; smoke: number; charges: number }
+export type Observation = { age: number; bmi: number; smoke: number; children: number; charges: number }
 type Coefficient = { beta: number; se: number; t: number; p_value: number; lower: number; upper: number }
 export type ModelSummary = {
   coefficients: Record<string, Coefficient>

@@ -26,7 +26,7 @@ class DemoAPI(unittest.TestCase):
         data = self.data
         self.assertEqual(data["total"], len(self.df))
         self.assertEqual(data["duplicate_ids"], [582])
-        columns = ["age", "bmi", "smoke", "charges"]
+        columns = ["age", "bmi", "smoke", "children", "charges"]
         self.assertEqual(data["observations"], self.df[columns].to_dict("records"))
         high = self.df.charges > data["upper_fence"]
         self.assertEqual(high.sum(), 139)

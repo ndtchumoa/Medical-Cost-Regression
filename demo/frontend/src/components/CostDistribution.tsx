@@ -1,3 +1,4 @@
+import { Export } from '@/components/ResultTools'
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -54,5 +55,6 @@ export function CostDistribution({ bins }: { bins: CostBin[] }) {
       </div>
     </div>
     <p className="caption" aria-live="polite">{count(selected)} hồ sơ · {selected.non_smokers} không hút thuốc · {selected.smokers} hút thuốc</p>
+    <Export name="phan-phoi" rows={[['tu','duoi','khong_hut','hut_thuoc'],...bins.map(b=>[b.lower,b.upper,b.non_smokers,b.smokers])]}/>
   </section>
 }

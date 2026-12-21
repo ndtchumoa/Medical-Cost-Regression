@@ -1,3 +1,4 @@
+import { Export } from '@/components/ResultTools'
 import { useState, type ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -12,7 +13,7 @@ export function Choices({ label, items, index, select }: {
 }) {
   return <div className="flex w-fit flex-wrap rounded-lg bg-muted p-1" role="group" aria-label={label}>
     {items.map((name,i) => <Button key={name} variant="ghost" size="sm" aria-pressed={index === i}
-      className="aria-pressed:bg-white aria-pressed:shadow-sm" onClick={() => select(i)}>{name}</Button>)}
+      className="aria-pressed:bg-card aria-pressed:shadow-sm" onClick={() => select(i)}>{name}</Button>)}
   </div>
 }
 
@@ -34,12 +35,12 @@ export function Facts({ rows }: {rows: [string,string][]}) {
     </div>)}</dl>
 }
 
-export function Bars({ values, ceiling }: {values: number[]; ceiling: number}) {
+export function Bars({ values, ceiling, labels }: {values: number[]; ceiling: number; labels?:string[]}) {
   const max = Math.max(1,ceiling,...values.map(Math.abs))
   return <div className="my-6 space-y-5">
     {values.map((v,i) => <div key={i}>
       <div className="mb-2 flex flex-wrap justify-between gap-1 text-sm">
-        {i ? 'Hút thuốc' : 'Không hút thuốc'}<strong>{money(v)}</strong>
+        {labels?.[i] ?? (i ? 'Hút thuốc' : 'Không hút thuốc')}<strong>{money(v)}</strong>
       </div>
       <div className="h-5 overflow-hidden rounded-md bg-muted">
         {v > 0 && <div className={'h-full rounded-md motion-safe:transition-[width] '+(i ? 'bg-smoker':'bg-primary')}
@@ -50,7 +51,8 @@ export function Bars({ values, ceiling }: {values: number[]; ceiling: number}) {
 }
 
 export type Point = Observation & {x:number; y:number; id:number}
-export function Scatter({points, label, residual = false}: {points:Point[]; label:string; residual?:boolean}) {
+export function Scatter({points, label, residual = false, scale}: {points:Point[]; label:string; residual?:boolean; scale?:number}) {
+  const [query,setQuery] = useState('')
   const [active,setActive] = useState(0)
   const at = Math.min(active,points.length-1)
   const selected = points[at]
@@ -76,6 +78,7 @@ export function Scatter({points, label, residual = false}: {points:Point[]; labe
         const px=(e.clientX-rect.left)*560/rect.width
         const py=(e.clientY-rect.top)*298/rect.height
         const dist=(p:Point)=> (x(p.x)-px)**2+(y(p.y)-py)**2
+        setQuery("")
         setActive(points.reduce((best,p,i)=>dist(p)<dist(points[best])?i:best,0))
       }}>
       <g fill="var(--color-muted-foreground)" className="text-[20px] sm:text-[15px]">
@@ -93,11 +96,27 @@ export function Scatter({points, label, residual = false}: {points:Point[]; labe
       <circle cx={x(selected.x)} cy={y(selected.y)} r="6" stroke="currentColor" strokeWidth="2" fill="none"/>
     </svg>
     <div className="mt-4 rounded-xl bg-muted px-4 py-3 text-sm leading-6">
+       {scale && <form className="mb-3 flex flex-wrap items-center gap-2" onSubmit={e=>{
+        e.preventDefault()
+        const i=points.findIndex(p=>p.id===Number(query))
+        if(i>=0)setActive(i)
+      }}>
+        <label>Tìm theo số hồ sơ <input type="number" required min="1" className="w-24 rounded-md border bg-card px-2 py-1"
+          value={query} onChange={e=>setQuery(e.target.value)}/></label>
+        <Button size="sm" disabled={!points.some(p=>p.id===Number(query))}>Xem điểm</Button>
+        {query && !points.some(p=>p.id===Number(query)) && <span>Không có trong bộ lọc này.</span>}
+      </form>}
       <strong>Hồ sơ {selected.id}</strong> · {selected.age} tuổi · BMI {number(selected.bmi,3)} · {selected.smoke?'Hút thuốc':'Không hút thuốc'}
       <div>Chi phí {money(selected.charges)}{residual && ' · Ước lượng '+money(selected.x)+' · Phần dư '+money(selected.y)}</div>
+       {scale && <p aria-live="polite">{selected.children} người phụ thuộc · eᵢ/s = {number(selected.y/scale,3)} ·
+        {Math.abs(selected.y)>2*scale?' Phần dư lớn':' Trong ngưỡng ±2s'}. Mô hình ước lượng {selected.y>0?'thấp hơn':'cao hơn'} thực tế {money(Math.abs(selected.y))}.</p>}
       <input className="mt-2 w-full accent-primary" type="range" aria-label="Chọn hồ sơ" min="0" max={points.length-1}
-        aria-valuetext={'Hồ sơ '+selected.id} value={at} onChange={e=>setActive(e.target.valueAsNumber)}/>
+        aria-valuetext={'Hồ sơ '+selected.id} value={at} onChange={e=>{setQuery("");setActive(e.target.valueAsNumber)}}/>
     </div>
     <p className="caption mt-2">Chọn một điểm hoặc kéo thanh trượt để xem từng hồ sơ.</p>
+    <Export name={residual?'phan-du':'kham-pha'} rows={[
+      ['ho_so','tuoi','bmi','hut_thuoc','so_nguoi_phu_thuoc','chi_phi',...(scale?['uoc_luong','phan_du','e_tren_s']:[])],
+      ...points.map(p=>[p.id,p.age,p.bmi,p.smoke,p.children,p.charges,...(scale?[p.x,p.y,p.y/scale]:[])])
+    ]}/>
   </>
 }

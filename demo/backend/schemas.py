@@ -27,6 +27,7 @@ class TestResult(BaseModel):
 class Observation(BaseModel):
     age: int
     bmi: float
+    children: int
     smoke: int
     charges: float
 

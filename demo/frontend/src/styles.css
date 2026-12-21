@@ -62,3 +62,32 @@
 @media (prefers-reduced-motion: reduce) {
   [data-slot^=sheet-] { animation: none; transition: none; }
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0c1b27;
+  --color-foreground: #e7f1f7;
+  --color-card: #142b3b;
+  --color-popover: #183447;
+  --color-primary: #72d2ef;
+  --color-primary-foreground: #092638;
+  --color-secondary: #203f53;
+  --color-secondary-foreground: #d3effb;
+  --color-muted: #213c4e;
+  --color-muted-foreground: #b4cbdb;
+  --color-accent: #294e64;
+  --color-accent-foreground: #f0faff;
+  --color-border: #345267;
+  --color-input: #658296;
+  --color-ring: #72d2ef;
+  --color-smoker: #ffab7d;
+}
+.presenting main { max-width: 96rem; }
+@media (min-width: 900px) {
+  .presenting main { zoom: 1.14; }
+
+}
+@media (max-width: 480px) {
+  .presenting header { gap: 2px; padding-inline: 5px; }
+  .presenting header button { width: 34px; }
+}

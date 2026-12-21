@@ -44,7 +44,7 @@ def overview() -> Overview:
 
     return Overview(
         total=len(df), smokers=summarize("yes"), non_smokers=summarize("no"),
-        observations=df[["age", "bmi", "smoke", "charges"]].to_dict("records"),
+        observations=df[["age", "bmi", "smoke", "children", "charges"]].to_dict("records"),
         duplicate_ids=df.index[df.duplicated()].tolist(),
         upper_fence=q3 + 1.5 * (q3 - q1),
         se=test["se"], p_value=test["p_value"],

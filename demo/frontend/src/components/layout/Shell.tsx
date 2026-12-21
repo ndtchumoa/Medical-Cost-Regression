@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { LayoutDashboard, ChartScatter, Sigma, ChartNoAxesCombined, GitCompareArrows, PanelLeft, Menu, Database, ChevronRight, Info, Maximize, Minimize } from 'lucide-react'
+import { LayoutDashboard, ChartScatter, Sigma, ChartNoAxesCombined, GitCompareArrows, PanelLeft, Menu, Database, ChevronRight, Info, Maximize, Minimize, Moon, Sun, ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -44,6 +44,34 @@ export function Shell({ children, total }: { children: (page: Page) => ReactNode
   const [compact, setCompact] = useState(() => localStorage.getItem('medical-cost:compact') === '1')
   const [open, setOpen] = useState(false)
   const [full, setFull] = useState(false)
+  const [dark,setDark]=useState(()=>localStorage.getItem('medical-cost:theme')==='dark')
+  const position=pages.findIndex(([id])=>id===page)
+  useEffect(()=>{
+    document.documentElement.dataset.theme=dark?'dark':'light'
+    localStorage.setItem('medical-cost:theme',dark?'dark':'light')
+  },[dark])
+  useEffect(()=>{
+    if(!full)return
+    const key=(e:KeyboardEvent)=>{
+      if(e.defaultPrevented || document.querySelector('[role="dialog"]') || e.altKey || e.metaKey || e.ctrlKey)return
+      if(e.key==='Escape'){setFull(false);return}
+      if((e.target as HTMLElement).closest('input,select,textarea,[contenteditable]'))return
+      const delta=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
+      if(delta && pages[position+delta])location.hash=pages[position+delta][0]
+    }
+    window.addEventListener('keydown',key)
+    return ()=>window.removeEventListener('keydown',key)
+  },[full,position])
+  async function present(){
+    if(full){
+      setFull(false)
+      if(document.fullscreenElement)await document.exitFullscreen()
+    }else{
+      setFull(true)
+      // Keep the enlarged layout when the browser blocks native fullscreen.
+      if(document.fullscreenEnabled)await document.documentElement.requestFullscreen().catch(()=>{})
+    }
+  }
   useEffect(() => {
     const navigate = () => { setPage(current()); setOpen(false); window.scrollTo(0, 0) }
     const resize = () => setFull(Boolean(document.fullscreenElement))
@@ -56,28 +84,28 @@ export function Shell({ children, total }: { children: (page: Page) => ReactNode
   }, [])
   useEffect(() => { document.title = title + ' · Chi phí y tế cá nhân' }, [title])
   const toggle = compact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'
-  const screen = full ? 'Thoát toàn màn hình' : 'Toàn màn hình'
+  const screen = full ? 'Thoát thuyết trình' : 'Thuyết trình'
   return <TooltipProvider delayDuration={200}>
-    <div className="flex min-h-dvh">
-      <aside className={cn('sticky top-0 hidden h-dvh shrink-0 lg:block', compact ? 'w-20' : 'w-64')}>
+    <div className={full?"presenting flex min-h-dvh":"flex min-h-dvh"}>
+      {!full && <aside className={cn('sticky top-0 hidden h-dvh shrink-0 lg:block', compact ? 'w-20' : 'w-64')}>
         <Sidebar page={page} compact={compact}/>
-      </aside>
+      </aside>}
       <div className="min-w-0 flex-1">
         <header className="sticky top-0 z-10 flex h-16 items-center gap-2 border-b bg-card px-3 sm:gap-4 sm:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild><Button variant="ghost" size="icon" className="lg:hidden" aria-label="Mở điều hướng"><Menu/></Button></SheetTrigger>
+            <SheetTrigger asChild><Button variant="ghost" size="icon" className={full?"":"lg:hidden"} aria-label="Mở điều hướng"><Menu/></Button></SheetTrigger>
             <SheetContent side="left" className="w-72 border-none bg-sidebar p-0 text-white">
               <SheetTitle className="sr-only">Điều hướng</SheetTitle>
               <SheetDescription className="sr-only">Chọn mục phân tích</SheetDescription>
               <Sidebar page={page} close={() => setOpen(false)}/>
             </SheetContent>
           </Sheet>
-          <Button variant="ghost" size="icon" className="hidden lg:inline-flex" title={toggle} aria-label={toggle}
+          <Button variant="ghost" size="icon" className={full?"hidden":"hidden lg:inline-flex"} title={toggle} aria-label={toggle}
             onClick={() => { localStorage.setItem('medical-cost:compact', compact ? '0':'1'); setCompact(!compact) }}><PanelLeft/></Button>
           <span className="hidden items-center gap-3 text-sm text-muted-foreground sm:flex">Phân tích <ChevronRight size={14}/></span>
           <span aria-live="polite" className="mr-auto truncate text-sm font-semibold">{title}</span>
           <Sheet>
-            <SheetTrigger asChild><Button variant="ghost" aria-label="Thông tin dữ liệu"><Database/><span className="hidden md:inline">Dữ liệu mẫu</span></Button></SheetTrigger>
+            <SheetTrigger asChild><Button variant="ghost" className={full?"hidden md:flex":""} aria-label="Thông tin dữ liệu"><Database/><span className="hidden md:inline">Dữ liệu mẫu</span></Button></SheetTrigger>
             <SheetContent className="gap-4 p-6 pt-12">
               <SheetTitle>Thông tin dữ liệu</SheetTitle>
               <SheetDescription>Medical Cost Personal Datasets · insurance.csv</SheetDescription>
@@ -86,8 +114,15 @@ export function Shell({ children, total }: { children: (page: Page) => ReactNode
               <p className="flex gap-2 text-sm text-muted-foreground"><Info className="shrink-0" size={18}/>Các so sánh mô tả mối liên hệ trong mẫu, chưa đủ để xác lập quan hệ nhân quả.</p>
             </SheetContent>
           </Sheet>
-          {document.fullscreenEnabled && <Button size="icon" variant="ghost" title={screen} aria-label={screen}
-            onClick={() => full ? document.exitFullscreen() : document.documentElement.requestFullscreen()}>{full ? <Minimize/> : <Maximize/>}</Button>}
+          {full && <div className="flex items-center">
+            <Button variant="ghost" size="icon" aria-label="Trang trước" disabled={!position} onClick={()=>location.hash=pages[position-1][0]}><ChevronLeft/></Button>
+            <span className="text-sm">{position+1}/{pages.length}</span>
+            <Button variant="ghost" size="icon" aria-label="Trang tiếp" disabled={position===pages.length-1} onClick={()=>location.hash=pages[position+1][0]}><ChevronRight/></Button>
+          </div>}
+          <Button size="icon" variant="ghost" aria-label={dark?'Giao diện sáng':'Giao diện tối'} title={dark?'Giao diện sáng':'Giao diện tối'}
+            onClick={()=>setDark(!dark)}>{dark?<Sun/>:<Moon/>}</Button>
+          <Button size="icon" variant="ghost" title={screen} aria-label={screen}
+            onClick={present}>{full ? <Minimize/> : <Maximize/>}</Button>
         </header>
         <main id={page} className="mx-auto max-w-7xl scroll-mt-16 p-4 py-7 sm:p-8 xl:p-11">{children(page)}</main>
       </div>
