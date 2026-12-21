@@ -48,20 +48,19 @@ Mở [ứng dụng](http://127.0.0.1:5173/) hoặc [tài liệu API](http://127.
 - `GET /api/overview` đọc lại CSV khi tải trang. API trả về thống kê toàn mẫu, chi phí theo nhóm, kiểm định hai phía và kết quả của ba phương án hồi quy.
 - `npm.cmd --prefix demo/frontend run build` kiểm tra kiểu và tạo bản build trong `demo/frontend/dist/`.
 
-## Giao diện React
+## Thao tác trên demo
 
-Trang Tổng quan dùng toàn bộ hồ sơ, kể cả dòng trùng. Biểu đồ phân phối chia chi phí thành các khoảng rộng 2.500 USD, tính cận dưới và loại cận trên. Di chuột, chạm vào biểu đồ hoặc dùng phím mũi tên để xem số hồ sơ từng nhóm. Chuyển giữa trung bình và trung vị chỉ thay đổi phần so sánh chi phí. Kiểm định luôn xét chênh lệch trung bình.
+| Trang | Thử trên giao diện |
+| --- | --- |
+| Tổng quan | Chọn trung bình hoặc trung vị. Di chuột hoặc nhấn vào từng bước trên biểu đồ waterfall để xem vì sao tuổi làm chênh lệch tăng 226,00 USD và BMI làm giảm 18,28 USD. |
+| Khám phá dữ liệu | Lọc nhóm hút thuốc và chọn trục tuổi hoặc BMI. Ngưỡng ngoại lệ giữ nguyên theo toàn mẫu. |
+| Kiểm định giả thuyết | Chọn α bằng 10%, 5% hoặc 1%. Trong mô phỏng, thay đổi cỡ mẫu từ 30 đến 500 mỗi nhóm rồi chọn một trong 40 khoảng để xem chi tiết. Mỗi lần rút có hoàn lại trong từng nhóm. Đổi α giữ nguyên các mẫu đã rút. |
+| Hồi quy tuyến tính bội | Chọn **Hai hồ sơ riêng** để thay đổi từng đặc điểm. Bật **Thêm số người phụ thuộc** để dùng mô hình mở rộng. Ở **Hồi quy 3D**, kéo để xoay và chọn số người phụ thuộc cố định. Ở **Phần dư**, tìm số hồ sơ trong nhóm đang lọc. |
+| Phân tích độ nhạy | Chọn từng phương án để xem thay đổi của hệ số và R² so với mô hình ba biến. |
 
-- **Khám phá dữ liệu** cho phép lọc theo tình trạng hút thuốc và chọn tuổi hoặc BMI làm trục ngang. Chọn một điểm hoặc dùng phím mũi tên trên thanh trượt để xem hồ sơ. Ngưỡng IQR luôn tính trên toàn mẫu.
-- **Kiểm định giả thuyết** cho phép chọn mức ý nghĩa 10%, 5% hoặc 1%. Khoảng tin cậy và giá trị tới hạn thay đổi theo lựa chọn.
-- **Hồi quy tuyến tính bội** so sánh hai nhóm cùng tuổi và BMI. Thử tuổi 40 và BMI 30 để kiểm tra hệ số hút thuốc 23.823,68 USD. Hai mức chi phí được làm tròn riêng. Có thể xem kiểm định t và chọn từng điểm trên đồ thị phần dư.
-- **Phân tích độ nhạy** so sánh riêng việc bổ sung số người phụ thuộc và việc bỏ dòng trùng với mô hình chính. Chênh lệch được tính trên số liệu chưa làm tròn.
+Nhấn vào chỉ số có biểu tượng quyển sách để xem công thức. Dùng **PNG** để lưu hình hoặc **CSV** để tải số liệu tương ứng. Nút mặt trăng chuyển giao diện sáng và tối, trình duyệt ghi nhớ lựa chọn này.
 
-Bộ lọc của trang Khám phá chỉ áp dụng trong trang đó. Trình duyệt lưu lựa chọn thu gọn thanh bên trên máy tính. Trên điện thoại, mở menu ở góc trái và dùng nút đóng hoặc phím Escape để thoát.
-
-- `frontend/src/components/layout/Shell.tsx` quản lý thanh bên, tiêu đề và điều hướng theo URL hash.
-- `frontend/src/styles.css` chứa màu sắc và kiểu chữ dùng chung của Tailwind CSS. Phông Be Vietnam Pro được đóng gói cục bộ.
-- `frontend/src/components/ui/` chứa các thành phần shadcn/ui. Cấu hình nằm trong `frontend/components.json`.
+Chọn **Thuyết trình** trên thanh tiêu đề để ẩn thanh bên và mở rộng vùng trình bày. Dùng **←** và **→** để chuyển trang khi con trỏ ở ngoài ô nhập liệu. Nhấn **Esc** để thoát.
 
 ## Kiểm thử
 
@@ -73,8 +72,8 @@ Giữ bản trình bày chạy ở cổng 8080. Mở terminal thứ hai tại th
 node demo/frontend/smoke.mjs
 ```
 
-Bài kiểm tra API đối chiếu dữ liệu và kết quả trả về với CSV và mã phân tích. Bài kiểm tra Chrome thử cả năm trang ở năm độ rộng từ 320 đến 1.440 px, kiểm tra thao tác và thử tải lại khi API gặp lỗi. Ảnh kiểm tra nằm trong `demo/frontend/dist/`. Nếu dùng Vite Preview, đặt `$env:DEMO_URL='http://127.0.0.1:4173'` trước khi kiểm thử.
+Bài kiểm tra API đối chiếu dữ liệu và kết quả trả về với CSV và mã phân tích. Bài kiểm tra Chrome thử cả năm trang ở năm độ rộng từ 320 đến 1.440 px, kiểm tra thao tác và kiểm tra tệp PNG, CSV và thử tải lại khi API gặp lỗi. Ảnh kiểm tra nằm trong `demo/frontend/dist/`. Nếu dùng Vite Preview, đặt `$env:DEMO_URL='http://127.0.0.1:4173'` trước khi kiểm thử.
 
 ## Bản mẫu hồi quy
 
-Mở trực tiếp [index.html](index.html) để chạy bản mẫu ngoại tuyến riêng. Khi CSV thay đổi, dùng `.\.venv\Scripts\python.exe demo/prepare.py` từ gốc dự án để cập nhật `model.js`.
+Mở trực tiếp [standalone/index.html](standalone/index.html) để chạy bản mẫu ngoại tuyến riêng. Khi CSV thay đổi, dùng `.\.venv\Scripts\python.exe demo/standalone/prepare.py` từ gốc dự án để cập nhật `model.js`.

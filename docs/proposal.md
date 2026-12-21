@@ -60,12 +60,12 @@ Bộ [`insurance.csv`](../data/insurance.csv) gồm 1.338 hồ sơ mô phỏng v
 - [Kiểm định biên, mục 4.3.5, trang 199–203](references/mi3031-chap4.pdf#page=199)
 - [Phần dư chuẩn hóa trong hồi quy đơn, trang 89](references/mi3031-chap4.pdf#page=89)
 
-## 5. Sản phẩm dự kiến
+## 5. Sản phẩm của dự án
 
 - [**Báo cáo**](../report/main.tex) trình bày đầy đủ phương pháp, kết quả và giới hạn.
 - **[Bốn notebook](../notebooks/)** dùng các hàm trong [src](../src/) để tái lập và đối chiếu kết quả với [mã phân tích của báo cáo](../report/analysis.py).
-- **Slide** tóm tắt kết quả để trình bày trong 10–15 phút.
-- **Demo bổ sung** minh họa hai mức chi phí ước lượng cho cùng tuổi và BMI ở hai trạng thái hút thuốc.
+- [**Slide**](../slide/main.pdf) tóm tắt kết quả để trình bày trong 10–15 phút.
+- [**Demo**](../demo/README.md) cho phép khám phá dữ liệu, mô phỏng lấy mẫu, so sánh hồ sơ, xem hồi quy 3D và kiểm tra độ nhạy.
 
 ## 6. Phụ lục báo cáo
 
@@ -73,7 +73,7 @@ Bộ [`insurance.csv`](../data/insurance.csv) gồm 1.338 hồ sơ mô phỏng v
 - B. Ma trận và kết quả tính toán trung gian.
 - C. Các bảng thống kê và kiểm định chi tiết.
 - D. Hướng dẫn tái lập bằng Python, tình trạng notebook và demo.
-- E. Phân công công việc dự kiến.
+- E. Phân công công việc.
 
 ## 7. Phân công toàn dự án
 

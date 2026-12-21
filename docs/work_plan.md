@@ -15,7 +15,7 @@ Thành và Uyên cùng chỉnh sửa báo cáo và slide qua Git. Mỗi người
 | Hồi quy | Uyên | Lập trình OLS, kiểm tra phần dư, ANOVA, kiểm định F và t. | Đối chiếu hệ số, bậc tự do và R² với Chương 5 và Phụ lục B. |
 | Độ nhạy | Uyên | Thêm children trên cùng mẫu và chạy riêng mô hình ba biến sau khi bỏ dòng trùng. | Tách rõ hai phép kiểm tra, xác nhận thay đổi 12,28 USD và 1,50 USD. |
 | Notebook | Cả hai | Thành thực hiện 01–02, Uyên thực hiện 03–04. Mỗi người chạy lại hai notebook của người kia. | Khởi động lại môi trường và chạy từ đầu, đối chiếu bảng và hình với PDF. |
-| Demo | Thành | Minh họa hai trạng thái hút thuốc ở cùng tuổi và BMI. | Thử tuổi 40, BMI 30, kiểm tra chênh lệch 23.823,68 USD trước làm tròn và cảnh báo ngoài miền dữ liệu. |
+| Demo | Thành | Phát triển API và năm trang phân tích, tích hợp mô phỏng lấy mẫu và hồi quy 3D. | Thử tuổi 40, BMI 30, kiểm tra chênh lệch 23.823,68 USD trước làm tròn và cảnh báo ngoài miền dữ liệu. |
 | Lý thuyết và nguồn | Uyên | Viết Chương 2–4, Phụ lục C và quản lý tài liệu tham khảo. | Đối chiếu ký hiệu, số trang bài giảng MI3031 và nguồn dữ liệu. |
 | Tổng hợp báo cáo | Thành | Viết Chương 1, 5 và Phụ lục A, B. Tích hợp các phần của báo cáo qua Git. | Kiểm tra bản PDF, mục lục, hình, bảng và trích dẫn sau khi biên dịch bằng XeLaTeX. |
 | Kết luận | Uyên | Soạn Chương 6 và Phụ lục E. Cùng Thành rà soát lời mở đầu. | Đối chiếu đủ 5 câu trả lời và xác nhận đóng góp thực tế của từng người. |
@@ -32,7 +32,7 @@ Thành và Uyên cùng chỉnh sửa báo cáo và slide qua Git. Mỗi người
 - [ ] **Tổng duyệt.** Uyên trình bày 4–5 phút, Thành trình bày và demo 5–7 phút, cả hai dành 1–2 phút kết luận. Chuẩn bị trả lời về tính độc lập, phương sai thay đổi và lý do giữ mô hình ba biến.
 - [ ] **Chốt bản nộp.** Hai thành viên xác nhận sản phẩm thực tế, cập nhật Phụ lục E và lưu phiên bản đã kiểm tra.
 
-Các ô đánh dấu theo dõi việc kiểm tra chéo. Bốn notebook đã chạy thử. Demo và slide đang ở giai đoạn kế hoạch.
+Các ô đánh dấu theo dõi việc kiểm tra chéo. Bốn notebook đã chạy thành công. Demo có năm trang, đã kiểm thử API và giao diện trên Chrome. Báo cáo đã có bản PDF. Slide đã có bản nháp để đối chiếu số liệu và tổng duyệt.
 
 ## Bàn giao notebook
 

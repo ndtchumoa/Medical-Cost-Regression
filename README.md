@@ -2,127 +2,91 @@
 
 **Xây dựng và đánh giá mô hình hồi quy tuyến tính bội cho chi phí y tế cá nhân**
 
-[Đọc báo cáo (PDF)](report/main.pdf) · [Đề cương](docs/proposal.md) · [Notebook phân tích](notebooks/) · [Phân công công việc](docs/work_plan.md)
+[Chạy demo](#cài-đặt-và-chạy) · [Notebook phân tích](#notebook-phân-tích) · [Kết quả](#kết-quả-phân-tích) · [Đề cương](docs/proposal.md)
 
-Bài tập lớn Suy luận thống kê (MI3031). Trên 1.338 hồ sơ bảo hiểm mô phỏng, chi phí trung bình của nhóm hút thuốc cao hơn nhóm không hút thuốc **23.615,96 USD**. Khi so sánh ở cùng tuổi và BMI, chênh lệch ước lượng theo mô hình là **23.823,68 USD**.
+Khi so sánh những người cùng tuổi và cùng BMI, chênh lệch chi phí y tế giữa nhóm hút thuốc và nhóm không hút thuốc thay đổi bao nhiêu?
 
-## Tổng quan
+Trên **1.338 hồ sơ bảo hiểm mô phỏng**, nhóm hút thuốc có chi phí trung bình cao hơn **23.615,96 USD**. Sau khi hiệu chỉnh theo tuổi và BMI, chênh lệch ước lượng tăng **207,72 USD**, lên **23.823,68 USD**.
 
-| Chỉ tiêu | Phạm vi |
+[![Trang Tổng quan với phân phối chi phí và mức chi trung bình theo tình trạng hút thuốc](docs/images/overview.png)](demo/README.md)
+
+## Chức năng
+
+| Trang | Nội dung |
 | --- | --- |
-| Dữ liệu | [insurance.csv](data/insurance.csv) gồm 1.338 dòng và 7 biến |
-| Biến phụ thuộc | Chi phí y tế ghi nhận qua bảo hiểm (`charges`, USD) |
-| Nhóm so sánh | 274 hồ sơ hút thuốc và 1.064 hồ sơ không hút thuốc |
-| Mô hình chính | Tuổi, BMI và tình trạng hút thuốc |
-| Kiểm tra độ nhạy | Thêm số người phụ thuộc hoặc bỏ một bản ghi trùng trong hai phép thử riêng |
-| Mức ý nghĩa | 5%, khoảng tin cậy 95% |
+| Tổng quan | So sánh trung bình và trung vị. Xem từng bước hiệu chỉnh theo tuổi và BMI trên biểu đồ waterfall. |
+| Khám phá dữ liệu | Lọc theo tình trạng hút thuốc, xem chi phí theo tuổi hoặc BMI và tra cứu từng hồ sơ. |
+| Kiểm định giả thuyết | Đổi mức ý nghĩa, mô phỏng lấy mẫu có hoàn lại và quan sát độ rộng khoảng tin cậy khi thay đổi cỡ mẫu. |
+| Hồi quy tuyến tính bội | So sánh hai hồ sơ, xoay hai mặt phẳng hồi quy 3D, thêm biến `children` và kiểm tra phần dư. |
+| Phân tích độ nhạy | So sánh mô hình chính với hai phương án riêng biệt khi thêm biến hoặc bỏ dòng trùng. |
 
-Nhóm kiểm tra mức chênh lệch giữa hai nhóm, ước lượng mối liên hệ của từng biến với chi phí và đánh giá các giả thiết hồi quy. Câu hỏi bổ sung là liệu việc đưa số người phụ thuộc vào mô hình có làm thay đổi đáng kể các hệ số ban đầu hay không.
-
-## Quy trình phân tích
-
-```mermaid
-flowchart LR
-    D["insurance.csv"] --> A["01 · Khám phá dữ liệu"]
-    A --> B["02 · So sánh hai nhóm"]
-    A --> C["03 · Hồi quy bội"]
-    B --> E["Đối chiếu trước và sau hiệu chỉnh"]
-    C --> E
-    C --> F["04 · Kiểm tra độ nhạy"]
-    E --> R["Báo cáo"]
-    F --> R
-```
-
-Sơ đồ thể hiện mối liên hệ giữa các kết quả. Mỗi notebook đọc trực tiếp CSV gốc và có thể chạy độc lập.
-
-| Notebook | Phụ trách | Nội dung đối chiếu |
-| --- | --- | --- |
-| [01 · Khám phá và tiền xử lý](notebooks/01_data_exploration.ipynb) | Nguyễn Đức Thành | Dữ liệu, phân phối và tương quan ở Chương 3–4 |
-| [02 · Kiểm định hai kỳ vọng](notebooks/02_hypothesis_testing.ipynb) | Nguyễn Đức Thành | Kiểm định Z và khoảng tin cậy ở mục 4.4 |
-| [03 · Hồi quy tuyến tính bội](notebooks/03_multiple_regression.ipynb) | Hồ Thị Trang Uyên | OLS, phần dư, ANOVA và kiểm định ở Chương 5 |
-| [04 · Phân tích độ nhạy](notebooks/04_sensitivity_analysis.ipynb) | Hồ Thị Trang Uyên | Biến `children` ở mục 5.6 và dòng trùng ở Phụ lục A |
-
-## Kết quả phân tích
-
-![Phân phối chi phí và so sánh hai nhóm theo tình trạng hút thuốc](report/figures/groups.png)
-
-| Mô hình | Số hồ sơ | Hệ số hút thuốc (USD) | R² | R² hiệu chỉnh |
-| --- | ---: | ---: | ---: | ---: |
-| Ba biến | 1.338 | 23.823,68 | 0,7475 | 0,7469 |
-| Thêm `children` | 1.338 | 23.811,40 | 0,7497 | 0,7489 |
-| Ba biến, bỏ dòng trùng | 1.337 | 23.822,18 | 0,7473 | 0,7467 |
-
-Mô hình chính giải thích khoảng 74,75% biến thiên chi phí trong mẫu. Khi thêm `children`, R² hiệu chỉnh tăng 0,20 điểm phần trăm và hệ số hút thuốc giảm 12,28 USD.
-
-![Đồ thị phần dư và phân vị chuẩn của mô hình chính](report/figures/diag.png)
-
-Phần dư phân tán mạnh hơn ở nhóm hút thuốc. Có 16 hồ sơ nhận giá trị ước lượng âm. Vì vậy, cần thận trọng với sai số chuẩn cổ điển và việc ước lượng cho từng cá nhân. Kết quả trên dữ liệu mô phỏng chưa cho phép kết luận nhân quả.
-
-## Cấu trúc thư mục
-
-```text
-Medical-Cost-Regression/
-├── data/             Dữ liệu gốc
-├── docs/             Đề cương, kế hoạch và bài giảng MI3031
-├── notebooks/        Bốn notebook phân tích
-├── src/              Hàm xử lý dữ liệu, thống kê và trực quan hóa
-├── scripts/          Chạy lại toàn bộ notebook
-├── tests/            Kiểm thử kết quả thống kê
-├── report/           Mã LaTeX, chương trình tạo hình và PDF
-├── demo/             Ứng dụng minh họa React và FastAPI
-├── slide/            Bài thuyết trình Beamer và bản PDF
-└── requirements.txt  Phiên bản thư viện Python
-```
+Ứng dụng hỗ trợ tra cứu công thức, xuất biểu đồ PNG và số liệu CSV, giao diện tối và chế độ thuyết trình.
 
 ## Cài đặt và chạy
 
-### Môi trường Python
-
-Nhóm đã chạy thử với Python 3.14.5 trên Windows. Nếu đã có dự án, bỏ qua hai lệnh đầu và chạy các lệnh còn lại từ thư mục gốc.
+Môi trường đã kiểm thử trên Windows với Python 3.14 và Node.js 24. Chạy trong PowerShell.
 
 ```powershell
 git clone https://github.com/ndtchumoa/Medical-Cost-Regression.git
-cd Medical-Cost-Regression
+Set-Location Medical-Cost-Regression
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r demo/backend/requirements.txt
+npm.cmd --prefix demo/frontend ci
+npm.cmd --prefix demo/frontend run build
+.\.venv\Scripts\python.exe -m demo
 ```
 
-### Notebook và kiểm thử
+Mở [127.0.0.1:8080](http://127.0.0.1:8080/). Sau lần cài đặt và build đầu tiên, chỉ cần chạy lại lệnh cuối nếu giao diện chưa thay đổi. Nhấn `Ctrl+C` để dừng.
 
-Trong VS Code, cài tiện ích Python và Jupyter, chọn kernel `.venv` rồi dùng **Restart Kernel → Run All**. Để kiểm thử và chạy cả bốn notebook bằng các kernel riêng, dùng hai lệnh sau. Lệnh thứ hai lưu kết quả vào từng tệp sau khi chạy thành công.
+Xem [hướng dẫn demo](demo/README.md) để chạy riêng frontend và API, kiểm thử hoặc chuẩn bị thuyết trình.
+
+## Notebook phân tích
+
+Bốn notebook đọc trực tiếp [insurance.csv](data/insurance.csv) và dùng chung các hàm Python trong [src/](src/) với API. Mỗi notebook có thể chạy độc lập.
+
+| Notebook | Nội dung | Phụ trách |
+| --- | --- | --- |
+| [01 · Khám phá và tiền xử lý](notebooks/01_data_exploration.ipynb) | Phân phối, tương quan, dữ liệu trùng và ngoại lệ | Nguyễn Đức Thành |
+| [02 · Kiểm định hai kỳ vọng](notebooks/02_hypothesis_testing.ipynb) | Kiểm định Z hai phía và khoảng tin cậy | Nguyễn Đức Thành |
+| [03 · Hồi quy tuyến tính bội](notebooks/03_multiple_regression.ipynb) | Ước lượng OLS, ANOVA, kiểm định F, t và phân tích phần dư | Hồ Thị Trang Uyên |
+| [04 · Phân tích độ nhạy](notebooks/04_sensitivity_analysis.ipynb) | Đánh giá thay đổi của các hệ số khi đổi tập biến hoặc tập quan sát | Hồ Thị Trang Uyên |
+
+Nếu chỉ chạy notebook, tạo `.venv` như trên và cài [requirements.txt](requirements.txt) ở thư mục gốc. Trong VS Code, chọn kernel `.venv` và **Run All**. Để kiểm thử và chạy lại cả bốn notebook bằng các kernel riêng, dùng hai lệnh sau.
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe scripts/run_notebooks.py
 ```
 
-### Báo cáo LaTeX
+Lệnh thứ hai ghi lại kết quả vào các notebook và cập nhật biểu đồ trong [report/figures/](report/figures/).
 
-Các ô vẽ biểu đồ tự lưu PNG 300 dpi vào [report/figures](report/figures/) khi chạy. Chạy lại sẽ cập nhật ảnh cùng tên. Trong VS Code, hãy khởi động lại kernel nếu đang dùng phiên bản cũ của `src.visualization`.
+## Kết quả phân tích
 
-| Notebook | Tệp ảnh |
-| --- | --- |
-| 01 | `sample_distributions.png`, `groups.png`, `links.png`, `corr.png` |
-| 02 | `rejection.png`, `difference_interval.png` |
-| 03 | `diag.png` |
-| 04 | `diag_extended.png` |
+Mẫu gồm 274 hồ sơ hút thuốc và 1.064 hồ sơ không hút thuốc. Khoảng tin cậy 95% cho chênh lệch trung bình trước hiệu chỉnh là **22.202,72–25.029,21 USD**.
 
-Cần TeX Live có XeLaTeX, BibTeX và latexmk. [Chương trình tạo hình](report/analysis.py) chạy độc lập với notebook và ghi lại các biểu đồ trong `report/figures/`. Khi thay dữ liệu, đối chiếu và cập nhật thủ công các bảng LaTeX trước khi biên dịch.
+| Mô hình | Số hồ sơ | Hệ số hút thuốc (USD) | R² | R² hiệu chỉnh |
+| --- | ---: | ---: | ---: | ---: |
+| Tuổi, BMI và tình trạng hút thuốc | 1.338 | 23.823,68 | 0,7475 | 0,7469 |
+| Thêm số người phụ thuộc | 1.338 | 23.811,40 | 0,7497 | 0,7489 |
+| Ba biến, bỏ một dòng trùng | 1.337 | 23.822,18 | 0,7473 | 0,7467 |
 
-```powershell
-.\.venv\Scripts\python.exe report/analysis.py
-Set-Location report
-latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+Mô hình chính giải thích khoảng 74,75% biến thiên chi phí trong mẫu. Khi thêm `children`, R² hiệu chỉnh tăng 0,20 điểm phần trăm và hệ số hút thuốc giảm 12,28 USD. Nhóm giữ mô hình ba biến để trả lời câu hỏi ban đầu.
+
+Phần dư phân tán rộng hơn ở nhóm hút thuốc nên cần thận trọng khi diễn giải các kiểm định dựa trên giả thiết phương sai không đổi. Dữ liệu mô phỏng chỉ cho phép mô tả mối liên hệ trong mẫu, chưa đủ để kết luận về quan hệ nhân quả.
+
+## Cấu trúc thư mục
+
+```text
+data/        Dữ liệu CSV gốc
+src/         Xử lý dữ liệu, kiểm định, hồi quy và trực quan hóa
+notebooks/   Bốn notebook phân tích
+demo/        API FastAPI và giao diện React, TypeScript, Tailwind CSS
+scripts/     Chạy lại notebook
+tests/       Kiểm thử các phép tính thống kê
+docs/        Đề cương, kế hoạch và tài liệu tham khảo
 ```
 
-## Tài liệu dự án
+## Tài liệu và dữ liệu
 
-- [Chạy demo, kiểm thử và kịch bản trình bày](demo/README.md)
-- [Đề cương và câu hỏi nghiên cứu](docs/proposal.md)
-- [Kế hoạch bàn giao và kiểm tra chéo](docs/work_plan.md)
-- [Mã nguồn báo cáo](report/main.tex) và [tài liệu tham khảo](report/references.bib)
-- Bài giảng MI3031 về [kiểm định giả thuyết](docs/references/mi3031-chap3.pdf) và [hồi quy, tương quan](docs/references/mi3031-chap4.pdf)
-
-## Nguồn dữ liệu
-
-[Medical Cost Personal Datasets trên Kaggle](https://www.kaggle.com/datasets/mirichoi0218/insurance/data) · [Mô tả bộ dữ liệu mô phỏng trong tài liệu gói liver, trang 30](https://cran.r-project.org/web/packages/liver/liver.pdf#page=30)
+- [Phân công công việc](docs/work_plan.md) · [Báo cáo PDF](report/main.pdf) · [Slide PDF](slide/main.pdf)
+- [Medical Cost Personal Datasets trên Kaggle](https://www.kaggle.com/datasets/mirichoi0218/insurance/data) · [Mô tả dữ liệu mô phỏng trong tài liệu gói liver](https://cran.r-project.org/web/packages/liver/liver.pdf#page=30)

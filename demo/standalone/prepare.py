@@ -1,10 +1,10 @@
-"""Refresh the offline regression preview with python demo/prepare.py."""
+"""Refresh the offline regression preview with python demo/standalone/prepare.py."""
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parents[1]))
 
 from src.data_processing import load_data
 from src.regression import fit_ols
