@@ -13,6 +13,22 @@ class ModelSummary(BaseModel):
     r2: float
     adjusted_r2: float
     smoke: float
+    coefficients: dict[str, dict[str, float]]
+    f: float
+    p_f: float
+
+
+class TestResult(BaseModel):
+    alpha: float
+    critical: float
+    ci: tuple[float, float]
+
+
+class Observation(BaseModel):
+    age: int
+    bmi: float
+    smoke: int
+    charges: float
 
 
 class CostBin(BaseModel):
@@ -35,3 +51,10 @@ class Overview(BaseModel):
     main: ModelSummary
     extended: ModelSummary
     deduplicated: ModelSummary
+
+    observations: list[Observation]
+    duplicate_ids: list[int]
+    upper_fence: float
+    se: float
+    p_value: float
+    tests: list[TestResult]

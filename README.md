@@ -117,6 +117,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## Tài liệu dự án
 
+- [Chạy demo, kiểm thử và kịch bản trình bày](demo/README.md)
 - [Đề cương và câu hỏi nghiên cứu](docs/proposal.md)
 - [Kế hoạch bàn giao và kiểm tra chéo](docs/work_plan.md)
 - [Mã nguồn báo cáo](report/main.tex) và [tài liệu tham khảo](report/references.bib)

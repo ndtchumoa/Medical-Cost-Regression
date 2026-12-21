@@ -13,6 +13,8 @@ router = APIRouter()
 def model_summary(fit: Fit) -> ModelSummary:
     return ModelSummary(
         n=len(fit.y),
+        coefficients=fit.coefficients.to_dict(orient="index"),
+        f=fit.metrics.F, p_f=fit.metrics.p_F,
         r2=fit.metrics.R2,
         adjusted_r2=fit.metrics.R2_adj,
         smoke=fit.coefficients.at["smoke", "beta"],
@@ -23,7 +25,9 @@ def model_summary(fit: Fit) -> ModelSummary:
 def overview() -> Overview:
     df = load_data()
     groups = group_summary(df)
-    test = compare_groups(df)
+    tests = {alpha: compare_groups(df, alpha) for alpha in (.1, .05, .01)}
+    test = tests[.05]
+    q1, q3 = df.charges.quantile([.25, .75])
     # Include the largest charge even if it falls exactly on a bin boundary.
     step = 2500
     edges = np.arange(int(df.charges.max() // step) + 2) * step
@@ -40,6 +44,11 @@ def overview() -> Overview:
 
     return Overview(
         total=len(df), smokers=summarize("yes"), non_smokers=summarize("no"),
+        observations=df[["age", "bmi", "smoke", "charges"]].to_dict("records"),
+        duplicate_ids=df.index[df.duplicated()].tolist(),
+        upper_fence=q3 + 1.5 * (q3 - q1),
+        se=test["se"], p_value=test["p_value"],
+        tests=[dict(alpha=a, critical=t["critical"], ci=t["ci"]) for a, t in tests.items()],
         mean_bmi=df.bmi.mean(),
         mean_charges=df.charges.mean(),
         median_charges=df.charges.median(),
