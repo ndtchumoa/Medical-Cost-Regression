@@ -1,16 +1,36 @@
 % !TeX root = main.tex
 \section[Độ nhạy]{Độ nhạy của mô hình}
-\begin{frame}{Hệ số hút thuốc thay đổi ít giữa ba phương án}
-  \medskip\centering
-  \begin{tabular}{lrrr}\toprule
-    Phương án & $n$ & Hệ số hút thuốc (USD) & $R^2$\\\midrule
-    Ba biến & 1.338 & 23.823,68 & 0,7475\\
-    Thêm số người phụ thuộc & 1.338 & 23.811,40 & 0,7497\\
-    Bỏ một dòng trùng & 1.337 & 23.822,18 & 0,7473\\\bottomrule
+
+% Slide 10 -- 1 phút
+\begin{frame}{Phân tích độ nhạy của kết quả hồi quy}
+\small\vspace*{.25cm}
+\begin{block}{So sánh các phương án}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule
+    Phương án & $n$ & Hệ số hút thuốc (USD) & $R^2_{\mathrm{adj}}$\\
+    \midrule
+    Mô hình chính & 1.338 & 23.823,68 & 0,7469\\
+    Thêm biến \texttt{children} & 1.338 & 23.811,40 & 0,7489\\
+    Bỏ một quan sát trùng & 1.337 & 23.822,18 & 0,7467\\
+    \bottomrule
   \end{tabular}
-  \bigskip
-  \begin{block}{Vai trò của số người phụ thuộc}
-    Kiểm định biên cho $p<0{,}001$ theo giả thiết cổ điển. Tuy vậy,
-    $R^2$ hiệu chỉnh chỉ tăng từ 0,7469 lên 0,7489. Nhóm giữ mô hình ba biến theo phạm vi nghiên cứu đã xác định.
-  \end{block}
+\end{block}
+\smallskip
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+  \textbf{Mở rộng mô hình}\\
+  $\widehat{\beta}_4=473{,}50$ USD; $t_0=3{,}4364$.\\
+  Các hệ số chung thay đổi dưới 1\%.\\
+  $R^2_{\mathrm{adj}}$ chỉ tăng khoảng 0,20 điểm phần trăm.
+\end{column}
+\begin{column}{.49\textwidth}
+  \textbf{Loại một quan sát trùng}\\
+  Hệ số hút thuốc giảm 1,50 USD.\\
+  Kết luận Student của ba biến không thay đổi.
+\end{column}
+\end{columns}
+\smallskip
+\textbf{Nhận xét:} Kết quả khá ổn định; giữ mô hình chính gồm tuổi, BMI và hút thuốc.
+\note{Tiếp theo, nhóm khảo sát sự thay đổi của kết quả hồi quy theo hai phương án. Phương án thứ nhất bổ sung biến số người phụ thuộc, vẫn trên 1.338 quan sát. Hệ số ước lượng của biến này bằng 473,50 USD và giá trị Student là 3,4364. Tuy nhiên, R bình phương hiệu chỉnh chỉ tăng khoảng 0,20 điểm phần trăm, các hệ số của ba biến chung thay đổi dưới 1 phần trăm. Phương án thứ hai loại một quan sát có giá trị trùng với một quan sát khác, còn 1.337 quan sát. Hệ số hút thuốc chỉ giảm 1,50 USD và kết luận kiểm định Student của ba biến không thay đổi. Trong phạm vi hai phương án khảo sát, kết quả tương đối ổn định, nhưng những hạn chế của phần dư vẫn còn. Vì vậy, nhóm giữ mô hình chính gồm ba biến tuổi, BMI và tình trạng hút thuốc theo phạm vi nghiên cứu.}
 \end{frame}
