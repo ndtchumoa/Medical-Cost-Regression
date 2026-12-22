@@ -76,15 +76,17 @@ Phần dư phân tán rộng hơn ở nhóm hút thuốc nên cần thận trọ
 
 ## Cấu trúc thư mục
 
-```text
-data/        Dữ liệu CSV gốc
-src/         Xử lý dữ liệu, kiểm định, hồi quy và trực quan hóa
-notebooks/   Bốn notebook phân tích
-demo/        API FastAPI và giao diện React, TypeScript, Tailwind CSS
-scripts/     Chạy lại notebook
-tests/       Kiểm thử các phép tính thống kê
-docs/        Đề cương, kế hoạch và tài liệu tham khảo
-```
+| Thư mục | Nội dung |
+|---|---|
+| [data/](data/README.md) | Nguồn CSV, ý nghĩa 7 biến và cách xử lý dòng trùng |
+| [notebooks/](notebooks/README.md) | Cài môi trường Python và chạy bốn notebook |
+| [src/](src/README.md) | Hàm phân tích, ví dụ ước lượng và lệnh kiểm thử |
+| [demo/](demo/README.md) | API FastAPI và giao diện React |
+| [report/](report/README.md) | Tạo biểu đồ và biên dịch báo cáo bằng XeLaTeX |
+| [slide/](slide/README.md) | Cập nhật hình và biên dịch slide bằng pdfLaTeX |
+| [scripts/](scripts/) | Chạy lại notebook |
+| [tests/](tests/) | Kiểm thử các phép tính thống kê |
+| [docs/](docs/) | Đề cương và kế hoạch làm việc |
 
 ## Tài liệu và dữ liệu
 
