@@ -88,5 +88,5 @@ docs/        Đề cương, kế hoạch và tài liệu tham khảo
 
 ## Tài liệu và dữ liệu
 
-- [Phân công công việc](docs/work_plan.md) · [Báo cáo PDF](report/main.pdf) · [Slide PDF](slide/main.pdf)
+- [Phân công công việc](docs/work_plan.md) · [Báo cáo PDF](report/report.pdf) · [Slide PDF](slide/slide.pdf)
 - [Medical Cost Personal Datasets trên Kaggle](https://www.kaggle.com/datasets/mirichoi0218/insurance/data) · [Mô tả dữ liệu mô phỏng trong tài liệu gói liver](https://cran.r-project.org/web/packages/liver/liver.pdf#page=30)

@@ -4,8 +4,8 @@ Thành và Uyên cùng làm việc trên kho Git của dự án. Chỉnh sửa t
 
 Trước khi sửa, kiểm tra trạng thái Git và đối chiếu các thay đổi liên quan để giữ phần việc của cả hai thành viên. Nếu có xung đột nội dung chưa thể giải quyết, báo rõ tệp và phần cần thống nhất.
 
-- Báo cáo dùng `report/main.tex` và XeLaTeX. Kiểm tra các tệp nguồn, `references.bib`, `analysis.py` và hình ảnh liên quan khi có thay đổi.
-- Slide dùng `slide/main.tex` và pdfLaTeX. Giữ mẫu HUST trong kho, kiểm tra các tệp `.tex`, `.sty` và ảnh PNG đang dùng. Khi hình trong báo cáo thay đổi, kiểm tra các bản sao dùng trong slide.
+- Báo cáo dùng `report/report.tex` và XeLaTeX. Kiểm tra các tệp nguồn, `references.bib`, `analysis.py` và hình ảnh liên quan khi có thay đổi.
+- Slide dùng `slide/slide.tex` và pdfLaTeX. Giữ mẫu HUST trong kho, kiểm tra các tệp `.tex`, `.sty` và ảnh PNG đang dùng. Khi hình trong báo cáo thay đổi, kiểm tra các bản sao dùng trong slide.
 
 ## Dàn trang và kiểm tra PDF
 

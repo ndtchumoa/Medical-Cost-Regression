@@ -1,11 +1,59 @@
-% !TeX root = main.tex
+% !TeX root = slide.tex
 \section[Dữ liệu]{Dữ liệu và phân phối chi phí}
+\begin{frame}{Khám phá dữ liệu (EDA): Đặc điểm mẫu}
+  \medskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \begin{block}{Cấu trúc dữ liệu}
+        1.338 hồ sơ, 7 biến, không có giá trị thiếu. Một hồ sơ lặp lại một lần.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \begin{block}{Tình trạng hút thuốc}
+        274 người hút thuốc (20,5\%).\\
+        1.064 người không hút thuốc (79,5\%).
+      \end{block}
+    \end{column}
+  \end{columns}
+  \medskip
+  \centering
+  \renewcommand{\arraystretch}{1.32}
+  \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Biến & Trung bình & Trung vị & Tứ phân vị ($Q_1$\,--\,$Q_3$)\\
+    \midrule
+    Tuổi (năm) & 39,21 & 39 & 27\,--\,51\\
+    BMI (kg/m$^2$) & 30,66 & 30,40 & 26,30\,--\,34,69\\
+    Chi phí (USD) & 13.270,42 & 9.382,03 & 4.740,29\,--\,16.639,91\\
+    \bottomrule
+  \end{tabular*}\par
+  \medskip
+  \textcolor{navy}{Chi phí trung bình cao hơn trung vị \textbf{3.888,39 USD}.}
+\end{frame}
+
 \begin{frame}{1.338 hồ sơ bảo hiểm mô phỏng}
   \centering
-  \includegraphics[width=.90\linewidth]{groups.png}\par
+  \includegraphics[width=.83\linewidth]{groups.png}\par
   \smallskip
-  \small Đường đỏ biểu thị ngưỡng trên của toàn mẫu (34.489,35 USD).\\
+  \small Phân phối chi phí lệch phải. Trong 139 hồ sơ vượt ngưỡng, 136 thuộc nhóm hút thuốc.\\
+  Đường đỏ biểu thị ngưỡng trên của toàn mẫu (34.489,35 USD).\\
   Nhóm giữ lại các khoản chi cao vì chưa có bằng chứng ghi nhận sai.\par
   \medskip
   \footnotesize Nguồn: Miri Choi, \emph{Medical Cost Personal Datasets}, Kaggle.
+\end{frame}
+
+\begin{frame}{Chi phí thay đổi thế nào theo tuổi và BMI?}
+  \centering
+  \includegraphics[width=.82\linewidth]{links.png}\par
+  \smallskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \small\textbf{\color{navy}Theo tuổi}\par
+      Ở cả hai nhóm, chi phí có xu hướng tăng theo tuổi.
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \small\textbf{\color{navy}Theo BMI}\par
+      Ở nhóm hút thuốc, các khoản chi cao tập trung chủ yếu ở mức BMI từ 30 trở lên.
+    \end{column}
+  \end{columns}
 \end{frame}

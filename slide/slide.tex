@@ -1,18 +1,35 @@
+% !TeX program = pdflatex
 \documentclass[t,aspectratio=169]{beamer}
-\usepackage[utf8]{vietnam}
-\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{vietnam}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb,booktabs}
 \def\slideContentLeftMargin{.65cm}
 \def\slideContentRightMargin{.65cm}
 \def\hustHeaderHeight{.86cm}
 \usepackage[blue,169]{beamerthemeHUST}
 \definecolor{navy}{HTML}{003366}
 \definecolor{crimson}{HTML}{C31930}
-\definecolor{mist}{HTML}{EDF3F8}
+\definecolor{mist}{HTML}{F1F5F9}
 \setbeamercolor{structure}{fg=navy}
-\setbeamercolor{block title}{fg=white,bg=navy}
+\setbeamercolor{block title}{fg=navy,bg=mist}
 \setbeamercolor{block body}{fg=black,bg=mist}
 \setbeamerfont{block title}{size=\normalsize,series=\bfseries}
-\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{block begin}{%
+  \par\smallskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=3pt,leftskip=3pt]{block title}%
+    \usebeamerfont{block title}\textcolor{crimson}{\rule[-1pt]{2pt}{1em}}\enspace\insertblocktitle
+  \end{beamercolorbox}\nointerlineskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=4pt,leftskip=2pt,rightskip=2pt]{block body}%
+}
+\setbeamertemplate{block end}{\end{beamercolorbox}\par\smallskip}
+\setbeamercolor{normal text}{fg=navy!35!black}
+\setbeamercolor{itemize item}{fg=crimson}
 \setbeamertemplate{itemize item}{\small\textbullet}
 \setbeamertemplate{bibliography item}[text]
 \setbeamertemplate{frametitle continuation}{}
@@ -36,7 +53,7 @@
 }
 \def\ty{-.82}
 \else\def\ty{-.59}\fi
-\node[anchor=west,text=white,font=\large,inner sep=0pt] at (.48,\ty) {\insertframetitle};
+\node[anchor=west,text=white,font=\large\bfseries,inner sep=0pt] at (.65,\ty) {\insertframetitle};
 \end{scope}
 \begin{scope}[shift={(current page.south west)},font=\tiny\bfseries,text=navy]
 \fill[white] (.98,0) rectangle (16,.92);
@@ -49,8 +66,12 @@
 \AtBeginSection[]{
 {\backdrop{end-empty}
 \begin{frame}[plain,c]
-\vspace*{1.25cm}\hypertarget{part\thesection}{}
-\hspace*{5.55cm}\badge{\thesection}\quad\parbox{7.8cm}{\color{navy}\bfseries\insertsection}
+\vspace*{1.05cm}\hypertarget{part\thesection}{}
+\hspace*{5.85cm}\begin{minipage}{8.4cm}
+  \Large\bfseries\color{navy}
+  \textcolor{crimson}{\thesection}\enspace\rule[.3ex]{1.4cm}{1pt}\par\medskip
+  \LARGE\insertsection
+\end{minipage}
 \end{frame}}}
 \begin{document}
 {\backdrop{title}
@@ -60,7 +81,7 @@
 XÂY DỰNG VÀ ĐÁNH GIÁ\\
 MÔ HÌNH HỒI QUY TUYẾN TÍNH BỘI\\
 CHO CHI PHÍ Y TẾ CÁ NHÂN\par}
-\medskip
+\textcolor{crimson}{\rule{1.5cm}{1.3pt}}\par\smallskip
 {\small Nguyễn Đức Thành -- 202419099\\
 Hồ Thị Trang Uyên -- 202419118\par}
 \smallskip
@@ -68,7 +89,8 @@ Hồ Thị Trang Uyên -- 202419118\par}
 {\footnotesize Hà Nội, tháng 12 năm 2026\par}\end{frame}}
 \backdrop{content-full}
 \begin{frame}{Nội dung trình bày}
-\tableofcontents
+\vspace*{-.38cm}
+\hspace*{.55cm}\begin{minipage}[t][6.15cm]{13cm}\large\tableofcontents\end{minipage}
 \end{frame}
 \chapterstrue
 \input{01_intro}
@@ -79,7 +101,7 @@ Hồ Thị Trang Uyên -- 202419118\par}
 \input{06_conclusion}
 \chaptersfalse
 \begin{frame}{Tài liệu tham khảo}
-  \begin{thebibliography}{99}
+  \medskip\begin{thebibliography}{99}\setlength{\itemsep}{.48cm}
     \bibitem{c3} Nguyễn Thị Thu Thủy. \emph{MI3031, Chương 3. Kiểm định giả thuyết}, mục 3.3.2, 2025.
     \bibitem{c4} Nguyễn Thị Thu Thủy. \emph{MI3031, Chương 4. Hồi quy và tương quan}, mục 4.1.6 và 4.3, 2025.
     \bibitem{insurance} Miri Choi. \href{https://www.kaggle.com/datasets/mirichoi0218/insurance/data}{\emph{Medical Cost Personal Datasets}}, Kaggle.

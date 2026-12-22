@@ -2,7 +2,7 @@
 
 **Nguyễn Đức Thành (202419099)** điều phối, phụ trách notebook 01–02 và tích hợp kỹ thuật. **Hồ Thị Trang Uyên (202419118)** phụ trách notebook 03–04, thiết kế slide và trình bày kết quả. Đây là kế hoạch dự kiến. Người còn lại kiểm tra chéo từng sản phẩm trước khi đánh dấu hoàn thành.
 
-[Đề cương](proposal.md) · [Dữ liệu](../data/insurance.csv) · [Mã phân tích](../report/analysis.py) · [Báo cáo](../report/main.tex) · [Slide](../slide/main.tex)
+[Đề cương](proposal.md) · [Dữ liệu](../data/insurance.csv) · [Mã phân tích](../report/analysis.py) · [Báo cáo](../report/report.tex) · [Slide](../slide/slide.tex)
 
 Thành và Uyên cùng chỉnh sửa báo cáo và slide qua Git. Mỗi người kiểm tra thay đổi của người còn lại trước khi ghép bài và biên dịch phần mình sửa trên máy.
 

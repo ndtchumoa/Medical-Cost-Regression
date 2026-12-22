@@ -1,18 +1,17 @@
-% !TeX root = main.tex
+% !TeX root = slide.tex
 \section[Hồi quy]{Hồi quy tuyến tính bội}
 
 % Slide 6 -- 1 phút 10 giây
 \begin{frame}{Mô hình hồi quy tuyến tính bội và ước lượng OLS}
-\small\vspace*{.30cm}
+\small\vspace*{.02cm}
 \centering
 $Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\beta_3x_{i3}+\varepsilon_i,\qquad n=1338.$\par
 \smallskip
 $x_1$: tuổi;\quad $x_2$: BMI;\quad $x_3$: hút thuốc ($1$: có, $0$: không).\par
-\smallskip
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.49\textwidth}
   \begin{block}{Giả thiết II}
-  \begin{itemize}
+  \begin{itemize}\setlength{\itemsep}{0pt}
     \item Mẫu ngẫu nhiên.
     \item $E(\boldsymbol\varepsilon\mid X)=0$.
     \item $E(\boldsymbol\varepsilon\boldsymbol\varepsilon^{\top}\mid X)=\sigma^2 I_n$.
@@ -40,7 +39,7 @@ $x_1$: tuổi;\quad $x_2$: BMI;\quad $x_3$: hút thuốc ($1$: có, $0$: không)
 
 % Slide 7 -- 35 giây
 \begin{frame}{Kiểm định ý nghĩa hồi quy và mức độ phù hợp}
-\small\vspace*{.28cm}
+\small\vspace*{.14cm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.43\textwidth}
   \begin{block}{Kiểm định F}
@@ -57,7 +56,7 @@ $x_1$: tuổi;\quad $x_2$: BMI;\quad $x_3$: hút thuốc ($1$: có, $0$: không)
   \begin{block}{Bảng ANOVA}
     \centering
     {\footnotesize
-    \begin{tabular}{lrr}
+    \setlength{\tabcolsep}{4pt}\begin{tabular}{lrr}
     \toprule
     Nguồn & Bậc tự do & Tổng bình phương (USD$^2$)\\
     \midrule
@@ -72,9 +71,9 @@ $x_1$: tuổi;\quad $x_2$: BMI;\quad $x_3$: hút thuốc ($1$: có, $0$: không)
 \end{column}
 \end{columns}
 \medskip
-\textbf{Kết luận:} $f_0>f_{0{,}05}(3,1334)\approx2{,}612$. Bác bỏ $H_0$ ở mức 5\% dưới các giả thiết cổ điển.\par
+\textcolor{navy}{\bfseries Kết luận:} $f_0>f_{0{,}05}(3,1334)\approx2{,}612$. Bác bỏ $H_0$ ở mức 5\% dưới các giả thiết cổ điển.\par
 \smallskip
-\textbf{Mức độ phù hợp:} $R^2=SSR/SST=0{,}7475$,\qquad $R^2_{\mathrm{adj}}=0{,}7469$.\par
+\textcolor{navy}{\bfseries Mức độ phù hợp:} $R^2=SSR/SST=0{,}7475$,\qquad $R^2_{\mathrm{adj}}=0{,}7469$.\par
 Mô hình giải thích 74,75\% biến thiên chi phí trong mẫu.
 \note{Trước hết, nhóm kiểm định ý nghĩa của hồi quy bằng kiểm định F với giả thuyết không là cả ba hệ số góc bằng 0. Từ bảng ANOVA, F thực nghiệm bằng 1.316,23, lớn hơn giá trị tới hạn 2,612. Vì vậy, dưới các giả thiết cổ điển, bác bỏ giả thuyết không ở mức ý nghĩa 5 phần trăm. Hệ số xác định bằng 0,7475, tức là mô hình giải thích khoảng 74,75 phần trăm biến thiên chi phí trong mẫu.}
 \end{frame}
@@ -82,22 +81,22 @@ Mô hình giải thích 74,75\% biến thiên chi phí trong mẫu.
 % Slide 8 -- 25 giây
 \begin{frame}{Kiểm định hệ số hồi quy riêng và khoảng tin cậy}
 \small\vspace*{.10cm}
-\textbf{Giả thuyết:} $H_0:\beta_j=0,\quad H_1:\beta_j\ne0\quad(j=1,2,3).$\par
+\textcolor{navy}{\bfseries Giả thuyết:} $H_0:\beta_j=0,\quad H_1:\beta_j\ne0\quad(j=1,2,3).$\par
 \smallskip
 \begin{columns}[T,onlytextwidth]
   \begin{column}{.49\textwidth}
-    \textbf{Kiểm định Student}\par
+    \textcolor{navy}{\bfseries Kiểm định Student}\par
     $t_0=\widehat{\beta}_j/\operatorname{se}(\widehat{\beta}_j)$.\quad $|t_0|>1{,}9617$.
   \end{column}
   \begin{column}{.49\textwidth}
-    \textbf{Khoảng tin cậy 95\%}\par
+    \textcolor{navy}{\bfseries Khoảng tin cậy 95\%}\par
     $\widehat{\beta}_j\pm t_{0{,}025}(1334)\operatorname{se}(\widehat{\beta}_j)$.
   \end{column}
 \end{columns}
 \smallskip
 \begin{block}{Kết quả với ba hệ số góc}
   \centering
-  \begin{tabular}{lrrr}
+  \setlength{\tabcolsep}{10pt}\begin{tabular}{lrrr}
     \toprule
     Biến & Ước lượng & $t_0$ & Khoảng tin cậy 95\%\\
     \midrule
@@ -107,14 +106,14 @@ Mô hình giải thích 74,75\% biến thiên chi phí trong mẫu.
     \bottomrule
   \end{tabular}\par
 \end{block}
-\textbf{Kết luận:} Cả ba $|t_0|>1{,}9617$ và các khoảng tin cậy đều không chứa 0.\par
+\textcolor{navy}{\bfseries Kết luận:} Cả ba $|t_0|>1{,}9617$ và các khoảng tin cậy đều không chứa 0.\par
 {\footnotesize Bác bỏ $H_0$ cho ba hệ số góc ở mức 5\%, dưới các giả thiết cổ điển.}
 \note{Tiếp theo, nhóm kiểm định Student cho từng hệ số góc. Cả ba trị tuyệt đối t đều lớn hơn 1,9617. Đồng thời, các khoảng tin cậy 95 phần trăm đều không chứa 0. Hai cách cho cùng kết luận: từng hệ số góc khác 0 ở mức ý nghĩa 5 phần trăm, nếu các giả thiết cổ điển được thỏa mãn.}
 \end{frame}
 
 % Slide 9 -- 1 phút
 \begin{frame}{Phân tích phần dư và đánh giá giả thiết}
-\small\vspace*{.40cm}
+\small\vspace*{.15cm}
 \centering
 $e_i=y_i-\widehat{y}_i$,\qquad
 $d_i=e_i/s$,\qquad
@@ -123,8 +122,8 @@ $s^2=SSE/(n-4)$.\par
 \includegraphics[width=.74\linewidth]{diag.png}\par
 \smallskip
 \raggedright
-\textbf{Phương sai:} Độ lệch chuẩn phần dư: hút thuốc 9.090 USD; không hút thuốc 5.035 USD.\par
-\textbf{Phân phối:} 72 quan sát có $|d_i|>2$; phân vị lệch ở đuôi.\par
-\textbf{Nhận xét:} Chưa xác nhận đầy đủ các giả thiết về sai số.
+\textcolor{navy}{\bfseries Phương sai:} Độ lệch chuẩn phần dư: hút thuốc 9.090 USD; không hút thuốc 5.035 USD.\par
+\textcolor{navy}{\bfseries Phân phối:} 72 quan sát có $|d_i|>2$; phân vị lệch ở đuôi.\par
+\textcolor{navy}{\bfseries Nhận xét:} Chưa xác nhận đầy đủ các giả thiết về sai số.
 \note{Để đánh giá sự phù hợp của mô hình, nhóm xem xét phần dư, tức là chênh lệch giữa chi phí quan sát và chi phí ước lượng. Biểu đồ bên trái cho thấy phần dư của nhóm hút thuốc phân tán rộng hơn nhóm không hút thuốc. Độ lệch chuẩn phần dư của hai nhóm lần lượt khoảng 9.090 và 5.035 USD. Biểu đồ phân vị bên phải cho thấy phần dư lệch khỏi đường thẳng tham chiếu ở các đuôi; có 72 quan sát có trị tuyệt đối phần dư chuẩn hóa lớn hơn 2. Ma trận thiết kế có hạng đầy đủ nên không xảy ra đa cộng tuyến hoàn hảo, nhưng từ dữ liệu này chưa thể xác minh đầy đủ tính ngẫu nhiên và kỳ vọng có điều kiện bằng 0. Như vậy, chưa đủ cơ sở khẳng định giả thiết phương sai không đổi và phân phối chuẩn của sai số. Nhóm trình bày các kết quả F, Student và khoảng tin cậy có điều kiện, không khẳng định các giả thiết đã được kiểm chứng hoàn toàn.}
 \end{frame}

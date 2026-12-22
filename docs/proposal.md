@@ -62,9 +62,9 @@ Bộ [`insurance.csv`](../data/insurance.csv) gồm 1.338 hồ sơ mô phỏng v
 
 ## 5. Sản phẩm của dự án
 
-- [**Báo cáo**](../report/main.tex) trình bày đầy đủ phương pháp, kết quả và giới hạn.
+- [**Báo cáo**](../report/report.tex) trình bày đầy đủ phương pháp, kết quả và giới hạn.
 - **[Bốn notebook](../notebooks/)** dùng các hàm trong [src](../src/) để tái lập và đối chiếu kết quả với [mã phân tích của báo cáo](../report/analysis.py).
-- [**Slide**](../slide/main.pdf) tóm tắt kết quả để trình bày trong 10–15 phút.
+- [**Slide**](../slide/slide.pdf) tóm tắt kết quả để trình bày trong 10–15 phút.
 - [**Demo**](../demo/README.md) cho phép khám phá dữ liệu, mô phỏng lấy mẫu, so sánh hồ sơ, xem hồi quy 3D và kiểm tra độ nhạy.
 
 ## 6. Phụ lục báo cáo

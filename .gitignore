@@ -22,6 +22,7 @@
 /slide/*.synctex.gz
 /slide/*.toc
 /slide/*.vrb
+/slide/*.xdv
 __pycache__/
 .venv/
 .ipynb_checkpoints/
