@@ -4,7 +4,7 @@
 
 [Mở demo trực tuyến](https://ndtchumoa.github.io/Medical-Cost-Regression/) · [Chạy trên máy](#cài-đặt-và-chạy) · [Notebook phân tích](#notebook-phân-tích) · [Kết quả](#kết-quả-phân-tích) · [Đề cương](docs/proposal.md)
 
-Khi so sánh những người cùng tuổi và cùng BMI, chênh lệch chi phí y tế giữa nhóm hút thuốc và nhóm không hút thuốc thay đổi bao nhiêu?
+Dự án sử dụng hồi quy tuyến tính bội để so sánh chi phí y tế giữa người hút thuốc và người không hút thuốc sau khi tính đến tuổi và chỉ số khối cơ thể (BMI).
 
 Trên **1.338 hồ sơ bảo hiểm mô phỏng**, nhóm hút thuốc có chi phí trung bình cao hơn **23.615,96 USD**. Sau khi hiệu chỉnh theo tuổi và BMI, chênh lệch ước lượng tăng **207,72 USD**, lên **23.823,68 USD**.
 
@@ -21,6 +21,20 @@ Trên **1.338 hồ sơ bảo hiểm mô phỏng**, nhóm hút thuốc có chi ph
 | Phân tích độ nhạy | So sánh mô hình chính với hai phương án riêng biệt khi thêm biến hoặc bỏ dòng trùng. |
 
 Ứng dụng hỗ trợ tra cứu công thức, xuất biểu đồ PNG và số liệu CSV, giao diện tối và chế độ thuyết trình.
+
+## Kết quả phân tích
+
+Mẫu gồm 274 hồ sơ hút thuốc và 1.064 hồ sơ không hút thuốc. Khoảng tin cậy 95% cho chênh lệch trung bình trước hiệu chỉnh là **22.202,72–25.029,21 USD**.
+
+| Mô hình | Số hồ sơ | Hệ số hút thuốc (USD) | R² | R² hiệu chỉnh |
+| --- | ---: | ---: | ---: | ---: |
+| Tuổi, BMI và tình trạng hút thuốc | 1.338 | 23.823,68 | 0,7475 | 0,7469 |
+| Thêm số người phụ thuộc | 1.338 | 23.811,40 | 0,7497 | 0,7489 |
+| Ba biến, bỏ một dòng trùng | 1.337 | 23.822,18 | 0,7473 | 0,7467 |
+
+Mô hình chính giải thích khoảng 74,75% biến thiên chi phí trong mẫu. Khi thêm `children`, R² hiệu chỉnh tăng 0,20 điểm phần trăm và hệ số hút thuốc giảm 12,28 USD. Nhóm giữ mô hình ba biến để trả lời câu hỏi ban đầu.
+
+Phần dư phân tán rộng hơn ở nhóm hút thuốc nên cần thận trọng khi diễn giải các kiểm định dựa trên giả thiết phương sai không đổi. Dữ liệu mô phỏng chỉ cho phép mô tả mối liên hệ trong mẫu, chưa đủ để kết luận về quan hệ nhân quả.
 
 ## Cài đặt và chạy
 
@@ -60,21 +74,9 @@ Nếu chỉ chạy notebook, tạo `.venv` như trên và cài [requirements.txt
 
 Lệnh thứ hai ghi lại kết quả vào các notebook và cập nhật biểu đồ trong [report/figures/](report/figures/).
 
-## Kết quả phân tích
+## Tài liệu và mã nguồn
 
-Mẫu gồm 274 hồ sơ hút thuốc và 1.064 hồ sơ không hút thuốc. Khoảng tin cậy 95% cho chênh lệch trung bình trước hiệu chỉnh là **22.202,72–25.029,21 USD**.
-
-| Mô hình | Số hồ sơ | Hệ số hút thuốc (USD) | R² | R² hiệu chỉnh |
-| --- | ---: | ---: | ---: | ---: |
-| Tuổi, BMI và tình trạng hút thuốc | 1.338 | 23.823,68 | 0,7475 | 0,7469 |
-| Thêm số người phụ thuộc | 1.338 | 23.811,40 | 0,7497 | 0,7489 |
-| Ba biến, bỏ một dòng trùng | 1.337 | 23.822,18 | 0,7473 | 0,7467 |
-
-Mô hình chính giải thích khoảng 74,75% biến thiên chi phí trong mẫu. Khi thêm `children`, R² hiệu chỉnh tăng 0,20 điểm phần trăm và hệ số hút thuốc giảm 12,28 USD. Nhóm giữ mô hình ba biến để trả lời câu hỏi ban đầu.
-
-Phần dư phân tán rộng hơn ở nhóm hút thuốc nên cần thận trọng khi diễn giải các kiểm định dựa trên giả thiết phương sai không đổi. Dữ liệu mô phỏng chỉ cho phép mô tả mối liên hệ trong mẫu, chưa đủ để kết luận về quan hệ nhân quả.
-
-## Cấu trúc thư mục
+### Cấu trúc thư mục
 
 | Thư mục | Nội dung |
 |---|---|
@@ -88,7 +90,7 @@ Phần dư phân tán rộng hơn ở nhóm hút thuốc nên cần thận trọ
 | [tests/](tests/) | Kiểm thử các phép tính thống kê |
 | [docs/](docs/) | Đề cương và kế hoạch làm việc |
 
-## Tài liệu và dữ liệu
+### Tài liệu và dữ liệu
 
 - [Phân công công việc](docs/work_plan.md) · [Báo cáo PDF](report/report.pdf) · [Slide PDF](slide/slide.pdf)
 - [Medical Cost Personal Datasets trên Kaggle](https://www.kaggle.com/datasets/mirichoi0218/insurance/data) · [Mô tả dữ liệu mô phỏng trong tài liệu gói liver](https://cran.r-project.org/web/packages/liver/liver.pdf#page=30)
